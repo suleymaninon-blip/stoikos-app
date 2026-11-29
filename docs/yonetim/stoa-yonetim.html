@@ -27,7 +27,7 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:disabled{opacity:.55;cursor:default}
 button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.app{max-width:1480px;margin:0 auto;padding-block:16px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+.app{max-width:none;margin:0;padding-block:16px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
 .banner{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;border-radius:12px;font-size:14px;background:var(--warnSoft);color:var(--ink)}
 .banner .btn{flex:none}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
@@ -40,8 +40,8 @@ h3{margin:0;font:600 12px/1.3 var(--body);letter-spacing:1.4px;color:var(--mute)
 .stat strong{font:600 22px/1 var(--display);font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--mute)}
 .stat.hot{border-color:var(--gold);background:var(--goldSoft)}
-.grid{display:grid;grid-template-columns:236px minmax(0,1fr) 380px;gap:14px;align-items:start}
-@media (max-width:1240px){.grid{grid-template-columns:220px minmax(0,1fr)}.file{grid-column:1/-1}}
+.grid{display:grid;grid-template-columns:240px minmax(0,1fr) minmax(420px,34%);gap:14px;align-items:start}
+@media (max-width:1100px){.grid{grid-template-columns:220px minmax(0,1fr)}.file{grid-column:1/-1}}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;min-width:0}
 .crew{padding:12px;display:flex;flex-direction:column;gap:4px}
@@ -85,12 +85,12 @@ h3{margin:0;font:600 12px/1.3 var(--body);letter-spacing:1.4px;color:var(--mute)
 .welcome{padding:18px;display:flex;flex-direction:column;gap:8px}
 .welcome ol{margin:0;padding-left:20px;color:var(--ink2)}
 .file{padding:16px 18px;display:flex;flex-direction:column;gap:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
-@media (max-width:1240px){.file{position:static;max-height:none}}
+@media (max-width:1100px){.file{position:static;max-height:none}}
 .gmr{background:var(--bg);border:1px solid var(--line);border-left:0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .gmr .hd{display:flex;gap:10px;align-items:center}
 .gmr .hd .av{width:30px;height:30px;background:var(--teal);color:var(--onAccent)}
 .gmr .hd .av svg{width:16px;height:16px}
-.kv{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 10px;font-size:14px}
+.kv{display:grid;grid-template-columns:80px minmax(0,1fr);gap:4px 10px;font-size:14px}
 .kv dt{color:var(--mute)}
 .kv dd{margin:0;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
 .steps{margin:0;padding-left:18px;font-size:14px;color:var(--ink2)}
@@ -138,7 +138,7 @@ textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:1
       <div class="eyebrow">STOIKOS · YÖNETİM MERKEZİ</div>
       <h1>Stoa Yönetim Merkezi</h1>
     </div>
-    <div class="stats" id="stats"></div>
+    <div class="stats"><span id="stats" class="stats"></span><button type="button" class="btn small" id="fitBtn" hidden>Ekrana yerleştir</button></div>
   </header>
 
   <div class="grid">
@@ -276,7 +276,10 @@ async function webTools(){
     if(!mcp){webWhy='bağlayıcılar bu pencerede kullanılamıyor';return null}
     var lt=await mcp.listTools(BROWSER).catch(function(){return null});
     var sv=lt&&lt.servers&&lt.servers[0];
-    if(!sv||!sv.tools||!sv.tools.length){webWhy='Claude uygulamasının tarayıcısı bulunamadı (yalnız Mac\'teki Claude uygulamasında çalışır)';return null}
+    if(!sv||!sv.tools||!sv.tools.length){
+      var all=await mcp.listTools().catch(function(){return null});
+      var names=((all&&all.servers)||[]).map(function(x){return x.name+(x.authStatus?'/'+x.authStatus:'')}).join(', ');
+      webWhy='Claude uygulamasının tarayıcısı bu pencereye bağlanmadı (görünen bağlantılar: '+(names||'yok')+')';return null}
     var d={};sv.tools.forEach(function(x){d[x.name]=x.description||''});
     if(!('navigate' in d)||!('get_page_text' in d)){webWhy='tarayıcının araçları beklenenden farklı: '+Object.keys(d).join(', ');return null}
     var pages=0,maxPages=8;
@@ -538,6 +541,11 @@ async function setupDesk(){
     return;
   }
   desk.app.dock.setIcon(drawIcon()).catch(function(){});
+  // Pencereyi ekrana yay: ilk açılışta bir kez, sonra istenince düğmeyle.
+  var fit=function(){var w=(window.screen&&screen.availWidth)||1440,h=(window.screen&&screen.availHeight)||900;return desk.window.place({anchor:'center',margin:0,width:w,height:h}).catch(function(){})};
+  $('fitBtn').hidden=false;$('fitBtn').onclick=fit;
+  var fitted=null;try{fitted=localStorage.getItem('stoikos_yonetim_fitted')}catch(e){}
+  if(!fitted){fit().then(function(){try{localStorage.setItem('stoikos_yonetim_fitted','1')}catch(e){}})}
   var ps=await desk.permissions.state().catch(function(){return{}});
   if(ps['menu-bar']==='granted'){trayOk=true;updateDesk()}
   if(ps.notifications!=='granted'||ps['menu-bar']!=='granted'){
@@ -625,7 +633,7 @@ function board(){
     h+='</div>';
   });
   $('board').innerHTML=h;
-  Array.prototype.forEach.call($('board').querySelectorAll('.task'),function(b){b.onclick=function(){sel=b.getAttribute('data-t');render();if(innerWidth<1240)$('file').scrollIntoView({behavior:'smooth',block:'start'})}});
+  Array.prototype.forEach.call($('board').querySelectorAll('.task'),function(b){b.onclick=function(){sel=b.getAttribute('data-t');render();if(innerWidth<1100)$('file').scrollIntoView({behavior:'smooth',block:'start'})}});
 }
 function file(){
   var t=sel?byId(sel):null;
