@@ -312,3 +312,11 @@ Dersler: (1) önizleme resmi 2000 px, asıl 2576 px → konumlar ×1,288 (`K`); 
 
 ## 28 Kasım 2026 — Programlarda günde bir gün
 Kullanıcı (ekran görüntüsü, Eleştiriyi Kaldırmak): "2. günü bitirince hemen 3. güne geçebiliyoruz, engel olmalı mı?" Karar: evet, yumuşak engel. Her günün pratiği ve akşam sorusu o gün yaşansın; alışkanlık; Plus içeriği bir haftada tükenmesin. `constants/programs.ts` → `setDayDone` bitiş tarihini `stoikos_program_done_at_<id>`'e yazar, `dayState()` 'open' | 'tomorrow' | 'locked'. Program ekranında bekleyen günün altında "Yarın açılır. Bugünün pratiğini yaşamaya vakit tanı." (`programs.tomorrowNote`), Ana ekran ve Pratik → Programlar'daki Kaldığın yer kartlarında "Yarın açılır" (`programs.opensTomorrow`) ve kart o günün penceresini açmaz; `?open=&day=` ile doğrudan açma da kilitli günü açmaz. Tarihi olmayan eski kayıtlar kilitlemez; `resetProgress` tarihleri de siler. Web'de Playwright saatiyle (bugün / yarın) ve tarihsiz kayıtla denendi.
+
+## 29 Kasım 2026 — Stoa paneli
+- `stoikos.app/panel/` yapıldı (onaylı tasarım https://claude.ai/artifact/6EXUBYBbmCVRBGrj64E5tU). Statik sayfa `website/panel/index.html`, açık/koyu tema, telefonda tek sütun.
+- Erişim: Cloudflare Access çerezi workers.dev'deki API'ye gitmediği için Access yerine **ADMIN_KEY** (Worker sırrı) seçildi. Sayfa anahtarı bir kez sorar, tarayıcıda `stoikos_panel_key` olarak tutar; "anahtarı unut" bağlantısı var. Worker'da sabit süreli karşılaştırma, yanlış anahtar IP başına saatte 20 deneme.
+- Yeni uç `GET /admin/stats?range=today|7|30`: aktif (30 günlük çizgi + aralık toplamı, önceki eşit aralıkla kıyas), yeni/toplam üye, kurucu yer, koç cevabı + tahmini maliyet (×$0,025), özellik toplamları, birlikte nefes son 7 gün, ülkeler, haftanın kalpleri. Günler UTC; üst sınır yarın (cihaz yerel günü).
+- Yeni D1 tablosu `coach_day(day, n)`: başarılı koç cevabında +1. Gizlilik 1.5.2 (TR+EN "Günlük koç toplamı").
+- Söz metinleri: `scripts/panel-quotes.js` content.ts'yi TypeScript ile çevirip `website/panel/quotes.json` üretir (build'de, git'e girmez).
+- Tasarımdaki "En kalabalık an" çıkarıldı: `together_min` 24 saatte temizleniyor, güvenilir değil.

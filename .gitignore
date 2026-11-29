@@ -27,3 +27,4 @@ expo-env.d.ts
 # Environment
 .env*.local
 site/
+website/panel/quotes.json

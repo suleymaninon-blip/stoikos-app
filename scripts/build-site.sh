@@ -39,6 +39,7 @@ fi
 
 mkdir site
 mv dist "site$BASE"
+node scripts/panel-quotes.js   # Stoa paneli söz listesi (website/panel/quotes.json)
 cp -r website/. site/   # açılış sayfası, 404, img/, media/
 cp public/gizlilik.html public/privacy.html public/terms.html public/terms-en.html site/
 

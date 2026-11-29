@@ -211,7 +211,7 @@ async function hasActiveSubscription(env: Env, userId: string): Promise<boolean>
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...CORS } });
@@ -315,6 +315,77 @@ function weekKey(d = new Date()): string {
   return m.toISOString().slice(0, 10);
 }
 
+// ─── Koç günlük toplamı (29 Kasım 2026, Stoa paneli) ──────
+// Yalnız "bugün kaç koç cevabı verildi" sayısı (UTC günü). Kim, ne yazdı tutulmaz.
+let coachDayReady = false;
+async function countCoachReply(env: Env): Promise<void> {
+  if (!coachDayReady) {
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS coach_day (day TEXT PRIMARY KEY, n INTEGER NOT NULL)').run();
+    coachDayReady = true;
+  }
+  const day = new Date().toISOString().slice(0, 10);
+  await env.DB.prepare('INSERT INTO coach_day (day,n) VALUES (?,1) ON CONFLICT(day) DO UPDATE SET n=n+1').bind(day).run();
+}
+
+// ─── Stoa paneli (29 Kasım 2026) ──────────────────────────
+// stoikos.app/panel bu ucu okur. Yalnız TOPLAMLAR; kişi, kimlik, yazı yok.
+// Erişim: `Authorization: Bearer <ADMIN_KEY>` (Worker sırrı).
+const FOUNDER_MAX = 10000;
+const COACH_COST_USD = 0.025; // mesaj başına yaklaşık maliyet (CLAUDE.md)
+function safeEqual(a: string, b: string): boolean {
+  if (!a || !b || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+function utcDay(offsetDays: number): string {
+  return new Date(Date.now() - offsetDays * 86400_000).toISOString().slice(0, 10);
+}
+async function adminStats(env: Env, range: 'today' | '7' | '30') {
+  await ensureStoa(env);
+  await ensureTogether(env);
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS coach_day (day TEXT PRIMARY KEY, n INTEGER NOT NULL)').run();
+  const days = range === 'today' ? 1 : Number(range);
+  const from = utcDay(days - 1);           // aralığın ilk günü (bugün dahil)
+  const prevFrom = utcDay(days * 2 - 1);   // önceki eşit aralık
+  const first = utcDay(29);                // 30 günlük çizgi
+  // Cihazın yerel günü UTC'den bir gün ileride olabilir → üst sınır yarın.
+  const to = utcDay(-1);
+  const startMs = Date.parse(from + 'T00:00:00Z');
+  const prevMs = Date.parse(prevFrom + 'T00:00:00Z');
+
+  const [series, kinds, prevActive, members, newM, prevNewM, coach, prevCoach, together, countries, countryN, hearts] = await env.DB.batch([
+    env.DB.prepare("SELECT day, n FROM stoa_day WHERE kind='active' AND day>=? AND day<=? ORDER BY day").bind(first, to),
+    env.DB.prepare('SELECT kind, SUM(n) AS n FROM stoa_day WHERE day>=? AND day<=? GROUP BY kind').bind(from, to),
+    env.DB.prepare("SELECT COALESCE(SUM(n),0) AS n FROM stoa_day WHERE kind='active' AND day>=? AND day<?").bind(prevFrom, from),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM stoa_members'),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM stoa_members WHERE created_at>=?').bind(startMs),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM stoa_members WHERE created_at>=? AND created_at<?').bind(prevMs, startMs),
+    env.DB.prepare('SELECT COALESCE(SUM(n),0) AS n FROM coach_day WHERE day>=? AND day<=?').bind(from, to),
+    env.DB.prepare('SELECT COALESCE(SUM(n),0) AS n FROM coach_day WHERE day>=? AND day<?').bind(prevFrom, from),
+    env.DB.prepare('SELECT day, n FROM together_day WHERE day>=? AND day<=? ORDER BY day').bind(utcDay(6), to),
+    env.DB.prepare('SELECT cc, SUM(n) AS n FROM stoa_country WHERE day>=? AND day<=? GROUP BY cc ORDER BY n DESC LIMIT 10').bind(from, to),
+    env.DB.prepare('SELECT COUNT(DISTINCT cc) AS n FROM stoa_country WHERE day>=? AND day<=?').bind(from, to),
+    env.DB.prepare('SELECT quote_id, n FROM quote_hearts_week WHERE week=? AND n>0 ORDER BY n DESC LIMIT 5').bind(weekKey()),
+  ]);
+  const one = (r: D1Result) => Number((r.results?.[0] as any)?.n ?? 0);
+  const byKind: Record<string, number> = {};
+  for (const r of (kinds.results || []) as any[]) byKind[r.kind] = Number(r.n) || 0;
+  const coachN = one(coach);
+  const memberN = one(members);
+  return {
+    range, days, from, generatedAt: new Date().toISOString(),
+    active: { total: byKind.active ?? 0, prevTotal: one(prevActive) },
+    series: (series.results || []).map((r: any) => ({ day: r.day, n: Number(r.n) || 0 })),
+    members: { total: memberN, founderLeft: Math.max(0, FOUNDER_MAX - memberN), founderMax: FOUNDER_MAX, new: one(newM), prevNew: one(prevNewM) },
+    coach: { messages: coachN, prevMessages: one(prevCoach), estCostUsd: Math.round(coachN * COACH_COST_USD * 100) / 100 },
+    features: { breath: byKind.breath ?? 0, program: byKind.program ?? 0, journal: byKind.journal ?? 0, practice: byKind.practice ?? 0, sieve: byKind.sieve ?? 0 },
+    together: (together.results || []).map((r: any) => ({ day: r.day, n: Number(r.n) || 0 })),
+    countries: { distinct: one(countryN), top: (countries.results || []).map((r: any) => ({ cc: r.cc, n: Number(r.n) || 0 })) },
+    hearts: (hearts.results || []).map((r: any) => ({ id: r.quote_id, n: Number(r.n) || 0 })),
+  };
+}
+
 async function callClaude(env: Env, body: object): Promise<any> {
   const res = await fetch(API, {
     method: 'POST',
@@ -381,6 +452,24 @@ export default {
     const path = url.pathname;
 
 
+
+    // ════════ STOA PANELİ (yalnız toplamlar, ADMIN_KEY) ════════
+    if (req.method === 'GET' && path === '/admin/stats') {
+      // Yanlış anahtar denemesi: IP başına saatte 20, sonra o saat kapalı.
+      const ip = req.headers.get('CF-Connecting-IP') || 'unknown';
+      const failKey = `rl:adm:${ip}:${Math.floor(Date.now() / 3600_000)}`;
+      const fails = parseInt((await env.MEMORY.get(failKey)) || '0', 10) || 0;
+      if (fails >= 20) return json({ error: 'rate_limited' }, 429);
+      const auth = req.headers.get('Authorization') || '';
+      const key = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+      if (!safeEqual(key, env.ADMIN_KEY || '')) {
+        await env.MEMORY.put(failKey, String(fails + 1), { expirationTtl: 3600 });
+        return json({ error: 'unauthorized' }, 401);
+      }
+      const r = url.searchParams.get('range');
+      const range = r === 'today' || r === '30' ? r : '7';
+      return json(await adminStats(env, range));
+    }
 
     // ════════ STOA'NIN NABZI ════════
     // Üyelik numarası: cihaz bir kez ister, numarayı kendisi saklar.
@@ -656,6 +745,7 @@ export default {
 
       // Hak YALNIZCA başarılı yanıttan sonra düşer — hata kullanıcının hakkını yakmasın.
       const after = subscribed ? null : await consumeFreeQuota(env, userId);
+      ctx.waitUntil(countCoachReply(env).catch(() => {}));
 
       // Hafızayı arka planda güncelle (yanıtı bekletmeden)
       const lastUser = [...messages].reverse().find((m) => m.role === 'user')?.content || '';

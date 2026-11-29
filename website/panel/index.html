@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="tr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stoa paneli</title>
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<!--
+  Stoa paneli (29 Kasım 2026) — yalnız Süleyman için yönetim sayfası.
+  Veri: Worker GET /admin/stats?range=today|7|30 (yalnız TOPLAMLAR; kişi, kimlik, yazı yok).
+  Anahtar: Worker sırrı ADMIN_KEY; bu tarayıcıda bir kez girilir (localStorage).
+  Söz metinleri: panel/quotes.json (build-site.sh → scripts/panel-quotes.js üretir).
+  Tasarım: https://claude.ai/artifact/6EXUBYBbmCVRBGrj64E5tU
+-->
+<style>
+  :root {
+    --bg: #F5F1E8; --card: #FBF8F2; --ink: #1D2A2F; --ink2: #3C4A50; --mute: #5B6A70;
+    --line: #E3DCCB; --track: #EFE9DC; --pill: #EAE3D4;
+    --teal: #2B7476; --tealD: #236264; --gold: #B8893A; --heart: #B5532A; --warn: #8A5A12;
+    --night: #1D2A3A; --nightInk: #EAF0F6; --nightMute: #B7C4D2; --moon: #E8C27A;
+    --shadow: 0 6px 18px rgba(60,48,30,0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12171A; --card: #1B2226; --ink: #ECE6DA; --ink2: #C9C2B4; --mute: #9AA6AB;
+      --line: #2C363B; --track: #2A3338; --pill: #232C31;
+      --teal: #5FA9AB; --tealD: #7FC0C2; --gold: #D6AA5C; --heart: #E07A52; --warn: #E0B060;
+      --night: #182434; --shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Jost, system-ui, sans-serif; }
+  a { color: var(--tealD); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 56px; display: flex; flex-direction: column; gap: 22px; }
+  @media (min-width: 700px) { .wrap { padding: 28px 24px 56px; } }
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .eyebrow { font-size: 12px; letter-spacing: 2.4px; color: var(--tealD); font-weight: 500; }
+  h1 { margin: 0; font-size: 36px; line-height: 1; }
+  h2 { margin: 0; font-size: 26px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .seg { display: flex; padding: 4px; gap: 4px; background: var(--pill); border-radius: 999px; }
+  .seg button { border: 0; cursor: pointer; min-height: 36px; padding: 0 16px; border-radius: 999px; font: 500 14px Jost, system-ui, sans-serif; background: transparent; color: var(--ink2); }
+  .seg button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+  .small { font-size: 13px; color: var(--mute); }
+  .strip { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; padding: 12px 18px; border-radius: 14px; background: var(--card); border: 1px dashed var(--line); font-size: 14px; color: var(--ink2); }
+  .strip .tag { font-weight: 500; letter-spacing: 1.6px; font-size: 12px; color: var(--warn); }
+  .strip .lock { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .card { background: var(--card); border-radius: 22px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .kpi { background: var(--card); border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); }
+  .kpi .l { font-size: 12px; letter-spacing: 1.8px; color: var(--mute); font-weight: 500; }
+  .kpi .v { font-size: 46px; line-height: 1; }
+  .kpi .s { font-size: 14px; color: var(--ink2); }
+  .meter { height: 6px; border-radius: 3px; background: var(--pill); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--gold); border-radius: 3px; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px; }
+  .chart { position: relative; height: 230px; }
+  .chart .y { position: absolute; left: 0; top: 0; bottom: 26px; width: 40px; display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; color: var(--mute); }
+  .chart .plot { position: absolute; left: 48px; right: 0; top: 7px; bottom: 33px; }
+  .chart .x { position: absolute; left: 48px; right: 0; bottom: 0; display: flex; justify-content: space-between; font-size: 12px; color: var(--mute); }
+  .rows { display: flex; flex-direction: column; gap: 14px; }
+  .frow { display: grid; grid-template-columns: 120px minmax(0, 1fr) 64px; align-items: center; gap: 12px; font-size: 15px; }
+  .bar { height: 12px; border-radius: 6px; background: var(--track); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 6px; background: var(--teal); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .foot { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line); padding-top: 12px; }
+  .night { background: var(--night); color: var(--nightInk); box-shadow: 0 6px 18px rgba(20,30,45,0.18); }
+  .night .small { color: var(--nightMute); }
+  .tg { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; align-items: end; height: 170px; }
+  .tg > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; }
+  .tg .n { font-size: 13px; font-variant-numeric: tabular-nums; }
+  .tg .b { width: 100%; max-width: 34px; border-radius: 8px 8px 4px 4px; background: rgba(232,194,122,0.55); min-height: 2px; }
+  .tg .b.today { background: var(--moon); }
+  .tg .d { font-size: 12px; color: var(--nightMute); }
+  .night .foot { color: #D3DDE7; border-color: rgba(255,255,255,0.12); display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; }
+  .crow { display: grid; grid-template-columns: 28px minmax(80px, 130px) minmax(0, 1fr) 52px; align-items: center; gap: 10px; font-size: 15px; }
+  .crow .cc { font-size: 12px; color: var(--mute); letter-spacing: 1px; }
+  .crow .bar { height: 8px; }
+  .q { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .q .r { font-size: 26px; line-height: 1; color: var(--teal); }
+  .q .t { font-size: 20px; line-height: 1.3; }
+  .q .h { display: flex; align-items: center; gap: 6px; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .empty { font-size: 15px; color: var(--mute); padding: 8px 0; }
+  .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .panels a { text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; min-height: 44px; }
+  .panels a:hover { border-color: var(--teal); }
+  .panels .nm { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; }
+  .panels .wh { font-size: 14px; color: var(--ink2); line-height: 1.45; }
+  footer { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--mute); border-top: 1px solid var(--line); padding-top: 16px; }
+  footer button { background: none; border: 0; padding: 0; color: var(--tealD); font: inherit; cursor: pointer; text-decoration: underline; min-height: 24px; }
+  /* Anahtar kapısı */
+  .gate { max-width: 420px; margin: 12vh auto 0; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+  .gate label { font-size: 14px; color: var(--ink2); }
+  .gate input { font: 16px Jost, system-ui, sans-serif; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+  .gate button { font: 500 15px Jost, system-ui, sans-serif; min-height: 44px; border: 0; border-radius: 999px; background: var(--teal); color: #fff; cursor: pointer; }
+  .err { color: var(--heart); font-size: 14px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) {
+    .frow { grid-template-columns: 96px minmax(0, 1fr) 52px; }
+    .crow { grid-template-columns: 26px 80px minmax(0, 1fr) 44px; font-size: 14px; }
+    .kpi .v { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.35"/><path d="M12 36 h7 a14 14 0 1 1 10 0 h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="22" r="5" fill="#B8893A"/></symbol>
+</svg>
+
+<!-- Anahtar kapısı -->
+<form class="gate" id="gate" hidden>
+  <div class="brand" style="color: var(--teal)">
+    <svg width="40" height="40" aria-hidden="true"><use href="#mk"/></svg>
+    <div><div class="eyebrow">STOIKOS · YÖNETİM</div><h1 class="serif">Stoa paneli</h1></div>
+  </div>
+  <label for="key">Yönetim anahtarı (Cloudflare'de <b>ADMIN_KEY</b> olarak kaydettiğin parola). Bu tarayıcı hatırlar.</label>
+  <input id="key" type="password" autocomplete="current-password" required>
+  <button type="submit">Aç</button>
+  <div class="err" id="gateErr" role="alert"></div>
+</form>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <div class="brand">
+      <svg width="40" height="40" style="color: var(--teal)" aria-hidden="true"><use href="#mk"/></svg>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div class="eyebrow">STOIKOS · YÖNETİM</div>
+        <h1 class="serif">Stoa paneli</h1>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Zaman aralığı">
+        <button type="button" data-r="today" aria-pressed="false">Bugün</button>
+        <button type="button" data-r="7" aria-pressed="true">7 gün</button>
+        <button type="button" data-r="30" aria-pressed="false">30 gün</button>
+      </div>
+      <div class="small" id="updated" aria-live="polite">Yükleniyor…</div>
+    </div>
+  </header>
+
+  <div class="strip">
+    <span class="tag">GERÇEK VERİ</span>
+    <span>Günler UTC'ye göre; cihazlar kendi yerel gününü gönderir. Bugünün sayıları gün bitene kadar artar.</span>
+    <span class="lock">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11 V8 a4 4 0 0 1 8 0 v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      Kişisel veri yok — yalnız günlük toplamlar
+    </span>
+  </div>
+  <div class="err" id="loadErr" role="alert" hidden></div>
+
+  <section class="kpis" aria-label="Özet" id="kpis"></section>
+
+  <section class="card">
+    <div class="head">
+      <h2 class="serif">Günlük aktif kişi</h2>
+      <div class="small">Uygulamada o gün en az bir şey yapan cihaz sayısı · son 30 gün</div>
+    </div>
+    <div class="chart">
+      <div class="y" id="yax"></div>
+      <div class="plot"><svg id="plot" width="100%" height="100%" viewBox="0 0 600 190" preserveAspectRatio="none" role="img"></svg></div>
+      <div class="x" id="xax"></div>
+    </div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h2 class="serif">Ne kullanılıyor?</h2>
+        <div class="small" id="featNote"></div>
+      </div>
+      <div class="rows" id="feats"></div>
+      <div class="foot">Kontrol Eleği: yalnız "netliğe varan" sayılır; yazılanlar hiçbir zaman gelmez.</div>
+    </section>
+
+    <section class="card night">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h2 class="serif">Birlikte nefes · 21:00</h2>
+        <div class="small">Her akşam katılan kişi · son 7 gün</div>
+      </div>
+      <div class="tg" id="tg"></div>
+      <div class="foot"><span id="tgAvg"></span><span>Uygulamada eşik: 20 kişi</span></div>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="card">
+      <div class="head">
+        <h2 class="serif">Ülkeler</h2>
+        <div class="small" id="ccNote"></div>
+      </div>
+      <div class="rows" style="gap:10px" id="ccs"></div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2 class="serif">En çok kaydedilen sözler</h2>
+        <div class="small">Bu hafta (pazartesiden beri) · kalp sayısı</div>
+      </div>
+      <div id="quotes"></div>
+    </section>
+  </div>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <div class="head">
+      <h2 class="serif">Gerisi kendi panellerinde</h2>
+      <div class="small">Bu sayfa onları kopyalamaz; tek tıkla açar</div>
+    </div>
+    <div class="panels" id="panels"></div>
+  </section>
+
+  <footer>
+    <span>Erişim: yönetim anahtarı (ADMIN_KEY)</span>
+    <span>Kaynak: D1 toplamları (stoa_day, stoa_country, together_day, quote_hearts_week, stoa_members, coach_day)</span>
+    <span>Yalnız okunur: bu sayfadan hiçbir şey değiştirilmez</span>
+    <button type="button" id="logout">Bu tarayıcıda anahtarı unut</button>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var API = 'https://stoikos-backend.stoikos-app.workers.dev';
+  var KEY_STORE = 'stoikos_panel_key';
+  var RANGE_STORE = 'stoikos_panel_range';
+  var COST = 0.025;
+  var $ = function (id) { return document.getElementById(id); };
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  var memKey = store(KEY_STORE) || '';
+  var range = store(RANGE_STORE) || '7';
+  if (['today', '7', '30'].indexOf(range) < 0) range = '7';
+  var quotes = {};
+  fetch('quotes.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (q) { quotes = q || {}; if (last) renderQuotes(last.hearts); }).catch(function () {});
+
+  var fmtN = function (n) { return Math.round(n).toLocaleString('tr-TR'); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  var WD = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt'];
+  function dayStr(off) { return new Date(Date.now() - off * 86400000).toISOString().slice(0, 10); }
+  function dObj(s) { return new Date(s + 'T12:00:00Z'); }
+  function shortDate(s) { var d = dObj(s); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; }
+  var regionName = null;
+  try { regionName = new Intl.DisplayNames(['tr'], { type: 'region' }); } catch (e) {}
+  function ccName(cc) { if (!/^[A-Z]{2}$/.test(cc)) return cc; try { return regionName ? regionName.of(cc) : cc; } catch (e) { return cc; } }
+  function delta(cur, prev, unit) {
+    if (!prev) return '';
+    var p = Math.round((cur - prev) / prev * 100);
+    return ' · önceki ' + unit + ' ' + fmtN(prev) + (p ? ' (' + (p > 0 ? '+' : '') + p + '%)' : '');
+  }
+
+  function showGate(msg) {
+    $('app').hidden = true; $('gate').hidden = false;
+    $('gateErr').textContent = msg || '';
+    $('key').focus();
+  }
+  $('gate').addEventListener('submit', function (e) {
+    e.preventDefault();
+    memKey = $('key').value.trim();
+    if (!memKey) return;
+    store(KEY_STORE, memKey);
+    load();
+  });
+  $('logout').addEventListener('click', function () { store(KEY_STORE, null); memKey = ''; $('key').value = ''; showGate(); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+    b.addEventListener('click', function () { range = b.getAttribute('data-r'); store(RANGE_STORE, range); paintSeg(); load(); });
+  });
+  function paintSeg() {
+    Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-r') === range ? 'true' : 'false'); });
+  }
+
+  var last = null;
+  function load() {
+    if (!memKey) { showGate(); return; }
+    $('updated').textContent = 'Yükleniyor…';
+    fetch(API + '/admin/stats?range=' + range, { headers: { Authorization: 'Bearer ' + memKey } })
+      .then(function (r) {
+        if (r.status === 401) { store(KEY_STORE, null); memKey = ''; showGate('Anahtar yanlış. Cloudflare\'deki ADMIN_KEY ile aynı olmalı.'); return null; }
+        if (r.status === 429) { showGate('Çok fazla yanlış deneme. Bir saat sonra yeniden dene.'); return null; }
+        if (!r.ok) throw new Error('Sunucu ' + r.status);
+        return r.json();
+      })
+      .then(function (d) {
+        if (!d) return;
+        $('gate').hidden = true; $('app').hidden = false; $('loadErr').hidden = true;
+        last = d; render(d);
+      })
+      .catch(function (e) {
+        $('gate').hidden = true; $('app').hidden = false;
+        $('loadErr').hidden = false; $('loadErr').textContent = 'Veri alınamadı (' + e.message + '). Bağlantını kontrol edip sayfayı yenile.';
+        $('updated').textContent = '';
+      });
+  }
+
+  function num(v) { v = Number(v); return isFinite(v) ? v : 0; }
+
+  function render(d) {
+    var days = num(d.days) || 1;
+    var today = range === 'today';
+    var gen = new Date(d.generatedAt || Date.now());
+    $('updated').textContent = 'Son güncelleme: ' + gen.toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+    var a = d.active || {}, m = d.members || {}, c = d.coach || {};
+    var act = num(a.total) / days, prevAct = num(a.prevTotal) / days;
+    var members = num(m.total), fMax = num(m.founderMax) || 10000;
+    var unit = today ? 'gün' : (days + ' gün');
+    var kpis = [
+      { l: today ? 'BUGÜN AKTİF' : 'GÜNLÜK AKTİF', v: fmtN(act), s: (today ? 'bugün' : 'günlük ortalama') + delta(act, prevAct, unit).replace(/^ · /, ' · ') },
+      { l: 'YENİ ÜYE', v: fmtN(num(m.new)), s: (today ? 'bugün katılan' : 'son ' + days + ' günde') + delta(num(m.new), num(m.prevNew), unit) },
+      { l: 'STOA ÜYELERİ', v: fmtN(members), s: 'Kurucu üyeliğe ' + fmtN(num(m.founderLeft)) + ' yer kaldı', meter: Math.min(100, members / fMax * 100) },
+      { l: 'KOÇ MESAJI', v: fmtN(num(c.messages)), s: 'tahmini maliyet ≈ $' + (num(c.messages) * COST).toFixed(2) + delta(num(c.messages), num(c.prevMessages), unit) },
+    ];
+    $('kpis').innerHTML = kpis.map(function (k) {
+      return '<div class="kpi"><div class="l">' + k.l + '</div><div class="v serif">' + k.v + '</div><div class="s">' + esc(k.s) + '</div>' +
+        (k.meter != null ? '<div class="meter" aria-hidden="true"><i style="width:' + k.meter.toFixed(1) + '%"></i></div>' : '') + '</div>';
+    }).join('');
+
+    // 30 günlük çizgi (boş günler 0)
+    var map = {};
+    (d.series || []).forEach(function (r) { map[r.day] = num(r.n); });
+    var s = [], labels = [];
+    for (var i = 29; i >= 0; i--) { var k = dayStr(i); s.push(map[k] || 0); labels.push(k); }
+    var peak = Math.max.apply(null, s.concat([10]));
+    var step = Math.pow(10, Math.floor(Math.log10(peak)));
+    var max = Math.ceil(peak / step) * step;
+    var W = 600, H = 190;
+    var pts = s.map(function (v, i) { return [i * (W / 29), H - v / max * H]; });
+    var line = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+    var winW = days >= 30 ? W : days === 7 ? 6 * (W / 29) + 10 : 12;
+    var plotStyle = getComputedStyle(document.documentElement);
+    var teal = plotStyle.getPropertyValue('--teal').trim() || '#2B7476';
+    var grid = plotStyle.getPropertyValue('--line').trim() || '#E3DCCB';
+    $('plot').setAttribute('aria-label', 'Son 30 günde günlük aktif kişi; bugün ' + s[29] + ', en yüksek ' + Math.max.apply(null, s));
+    $('plot').innerHTML =
+      '<line x1="0" y1="0" x2="600" y2="0" stroke="' + grid + '" vector-effect="non-scaling-stroke"/>' +
+      '<line x1="0" y1="95" x2="600" y2="95" stroke="' + grid + '" vector-effect="non-scaling-stroke"/>' +
+      '<line x1="0" y1="190" x2="600" y2="190" stroke="' + grid + '" vector-effect="non-scaling-stroke"/>' +
+      '<rect x="' + (W - winW).toFixed(1) + '" y="0" width="' + winW.toFixed(1) + '" height="190" fill="' + teal + '" opacity="0.07"/>' +
+      '<path d="' + line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="' + teal + '" opacity="0.10"/>' +
+      '<path d="' + line + '" fill="none" stroke="' + teal + '" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>';
+    $('yax').innerHTML = '<span>' + fmtN(max) + '</span><span>' + fmtN(max / 2) + '</span><span>0</span>';
+    $('xax').innerHTML = [0, 7, 14, 21, 29].map(function (i) { return '<span>' + shortDate(labels[i]) + '</span>'; }).join('');
+
+    // Özellikler
+    var f = d.features || {};
+    var F = [['Nefes', num(f.breath)], ['Program günü', num(f.program)], ['Yansıma', num(f.journal)], ['Pratik', num(f.practice)], ['Kontrol Eleği', num(f.sieve), 1]];
+    var fM = Math.max.apply(null, F.map(function (x) { return x[1]; }).concat([1]));
+    $('featNote').textContent = today ? 'Bugün bu işi yapan kişi sayısı (her kişi her tür için günde bir kez)' : 'Son ' + days + ' günün toplamı (her kişi her tür için günde bir kez)';
+    $('feats').innerHTML = F.map(function (x) {
+      return '<div class="frow"><div>' + x[0] + '</div><div class="bar" aria-hidden="true"><i style="width:' + (x[1] / fM * 100).toFixed(1) + '%' + (x[2] ? ';background:var(--gold)' : '') + '"></i></div><div class="num">' + fmtN(x[1]) + '</div></div>';
+    }).join('');
+
+    // Birlikte nefes (son 7 gün)
+    var tm = {};
+    (d.together || []).forEach(function (r) { tm[r.day] = num(r.n); });
+    var T = [];
+    for (var j = 6; j >= 0; j--) { var dk = dayStr(j); T.push([WD[dObj(dk).getUTCDay()], tm[dk] || 0, j === 0]); }
+    var tMax = Math.max.apply(null, T.map(function (x) { return x[1]; }).concat([1]));
+    $('tg').innerHTML = T.map(function (x) {
+      return '<div><div class="n">' + fmtN(x[1]) + '</div><div class="b' + (x[2] ? ' today' : '') + '" aria-hidden="true" style="height:' + Math.round(x[1] / tMax * 110) + 'px"></div><div class="d">' + x[0] + '</div></div>';
+    }).join('');
+    var tSum = T.reduce(function (t, x) { return t + x[1]; }, 0);
+    $('tgAvg').textContent = 'Ortalama: ' + fmtN(tSum / 7) + ' kişi';
+
+    // Ülkeler
+    var cs = d.countries || {}, top = cs.top || [];
+    var cTot = top.reduce(function (t, x) { return t + num(x.n); }, 0);
+    $('ccNote').textContent = (today ? 'Bugün ' : 'Son ' + days + ' günde ') + fmtN(num(cs.distinct)) + ' ülke · günün ilk etkinliğinden';
+    if (!top.length) $('ccs').innerHTML = '<div class="empty">Henüz ülke verisi yok.</div>';
+    else {
+      var cMax = num(top[0].n) || 1;
+      $('ccs').innerHTML = top.slice(0, 8).map(function (x) {
+        var p = cTot ? Math.round(num(x.n) / cTot * 100) : 0;
+        return '<div class="crow"><span class="cc">' + esc(x.cc) + '</span><span>' + esc(ccName(x.cc)) + '</span><span class="bar" aria-hidden="true"><i style="width:' + (num(x.n) / cMax * 100).toFixed(1) + '%"></i></span><span class="num">%' + p + '</span></div>';
+      }).join('');
+    }
+
+    renderQuotes(d.hearts);
+  }
+
+  function renderQuotes(h) {
+    h = h || [];
+    if (!h.length) { $('quotes').innerHTML = '<div class="empty">Bu hafta henüz kalp yok.</div>'; return; }
+    $('quotes').innerHTML = h.slice(0, 5).map(function (x, i) {
+      var q = quotes[x.id] || {};
+      return '<div class="q"><span class="r serif">' + (i + 1) + '</span><span style="display:flex;flex-direction:column;gap:4px"><span class="t serif">' + esc(q.t || '—') + '</span><span class="small">' + esc(q.a || '') + (q.a ? ' · ' : '') + 'söz no. ' + esc(x.id) + '</span></span>' +
+        '<span class="h"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 C5 15 3 11.5 3 8.5 A4.5 4.5 0 0 1 12 6.5 A4.5 4.5 0 0 1 21 8.5 C21 11.5 19 15 12 20 Z" fill="var(--heart)"/></svg>' + fmtN(num(x.n)) + '</span></div>';
+    }).join('');
+  }
+
+  var P = [
+    ['App Store Connect', 'https://appstoreconnect.apple.com', 'İndirmeler, mağaza sayfası dönüşümü, puan ve yorumlar, çökme raporları.'],
+    ['RevenueCat', 'https://app.revenuecat.com', 'Gelir, deneme → abone oranı, iptaller, aylık / yıllık dağılımı.'],
+    ['Anthropic Console', 'https://console.anthropic.com', 'Koçun gerçek API harcaması ve kullanım sınırı.'],
+    ['Cloudflare', 'https://dash.cloudflare.com', 'Sunucu hataları ve günlükleri, site ziyaretçileri (Web Analytics), D1 veritabanı.'],
+  ];
+  $('panels').innerHTML = P.map(function (p) {
+    return '<a href="' + p[1] + '" target="_blank" rel="noopener"><span class="nm">' + p[0] + '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 L16 8 M10 8 H16 V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wh">' + p[2] + '</span></a>';
+  }).join('');
+
+  paintSeg();
+  load();
+})();
+</script>
+</body>
+</html>
