@@ -117,6 +117,12 @@ details .txt{padding:0 12px 12px;max-height:340px;overflow:auto}
 textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);color:var(--ink);font:16px/1.4 var(--body)}
 .cmd{padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
 .cmd label{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.opts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 24px}
+.opts fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.opts legend{float:left;font-size:12px;letter-spacing:1.2px;color:var(--mute);font-weight:600;margin-right:6px}
+.opts label{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:32px;cursor:pointer}
+.opts input{accent-color:var(--teal);width:18px;height:18px}
+.hint{color:var(--mute);font-size:12px}
 .chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
 .chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:13px;min-height:32px}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:calc(100% - 32px);z-index:5}
@@ -154,6 +160,16 @@ textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:1
         <label for="order">Genel Müdür'e görev ver. Giriş gerektiren yerlerdeki veriyi de yapıştır (support@ e-postaları, App Store Connect sayıları, reklam sonuçları). Herkese açık sayfalara ajanlar kendisi bakar.</label>
         <textarea id="order" rows="3" placeholder="ör. Aralık'ta Türkiye'de abonelikleri artırmak için ne yapabiliriz?"></textarea>
         <button class="btn main" type="submit" id="sendBtn" style="flex:none">Gönder</button>
+        <div class="opts">
+          <fieldset><legend>Çalışma biçimi</legend>
+            <label><input type="radio" name="pace" id="paceN" value="normal" checked> Normal</label>
+            <label><input type="radio" name="pace" id="paceC" value="careful"> Dikkatli <span class="hint">(daha yavaş, daha titiz)</span></label>
+          </fieldset>
+          <fieldset><legend>Nerede çalışsın</legend>
+            <label><input type="radio" name="where" id="whereM" value="mac" checked> Bu Mac'te <span class="hint">(uygulama açıkken)</span></label>
+            <label><input type="radio" name="where" id="whereC" value="cloud"> Bulutta <span class="hint">(Mac kapalıyken de)</span></label>
+          </fieldset>
+        </div>
         <div class="chips" aria-label="Hazır görevler">
           <button type="button" data-q="Aşağıdaki kullanıcı bildirimlerini incele, hataları önceliklendir ve her birine cevap taslağı hazırla:&#10;&#10;">Kullanıcı bildirimleri</button>
           <button type="button" data-q="Stoacılık ve meditasyon uygulamalarında rakipler ne yapıyor? Fiyat, özellik ve mağaza sunumu açısından kısa rapor hazırla.">Rakip raporu</button>
@@ -173,6 +189,8 @@ textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:1
 // ─────────── Sabitler ───────────
 var REPO='https://github.com/suleymaninon-blip/stoikos-app';
 var CCR='Claude Code Remote';
+var ARTIFACT='https://claude.ai/artifact/GsXgTrYyBC8juftPrU2oWY';
+function opt(t,extra){var o=Object.assign({},extra||{});if(t&&t.careful){o.modelTier='complex';o.effort='high'}return o}
 var I={
   gm:'<path d="M12 3 3 7.5h18z"/><path d="M4.5 9.5v8M9.5 9.5v8M14.5 9.5v8M19.5 9.5v8M3 20h18"/>',
   dev:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
@@ -260,13 +278,13 @@ async function webTools(){
     if(!sv||!sv.tools||!sv.tools.length)return null;
     var d={};sv.tools.forEach(function(x){d[x.name]=x.description||''});
     if(!('navigate' in d)||!('get_page_text' in d))return null;
-    var pages=0;
+    var pages=0,maxPages=8;
     function mk(name,label,first){
       return{name:label,
         description:clip('Claude uygulamasının tarayıcısındaki "'+name+'" aracı. Argümanları "args" nesnesinde ver (ilk deneme: '+first+'). Hata dönerse mesaja göre argümanları düzeltip bir kez daha dene. Aracın kendi açıklaması: '+(d[name]||'yok'),1000),
         inputSchema:{type:'object',properties:{args:{type:'object',description:'Aracın argümanları'}},required:['args']},
         execute:async function(input,ctx){
-          if(name==='navigate'){pages++;if(pages>8)throw new Error('Bu iş için sayfa sınırı (8) doldu; elindekiyle raporu yaz.')}
+          if(name==='navigate'){pages++;if(pages>maxPages)throw new Error('Bu iş için sayfa sınırı ('+maxPages+') doldu; elindekiyle raporu yaz.')}
           var a=(input&&typeof input.args==='object'&&input.args)||{};
           if(name==='navigate'&&a.url&&!/^https:\/\//.test(String(a.url)))throw new Error('Yalnız https:// adresleri açılabilir.');
           var r=await mcp.callTool(BROWSER,name,a,{signal:ctx&&ctx.signal});
@@ -274,7 +292,7 @@ async function webTools(){
           return clip(typeof out==='string'?out:JSON.stringify(out),24000);
         }};
     }
-    webState={tools:function(){pages=0;return[mk('navigate','sayfa_ac','{"url":"https://..."}'),mk('get_page_text','sayfa_metni','{}')]}};
+    webState={tools:function(careful){pages=0;maxPages=careful?15:8;return[mk('navigate','sayfa_ac','{"url":"https://..."}'),mk('get_page_text','sayfa_metni','{}')]}};
     return webState;
   }catch(e){return null}
 }
@@ -296,12 +314,12 @@ function agentPrompt(t,a,brief,fix,web){
   (fix?'\n\nGenel Müdür önceki raporunu geri gönderdi, şunu düzelt:\n'+fix+'\n\nÖnceki raporun:\n'+clip((t.reports||{})[a.id],4000):'')+
   (t.feedback?'\n\nSüleyman\'ın notu: '+t.feedback:'')+
   '\n\nSüleyman\'ın asıl görevi ve verdiği veri:\n"""\n'+clip(t.order,12000)+'\n"""'+
-  '\n\nRaporunu Türkçe, sade ve somut yaz; en çok 450 kelime. Başlıklar: Bulgular, Öneri, Gerekenler (veri/karar/kaynak). Markdown yıldız ve diyez kullanma; madde için "•" kullan.';
+  (t.careful?'\n\nAcele etme: önce iyice düşün, her bulguyu iki kez kontrol et, emin olmadığını açıkça belirt.':'')+'\n\nRaporunu Türkçe, sade ve somut yaz; en çok '+(t.careful?900:450)+' kelime. Başlıklar: Bulgular, Öneri, Gerekenler (veri/karar/kaynak). Markdown yıldız ve diyez kullanma; madde için "•" kullan.';
 }
-function consPrompt(t,round){
+function consPrompt(t,round,last){
   var rs=(t.assignments||[]).map(function(x){var a=AGI[x.agent];return '=== '+(a?a.name:x.agent)+' ('+x.agent+') ===\n'+clip((t.reports||{})[x.agent]||'(rapor yok)',5000)}).join('\n\n');
   return CONTEXT+'\n\nSen Stoikos\'un Genel Müdürüsün. Ajanların raporları geldi. Kontrol et: eksik, çelişkili ya da kurallara aykırı (uydurma sayı/alıntı, sıralama, gizlilik) bir şey var mı? '+
-  (round===0?'Ciddi bir eksik varsa o ajanı "rework" listesine yaz (en çok 2). Yoksa rework boş.':'Bu son tur: rework boş olmalı.')+
+  (!last?'Ciddi bir eksik varsa o ajanı "rework" listesine yaz (en çok 2). Yoksa rework boş.':'Bu son tur: rework boş olmalı.')+(t.careful?' Dikkatli mod: titiz ol, her iddiayı raporlarla karşılaştır.':'')+
   ' Sonra Süleyman için tek bir toplu rapor hazırla.'+
   (t.code?' Bu bir kod işi: "codePrompt" alanına, onay sonrası Claude Code oturumuna verilecek kendi başına anlaşılır görev metnini yaz (ne yapılacak, neden, hangi ekran/dosya olabilir, kabul ölçütü, test). ':' codePrompt boş olsun. ')+
   '\n\nYalnız şu JSON ile cevap ver:\n{"summary":"3-5 cümle özet","recommendation":"ne yapılmasını öneriyorsun","cost":"para/zaman maliyeti ya da \\"yok\\"","risk":"riskler","nextSteps":["onaylanırsa yapılacak adımlar; Süleyman\'ın kendisinin yapacakları dahil"],"rework":[{"agent":"id","why":"..."}],"codePrompt":""}'+
@@ -311,13 +329,14 @@ function consPrompt(t,round){
 async function runTask(id){
   if(running[id])return;
   var t=byId(id);if(!t)return;
+  if(t.where==='cloud'){startCloud(t);return}
   if(!sample){toast('Claude bağlantısı yok; uygulamayı Claude içinden aç.');return}
   running[id]=true;render();
   try{
     // 1) Planlama
     if(!t.assignments||!t.assignments.length||t.status==='planning'||t.replan){
       t.status='planning';await save(id,{status:'planning',chain:addStep(t,'Genel Müdür','Görevi inceliyor ve ajanlara bölüyor.'),error:null});render();
-      var plan=await sample.json(planPrompt(t),{cache:false});
+      var plan=await sample.json(planPrompt(t),opt(t,{cache:false}));
       var as=Array.isArray(plan&&plan.assignments)?plan.assignments:[];
       as=as.filter(function(x){return x&&AGI[x.agent]&&x.agent!=='gm'}).slice(0,4).map(function(x){return{agent:String(x.agent),brief:clip(x.brief||t.order,1500)}});
       if(!as.length)as=[{agent:'grw',brief:t.order}];
@@ -331,10 +350,12 @@ async function runTask(id){
     // 2) Ajanlar (eksik raporlar)
     await runAgents(t,t.assignments.filter(function(x){return !(t.reports||{})[x.agent]}),null);
     // 3) Toplama (en çok bir düzeltme turu)
-    for(var round=0;round<2;round++){
+    var maxR=t.careful?3:2;
+    for(var round=0;round<maxR;round++){
       t.status='consolidating';await save(id,{status:'consolidating',chain:addStep(t,'Genel Müdür',round?'Düzeltilen raporları yeniden kontrol ediyor.':'Raporları kontrol edip topluyor.')});render();
-      var g=await sample.json(consPrompt(t,round),{cache:false});
-      var rw=(round===0&&Array.isArray(g&&g.rework))?g.rework.filter(function(x){return x&&AGI[x.agent]&&(t.assignments||[]).some(function(a){return a.agent===x.agent})}).slice(0,2):[];
+      var last=round===maxR-1;
+      var g=await sample.json(consPrompt(t,round,last),opt(t,{cache:false}));
+      var rw=(!last&&Array.isArray(g&&g.rework))?g.rework.filter(function(x){return x&&AGI[x.agent]&&(t.assignments||[]).some(function(a){return a.agent===x.agent})}).slice(0,2):[];
       if(rw.length){
         t.status='work';await save(id,{status:'work',chain:addStep(t,'Genel Müdür','Geri gönderdi: '+rw.map(function(x){return AGI[x.agent].name+' ('+clip(x.why,120)+')'}).join('; '))});render();
         await runAgents(t,rw.map(function(x){var a=(t.assignments||[]).filter(function(y){return y.agent===x.agent})[0];return{agent:x.agent,brief:a?a.brief:t.order,fix:String(x.why||'')}}),true);
@@ -363,9 +384,9 @@ async function runAgents(t,list,isFix){
       var r;
       if(w){
         await save(t.id,{chain:addStep(t,a.name,'İnternette herkese açık sayfalara bakıyor.')});
-        try{r=await sample(agentPrompt(t,a,x.brief,isFix?x.fix:null,true),{tools:w.tools()})}
-        catch(e2){if(e2&&(e2.code==='tools_unavailable')){webState=false;r=await sample(agentPrompt(t,a,x.brief,isFix?x.fix:null,false),{cache:false})}else throw e2}
-      }else r=await sample(agentPrompt(t,a,x.brief,isFix?x.fix:null,false),{cache:false});
+        try{r=await sample(agentPrompt(t,a,x.brief,isFix?x.fix:null,true),opt(t,{tools:w.tools(t.careful)}))}
+        catch(e2){if(e2&&(e2.code==='tools_unavailable')){webState=false;r=await sample(agentPrompt(t,a,x.brief,isFix?x.fix:null,false),opt(t,{cache:false}))}else throw e2}
+      }else r=await sample(agentPrompt(t,a,x.brief,isFix?x.fix:null,false),opt(t,{cache:false}));
       var reps=Object.assign({},t.reports||{});reps[x.agent]=clip(r.text,9000)+(r.truncated?'\n\n(Rapor uzunluk sınırında kesildi.)':'');t.reports=reps;
       await save(t.id,{reports:reps,chain:addStep(t,a.name,isFix?'Düzeltilmiş raporu Genel Müdür\'e verdi.':'Raporunu Genel Müdür\'e verdi.')});render();
     }catch(e){
@@ -387,7 +408,7 @@ async function approve(t){
 async function askFix(t,note){
   t.feedback=note;t.replan=true;t.status='planning';
   await save(t.id,{feedback:note,replan:true,status:'planning',chain:addStep(t,'Süleyman','Düzeltme istedi: '+note)});
-  toast('Not Genel Müdür\'e gitti; yeniden çalışıyor.');runTask(t.id);
+  toast('Not Genel Müdür\'e gitti; yeniden çalışıyor.');if(t.where==='cloud')startCloud(t);else runTask(t.id);
 }
 async function reject(t){
   t.status='rejected';
@@ -402,34 +423,59 @@ function codeSessionPrompt(t){
   '\n\n=== Genel Müdür\'ün özeti ===\n'+((t.gm&&t.gm.summary)||'')+
   '\n\n=== Süleyman\'ın asıl isteği ===\n'+clip(t.order,4000);
 }
-async function startCode(t){
+async function ccrCreate(input){
   var mcp=await claude.use('mcp').catch(function(){return null});
-  var fail=async function(msg){
-    await save(t.id,{chain:addStep(t,'Genel Müdür','Kod oturumu açılamadı: '+msg)});
-    toast('Kod oturumu açılamadı. "Görev metnini kopyala" ile elle başlatabilirsin.');render();
-  };
-  if(!mcp){return fail('bağlantı bu pencerede kullanılamıyor')}
+  if(!mcp)throw{code:'unavailable',message:'bağlantı bu pencerede kullanılamıyor'};
   try{
-    var env=null;
-    try{
-      var le=await mcp.callTool(CCR,'list_environments',{limit:20});
-      var envs=(le&&le.payload&&le.payload.environments)||[];
-      for(var i=0;i<envs.length;i++)if(envs[i].name==='stoikos-app'){env=envs[i].environment_id;break}
-    }catch(e){}
-    var input={prompt:codeSessionPrompt(t),title:clip('Stoikos · '+t.title,90),source_url:REPO};
-    if(env)input.environment_id=env;
-    var r=await mcp.callTool(CCR,'create_session',input);
-    var p=r&&r.payload,s=JSON.stringify(p||'');
-    var m=s.match(/session_[A-Za-z0-9]+/);
-    var url=m?'https://claude.ai/code/'+m[0]:null;
+    var le=await mcp.callTool(CCR,'list_environments',{limit:20});
+    var envs=(le&&le.payload&&le.payload.environments)||[];
+    for(var i=0;i<envs.length;i++)if(envs[i].name==='stoikos-app'){input.environment_id=envs[i].environment_id;break}
+  }catch(e){}
+  var r=await mcp.callTool(CCR,'create_session',input);
+  var m=JSON.stringify((r&&r.payload)||'').match(/session_[A-Za-z0-9]+/);
+  return m?'https://claude.ai/code/'+m[0]:null;
+}
+function ccrMsg(e){
+  var c=e&&e.code;
+  return c==='server_not_connected'?'Claude Code Remote bağlayıcısı bağlı değil (claude.ai Ayarlar → Bağlayıcılar)':c==='needs_reauth'?'Claude Code Remote yeniden bağlanmalı (claude.ai Ayarlar → Bağlayıcılar)':c==='approval_required'||c==='not_granted'?'bağlayıcı izni verilmedi':c==='blocked_by_policy'?'kuruluş kuralı engelledi':c==='tool_error'?clip(e.message,200):c==='unavailable'?e.message:'bağlantı sorunu ('+(c||'hata')+')';
+}
+function cloudPrompt(t){
+  var roles=AG.filter(function(a){return a.id!=='gm'}).map(function(a){return '- '+a.id+' · '+a.name+': '+a.role}).join('\n');
+  return 'Bu bir Stoa Yönetim Merkezi bulut görevidir. Sen Stoikos\'un Genel Müdürüsün. Süleyman\'ın bilgisayarı kapalı olabilir: işi baştan sona kendin bitir, kimseye soru sorma, onay bekleme.\n\n'+
+  'Bu oturumda stoikos-app deposu açık: önce CLAUDE.md\'yi oku. KOD DEĞİŞTİRME, commit, push ya da PR yapma; bu yalnız araştırma ve rapor işi.\n\n'+
+  CONTEXT+'\n\nAjanların (id · ad: rol):\n'+roles+'\n\n'+
+  'Yapılacaklar:\n1. Görevi 1-4 ajana böl, her birine net bir brif yaz.\n2. Her ajanı ayrı bir alt ajan (Agent aracı) olarak çalıştır; rolünü, brifini, Stoikos kurallarını ve görev metnini ver. cmp, sup, mkt, grw ajanları WebSearch/WebFetch ile herkese açık kaynaklara bakabilir (giriş gerektiren yere girmez, bir şey göndermez); kaynak adreslerini raporun sonunda yazsınlar. Raporlar Türkçe, düz metin (yıldız/diyez yok), en çok '+(t.careful?900:450)+' kelime.\n'+
+  '3. Raporları kontrol et; eksik, çelişkili ya da kurallara aykırı olanı ajana geri gönder (en çok '+(t.careful?2:1)+' tur).'+(t.careful?' DİKKATLİ MOD: acele etme, her iddiayı kaynağıyla doğrula.':'')+'\n'+
+  '4. Toplu raporu yaz ve Yönetim Merkezi\'ne kaydet: ArtifactData aracını kullan (görünmüyorsa ToolSearch ile "ArtifactData" yükle). url: '+ARTIFACT+', collection: "tasks", doc_id: "'+t.id+'". Önce action "get" ile oku (version ve chain\'i al), sonra action "update" ile if_version vererek şu alanları yaz:\n'+
+  '   status: "appr", title (en çok 70 karakter), priority: "p1"|"p2"|"p3", code: true/false (kod değişikliği gerekiyorsa true; o zaman gm.codePrompt\'a onay sonrası kod oturumuna verilecek kendi başına anlaşılır görev metnini yaz), assignments: [{agent, brief}], reports: {"<agent id>": "rapor metni"}, gm: {summary, recommendation, cost, risk, nextSteps: [..], codePrompt}, chain: okuduğun chain + yeni adımlar [{who, what, at: <epoch ms>}] (ör. Genel Müdür\'ün bölmesi, her ajanın raporu, geri gönderimler), updatedAt: <epoch ms>.\n'+
+  '   Yazma reddedilirse (sürüm değişti) yeniden oku ve tekrar dene. İş yapılamazsa status: "failed", error: "neden" yaz.\n'+
+  '5. Bitince Süleyman\'a bu oturumda iki cümlelik Türkçe özet yaz.\n\n'+
+  '=== Süleyman\'ın görevi ===\n'+clip(t.order,15000)+(t.feedback?'\n\n=== Süleyman\'ın düzeltme notu (önceki rapora) ===\n'+t.feedback+'\nÖnceki özet: '+((t.gm&&t.gm.summary)||''):'');
+}
+async function startCloud(t){
+  if(running[t.id])return;running[t.id]=true;render();
+  try{
+    await save(t.id,{status:'work',error:null,chain:addStep(t,'Genel Müdür','Görevi buluta taşıyor; Mac kapalı ya da uykudayken de sürecek.')});
+    var inp={prompt:cloudPrompt(t),title:clip('Yönetim · '+(t.title||t.order),90),source_url:REPO};if(t.careful)inp.effort='high';
+    var url=await ccrCreate(inp);
+    t.status='work';t.cloudSession=url;
+    await save(t.id,{status:'work',cloudSession:url,chain:addStep(t,'Genel Müdür','Bulutta çalışıyor. Rapor hazır olunca burada "Onayını bekliyor" sütununa düşer.')});
+    toast('Görev bulutta başladı.');
+  }catch(e){
+    var msg=ccrMsg(e);t.status='failed';t.error='Bulut oturumu açılamadı: '+msg;
+    await save(t.id,{status:'failed',error:t.error,chain:addStep(t,'Genel Müdür',t.error)});
+  }finally{delete running[t.id];render()}
+}
+async function startCode(t){
+  try{
+    var url=await ccrCreate({prompt:codeSessionPrompt(t),title:clip('Stoikos · '+t.title,90),source_url:REPO});
     t.status='live';t.session=url;
     await save(t.id,{status:'live',session:url,decidedAt:now(),chain:addStep(t,'Süleyman','Onayladı.')});
     await save(t.id,{chain:addStep(t,'Geliştirme','Claude Code oturumu açıldı; PR gelince birleştirmeyi Süleyman onaylayacak.')});
     toast('Onaylandı. Kod oturumu açıldı.');render();
   }catch(e){
-    var c=e&&e.code;
-    var msg=c==='server_not_connected'?'Claude Code Remote bağlayıcısı bağlı değil (claude.ai Ayarlar → Bağlayıcılar)':c==='needs_reauth'?'Claude Code Remote yeniden bağlanmalı (claude.ai Ayarlar → Bağlayıcılar)':c==='approval_required'||c==='not_granted'?'bağlayıcı izni verilmedi':c==='blocked_by_policy'?'kuruluş kuralı engelledi':c==='tool_error'?clip(e.message,200):'bağlantı sorunu ('+(c||'hata')+')';
-    await fail(msg);
+    await save(t.id,{chain:addStep(t,'Genel Müdür','Kod oturumu açılamadı: '+ccrMsg(e))});
+    toast('Kod oturumu açılamadı. "Kod görev metnini kopyala" ile elle başlatabilirsin.');render();
   }
 }
 function copyText(s){
@@ -551,6 +597,8 @@ function chips(t){
   else if(t.status==='failed')h+='<span class="chip p1">Durdu</span>';
   if(t.priority==='p1')h+='<span class="chip p1">Acil</span>';else if(t.priority==='p2')h+='<span class="chip p2">Önemli</span>';
   if(t.code)h+='<span class="chip code">Kod</span>';
+  if(t.where==='cloud')h+='<span class="chip">Bulutta</span>';
+  if(t.careful)h+='<span class="chip">Dikkatli</span>';
   (t.assignments||[]).slice(0,2).forEach(function(x){if(AGI[x.agent])h+='<span class="chip">'+esc(AGI[x.agent].name)+'</span>'});
   if((t.assignments||[]).length>2)h+='<span class="chip">+'+((t.assignments||[]).length-2)+'</span>';
   return h;
@@ -584,7 +632,7 @@ function file(){
       '<li>Ajanlar raporlarını Genel Müdür\'e verir; eksik olanı geri gönderir.</li>'+
       '<li>Genel Müdür tek bir toplu rapor hazırlar ve sana getirir.</li>'+
       '<li>Onaylarsın, düzeltme istersin ya da reddedersin. Kod işi onaylanınca bir Claude Code oturumu açılır; PR\'ı yine sen onaylarsın.</li></ol>'+
-      '<p class="note">Rakip Analizi, Kullanıcı Destek, Pazarlama ve Büyüme, uygulama Mac\'teki Claude uygulamasında açıkken herkese açık sayfaları (App Store sayfaları, yorumlar) kendisi okur; ilk seferde izin sorulur. Giriş gerektiren paneller (App Store Connect, RevenueCat) ve e-postalar görülmez: o veriyi görev kutusuna yapıştır. Her çalışma Claude kullanımından düşer.</p></div>';
+      '<p class="note">Rakip Analizi, Kullanıcı Destek, Pazarlama ve Büyüme, uygulama Mac\'teki Claude uygulamasında açıkken herkese açık sayfaları (App Store sayfaları, yorumlar) kendisi okur; ilk seferde izin sorulur. Giriş gerektiren paneller (App Store Connect, RevenueCat) ve e-postalar görülmez: o veriyi görev kutusuna yapıştır. Her çalışma Claude kullanımından düşer.</p><p class="note"><b>Dikkatli</b>: daha güçlü model, daha uzun düşünme, bir tur daha kontrol; daha yavaş ve daha çok kullanım. <b>Bulutta</b>: iş Claude\'un bulut sunucusunda bir Claude Code oturumunda yürür; Mac kapalı ya da uykudayken de biter, rapor buraya gelir.</p></div>';
     return;
   }
   var g=t.gm||null;
@@ -605,7 +653,8 @@ function file(){
       '<div id="noBox" hidden><p class="note">Bu iş kapatılsın mı?</p><div class="actions" style="margin-top:8px"><button type="button" class="btn" id="noYes">Evet, reddet</button><button type="button" class="btn quiet" id="noCancel">Vazgeç</button></div></div>'+
       '<p class="note">'+(t.code?'Kod onaydan sonra da doğrudan canlıya çıkmaz: PR gelir, birleştirmeyi sen onaylarsın.':'Ajanlar para harcamaz, e-posta göndermez, paylaşım yapmaz; onaylanınca adımlar sana kalır.')+'</p>';
   }
-  if((t.status==='failed'||((t.status==='planning'||t.status==='work'||t.status==='consolidating')&&!running[t.id]))&&isOwner)
+  if(t.where==='cloud'&&t.cloudSession&&t.status!=='live'&&t.status!=='rejected')h+='<p class="note">Bulut oturumu: <a class="link" href="'+esc(t.cloudSession)+'" target="_blank" rel="noopener">Claude Code\'da izle</a>. Mac kapalıyken de sürer; bitince rapor buraya gelir.</p>';
+  if(isOwner&&(t.status==='failed'||(t.where!=='cloud'&&(t.status==='planning'||t.status==='work'||t.status==='consolidating')&&!running[t.id])))
     h+='<div class="actions"><button type="button" class="btn main" id="resumeBtn">Devam ettir</button></div><p class="note">İş yarıda kaldıysa (pencere kapandı, sınır doldu) kaldığı yerden sürer.</p>';
   if(t.status==='live'&&t.code&&!t.session)h+='<div class="actions"><button type="button" class="btn main" id="retryCode">Kod oturumunu yeniden dene</button></div>';
   // Ajan raporları
@@ -647,13 +696,14 @@ $('cmd').onsubmit=async function(e){
   $('sendBtn').disabled=true;
   try{
     var ref=db.collection('tasks').doc();
-    var t={order:clip(q,20000),title:clip(q.split('\n')[0],70),status:'planning',priority:'p3',code:false,assignments:[],reports:{},
+    var careful=$('paceC').checked,cloud=$('whereC').checked;
+    var t={careful:careful,where:cloud?'cloud':'mac',order:clip(q,20000),title:clip(q.split('\n')[0],70),status:cloud?'work':'planning',priority:'p3',code:false,assignments:[],reports:{},
       chain:[{who:'Süleyman',what:clip(q,300),at:now()}],createdAt:now(),updatedAt:now()};
     await ref.set(t);
     t.id=ref.id;
     if(!byId(t.id))T.unshift(t);
     sel=t.id;$('order').value='';toast('Genel Müdür görevi aldı.');
-    runTask(t.id);
+    if(cloud)startCloud(t);else runTask(t.id);
   }catch(err){toast('Görev kaydedilemedi: '+((err&&err.code)||'hata'))}
   finally{$('sendBtn').disabled=false}
 };
@@ -675,10 +725,12 @@ render();
   db.collection('tasks').orderBy('createdAt','desc').limit(300).onSnapshot(function(snap){
     if(!snap.metadata.fromCache)clearTimeout(timer);
     var local={};T.forEach(function(t){local[t.id]=t});
+    var prevStatus={};T.forEach(function(t){prevStatus[t.id]=t.status});
     // Bu pencerede çalışan görevin nesnesi akışın elinde: onu koru (yazımlar ondan gidiyor).
     T=snap.docs.map(function(d){
       if(running[d.id]&&local[d.id])return local[d.id];
       var x=Object.assign({},d.data());x.id=d.id;return x});
+    if(loaded)T.forEach(function(t){if(t.status==='appr'&&prevStatus[t.id]&&prevStatus[t.id]!=='appr'&&!running[t.id]&&t.where==='cloud')notify('Bulut raporu hazır: '+t.title)});
     loaded=true;render();
   },function(err){clearTimeout(timer);loaded=true;banner('<span>Pano okunamadı ('+esc(err&&err.code)+'). Sayfayı yeniden aç.</span>');render()});
   setupDesk();
