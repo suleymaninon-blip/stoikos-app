@@ -1,0 +1,640 @@
+<title>Stoa Yönetim Merkezi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications","menu-bar"]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Düzen: solda kadro (Genel Müdür + 8 ajan), ortada brifing + iş akışı panosu + emir satırı, sağda seçili işin dosyası (Genel Müdür'ün toplu raporu üstte). */
+:root{
+  --bg:#F3EFE6; --panel:#FBF8F2; --ink:#1D2A2F; --ink2:#3C4A50; --mute:#5E6B70; --line:#E2DACB; --soft:#ECE5D6;
+  --teal:#2B7476; --tealInk:#1F5C5E; --gold:#A8792E; --goldSoft:#F3E6CC;
+  --ok:#2F7A4A; --okSoft:#DDEFE2; --warn:#9A6212; --warnSoft:#F6E7C9; --bad:#A6402A; --badSoft:#F6DED6;
+  --onAccent:#FFFFFF;
+  --display:"Cormorant Garamond",Georgia,serif; --body:Jost,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121719; --panel:#1A2125; --ink:#ECE6DA; --ink2:#CBC4B6; --mute:#9AA6AA; --line:#2B353A; --soft:#222B30;
+  --teal:#5FA9AB; --tealInk:#86C5C7; --gold:#D6AA5C; --goldSoft:#3A3020;
+  --ok:#7CC496; --okSoft:#1F3528; --warn:#E3B061; --warnSoft:#3A2F1C; --bad:#E58A72; --badSoft:#3D2520;
+  --onAccent:#0E1416; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121719; --panel:#1A2125; --ink:#ECE6DA; --ink2:#CBC4B6; --mute:#9AA6AA; --line:#2B353A; --soft:#222B30;
+  --teal:#5FA9AB; --tealInk:#86C5C7; --gold:#D6AA5C; --goldSoft:#3A3020;
+  --ok:#7CC496; --okSoft:#1F3528; --warn:#E3B061; --warnSoft:#3A2F1C; --bad:#E58A72; --badSoft:#3D2520;
+  --onAccent:#0E1416; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.app{max-width:1480px;margin:0 auto;padding-block:16px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+.banner{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;border-radius:12px;font-size:14px;background:var(--warnSoft);color:var(--ink)}
+.banner .btn{flex:none}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-size:12px;letter-spacing:2.2px;color:var(--tealInk);font-weight:600}
+h1{margin:0;font:600 34px/1 var(--display)}
+h2{margin:0;font:600 22px/1.15 var(--display);text-wrap:balance}
+h3{margin:0;font:600 12px/1.3 var(--body);letter-spacing:1.4px;color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;display:flex;gap:8px;align-items:baseline}
+.stat strong{font:600 22px/1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.hot{border-color:var(--gold);background:var(--goldSoft)}
+.grid{display:grid;grid-template-columns:236px minmax(0,1fr) 380px;gap:14px;align-items:start}
+@media (max-width:1240px){.grid{grid-template-columns:220px minmax(0,1fr)}.file{grid-column:1/-1}}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;min-width:0}
+.crew{padding:12px;display:flex;flex-direction:column;gap:4px}
+.crew h3{padding:4px 6px 6px}
+.ag{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:10px;border:1px solid transparent;background:none;text-align:left;width:100%;min-height:48px}
+.ag:hover{background:var(--soft)}
+.ag[aria-pressed="true"]{background:var(--soft);border-color:var(--line)}
+.av{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--tealInk);flex:none}
+.av svg{width:18px;height:18px}
+.ag.gm .av{background:var(--teal);color:var(--onAccent)}
+.ag .nm{font-weight:500;font-size:14px;line-height:1.25}
+.ag .st{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.busy{background:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent)}
+.dot.wait{background:var(--gold)}
+.sep{height:1px;background:var(--line);margin:6px 4px}
+.boardwrap{display:flex;flex-direction:column;gap:14px;min-width:0}
+.brief{padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.brief .av{width:40px;height:40px;background:var(--teal);color:var(--onAccent)}
+.brief p{margin:4px 0 0;color:var(--ink2);max-width:76ch}
+.when{font-size:12px;color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;overflow-x:auto;padding:2px 2px 6px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.colh{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.colh span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.colh.appr h3{color:var(--warn)}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:6px;width:100%}
+.task:hover{border-color:var(--teal)}
+.task[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 25%,transparent)}
+.task .t{font-weight:500;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:var(--soft);font-size:12px;color:var(--ink2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.p1{background:var(--badSoft);color:var(--bad)}
+.chip.p2{background:var(--warnSoft);color:var(--warn)}
+.chip.code{background:var(--goldSoft);color:var(--gold)}
+.chip.ok{background:var(--okSoft);color:var(--ok)}
+.chip.run::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+@media (prefers-reduced-motion:no-preference){.chip.run::before{animation:pulse 1.2s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.25}}
+.empty{font-size:13px;color:var(--mute);padding:10px 4px}
+.welcome{padding:18px;display:flex;flex-direction:column;gap:8px}
+.welcome ol{margin:0;padding-left:20px;color:var(--ink2)}
+.file{padding:16px 18px;display:flex;flex-direction:column;gap:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:1240px){.file{position:static;max-height:none}}
+.gmr{background:var(--bg);border:1px solid var(--line);border-left:0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.gmr .hd{display:flex;gap:10px;align-items:center}
+.gmr .hd .av{width:30px;height:30px;background:var(--teal);color:var(--onAccent)}
+.gmr .hd .av svg{width:16px;height:16px}
+.kv{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 10px;font-size:14px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.steps{margin:0;padding-left:18px;font-size:14px;color:var(--ink2)}
+.txt{font-size:14px;color:var(--ink2);white-space:pre-line;overflow-wrap:anywhere}
+details{border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+details summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px;min-height:44px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(-135deg)}
+details .txt{padding:0 12px 12px;max-height:340px;overflow:auto}
+.chain{display:flex;flex-direction:column;border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.step{position:relative;padding:0 0 10px}
+.step::before{content:"";position:absolute;left:-21px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.step:last-child::before{background:var(--gold)}
+.step .who{font-size:12px;color:var(--mute)}
+.step .what{font-size:14px;color:var(--ink2);overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:500;flex:1;white-space:nowrap}
+.btn.main{background:var(--teal);border-color:var(--teal);color:var(--onAccent)}
+.btn.quiet{flex:none}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px;flex:none}
+.note{font-size:13px;color:var(--mute);margin:0}
+.err{font-size:13px;color:var(--bad);margin:0}
+textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);color:var(--ink);font:16px/1.4 var(--body)}
+.cmd{padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.cmd label{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:13px;min-height:32px}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:calc(100% - 32px);z-index:5}
+.link{color:var(--tealInk)}
+@media (prefers-reduced-motion:no-preference){.task,.ag{transition:background .15s,border-color .15s}}
+</style>
+
+<div class="app">
+  <div class="banner" id="banner" hidden></div>
+
+  <header>
+    <div>
+      <div class="eyebrow">STOIKOS · YÖNETİM MERKEZİ</div>
+      <h1>Stoa Yönetim Merkezi</h1>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="grid">
+    <nav class="card crew" aria-label="Kadro" id="crew"></nav>
+
+    <div class="boardwrap">
+      <section class="card brief" aria-label="Genel Müdür brifingi">
+        <div class="av" aria-hidden="true" id="gmIcon"></div>
+        <div>
+          <h2 id="hello">Merhaba Süleyman</h2>
+          <div class="when" id="when"></div>
+          <p id="briefText">Pano yükleniyor…</p>
+        </div>
+      </section>
+
+      <section class="board" aria-label="İş akışı" id="board"></section>
+
+      <form class="card cmd" id="cmd">
+        <label for="order">Genel Müdür'e görev ver. Elindeki veriyi de yapıştır (kullanıcı e-postası, App Store sayıları, reklam sonuçları): ajanlar yalnız burada verdiğini ve Stoikos'un kurallarını bilir.</label>
+        <textarea id="order" rows="3" placeholder="ör. Aralık'ta Türkiye'de abonelikleri artırmak için ne yapabiliriz?"></textarea>
+        <button class="btn main" type="submit" id="sendBtn" style="flex:none">Gönder</button>
+        <div class="chips" aria-label="Hazır görevler">
+          <button type="button" data-q="Aşağıdaki kullanıcı bildirimlerini incele, hataları önceliklendir ve her birine cevap taslağı hazırla:&#10;&#10;">Kullanıcı bildirimleri</button>
+          <button type="button" data-q="Stoacılık ve meditasyon uygulamalarında rakipler ne yapıyor? Fiyat, özellik ve mağaza sunumu açısından kısa rapor hazırla.">Rakip raporu</button>
+          <button type="button" data-q="Önümüzdeki 2 haftanın Instagram planını çıkar (@stoikos.app, EN ağırlıklı + kısa TR satır).">Instagram planı</button>
+          <button type="button" data-q="Bu haftaki indirme ve abonelik sayılarına bak, daha fazla indirme ve abonelik için öneriler getir. Sayılar:&#10;&#10;">Haftalık büyüme</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="card file" aria-label="İş dosyası" id="file"></aside>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+// ─────────── Sabitler ───────────
+var REPO='https://github.com/suleymaninon-blip/stoikos-app';
+var CCR='Claude Code Remote';
+var I={
+  gm:'<path d="M12 3 3 7.5h18z"/><path d="M4.5 9.5v8M9.5 9.5v8M14.5 9.5v8M19.5 9.5v8M3 20h18"/>',
+  dev:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+  qa:'<path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',
+  sup:'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/>',
+  mkt:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
+  ads:'<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2-1 2-2.5 2c-1.2 0-2.1-.6-2.6-1.6M12 6.5V8M12 16v1.5"/>',
+  cnt:'<path d="M5 4h10l4 4v12H5z"/><path d="M14 4v5h5M8 13h8M8 16h6"/>',
+  grw:'<path d="M4 18l5-5 4 3 7-8"/><path d="M15 8h5v5"/>',
+  cmp:'<circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5"/>'
+};
+function ic(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(I[k]||I.gm)+'</svg>'}
+
+var AG=[
+  {id:'gm',name:'Genel Müdür',job:'Emirleri alır, böler, takip eder, raporları toplar'},
+  {id:'dev',name:'Geliştirme',job:'Hata düzeltme, güncelleme',role:'Stoikos\'un yazılım geliştiricisisin (Expo/React Native uygulama, Cloudflare Worker sunucu, Cloudflare Pages site). Kodu göremiyorsun: sorunu ve olası nedenleri açıkla, hangi ekran/bileşenin etkilenebileceğini tahmin et, adım adım düzeltme planı ve risk yaz. Kesin olmayanı "tahmin" diye işaretle. Asıl inceleme onaydan sonra Claude Code oturumunda yapılacak.'},
+  {id:'qa',name:'Kalite & Test',job:'Her güncellemeyi yayından önce kontrol',role:'Kalite ve test sorumlususun. Önerilen değişiklik ya da sürüm için kontrol listesi hazırla: hangi cihaz/ekran boyutları, 6 dil, açık/koyu tema, Hareketi Azalt, bildirimler, ücretsiz/Plus ayrımı, gizlilik kuralları. Riskleri ve "yayına çıkmamalı" koşullarını açıkça yaz.'},
+  {id:'sup',name:'Kullanıcı Destek',job:'support@ e-postaları, mağaza yorumları',role:'Kullanıcı destek sorumlususun. Gelen bildirimleri sınıflandır (hata / istek / soru / övgü), aynı sorunları birleştir, her biri için kısa, sıcak, dürüst bir cevap taslağı yaz (kullanıcının dilinde). Koç terapi değildir; sağlık/kriz durumunda profesyonel yardım öner. Cevapta olmayan özellik vaat etme.'},
+  {id:'mkt',name:'Pazarlama & Sosyal Medya',job:'Instagram, videolar, metinler',role:'Pazarlama ve sosyal medya sorumlususun. Instagram @stoikos.app dünyaya hitap eder: önce İngilizce açıklama, altında kısa Türkçe satır. Paylaşım = öneri, övünme değil. Uydurma kullanıcı sayısı, uydurma alıntı yok; sözler gerçekten o yazarda geçmeli. Somut paylaşım takvimi, metin ve görsel fikirleri yaz.'},
+  {id:'ads',name:'Reklam & Bütçe',job:'Kampanya planı, harcama/gelir takibi',role:'Reklam ve bütçe sorumlususun. Kampanya planı, kanal (Apple Search Ads, Instagram/Meta, TikTok), bütçe dağılımı, ölçüm (kurulum başına maliyet, deneme→abone) ve durdurma kuralı öner. Başlangıç bütçesi ayda $300–500. Para harcamazsın; Süleyman onaylarsa kendisi açar, ona adım adım kurulum yaz. Verilmeyen sonucu uydurma.'},
+  {id:'cnt',name:'İçerik',job:'Yeni programlar, sözler, 6 dil çeviri',role:'İçerik sorumlususun. Yeni 7 günlük programlar (her gün okuma ≈1 dk + akşam sorusu + beden pratiği), sözler ve çeviriler. Kurallar: söz gerçekten o yazarda geçmeli (eser/bölüm belli), internet sözlerine güvenme; program akışı TR konu+başlıklar → onay → TR tam metin → onay → 6 dil. Zor konularda güvenlik notu ekle.'},
+  {id:'grw',name:'Büyüme',job:'İndirme ve abonelik stratejileri',role:'Büyüme sorumlususun. İndirme, deneme ve abonelik sayılarını yorumla (yalnız sana verilen sayılar), mağaza sayfası (ASO), ilk açılış, ödeme duvarı ve elde tutma için ölçülebilir deneyler öner. Her deney: hipotez, değişiklik, ölçüt, süre. Topluluk kuralı: sıralama/yarış/kıyas yok.'},
+  {id:'cmp',name:'Rakip Analizi',job:'Rakipleri izler, rapor hazırlar',role:'Rakip analisti sin. Stoacılık ve meditasyon uygulamalarını (ör. Stoic., Daily Stoic, Calm, Headspace, Waking Up) fiyat, özellik, mağaza sunumu ve konumlandırma açısından karşılaştır. İnternete erişimin yok: bilgin eskimiş olabilir, bunu belirt ve Süleyman\'ın neyi kontrol etmesi gerektiğini yaz. Stoikos için fırsat ve tehditleri çıkar.'}
+];
+var AGI={};AG.forEach(function(a){AGI[a.id]=a});
+var COLS=[['in','Gelen'],['gm','Genel Müdür'],['work','Ajanlarda'],['appr','Onayını bekliyor'],['live','Devrede']];
+
+var CONTEXT=[
+'STOIKOS hakkında (her işte geçerli):',
+'- Stoacı felsefe + farkındalık mobil uygulaması (önce iOS, sonra Android; web: stoikos.app/app). Kurucu: Süleyman. Dil: Türkçe konuş.',
+'- Özellikler: günün sözü (164 doğrulanmış söz, 15 yazar), 12 kavram (sesli anlatım), filozoflar, nefes çiçeği, günlük/yansıma, Kontrol Eleği, 7 günlük programlar (her gün bir gün açılır; her ay en az bir yeni program), yapay zekâ koç (Claude), İzler (program sikkeleri, "Bir arkadaşına öner"), her akşam 21:00 Birlikte nefes, Stoa\'nın nabzı (yalnız toplam sayılar).',
+'- 6 dil: TR, EN, DE, RU, FR, ES. 5 tema.',
+'- Para: STOIKOS PLUS $6,99/ay, $49,99/yıl, 14 gün deneme. Ücretsiz: sözler, kavramlar, filozoflar, nefes, günlük pratik, ilerleme, Kontrol Eleği, Birlikte nefes. Plus: koç, tüm programlar, sesli anlatım, yeni içerik.',
+'- Teknik: Expo/React Native; sunucu Cloudflare Worker (main\'e girince otomatik canlıya çıkar); site Cloudflare Pages; yönetim paneli stoikos.app/panel.',
+'- Kurallar: uydurma sayı, uydurma alıntı/atıf yok. Topluluk yalnız toplam sayı; isim, sıralama, yarış, kıyas yok. Günlük yazısı cihazda kalır. Sunucuya yeni veri eklenirse gizlilik metni güncellenir. Koç terapi değildir. Reklam/videoda uydurma toplam yok. Kullanıcılar 18+.',
+'- Elinde gerçek veri yoksa uydurma: hangi veriye ihtiyaç olduğunu ve Süleyman\'ın nereden bakacağını (App Store Connect, RevenueCat, Anthropic Console, Cloudflare, stoikos.app/panel) yaz.'
+].join('\n');
+
+// ─────────── Yardımcılar ───────────
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var clip=function(s,n){s=String(s==null?'':s);return s.length>n?s.slice(0,n-1)+'…':s};
+var now=function(){return Date.now()};
+var fmtT=function(ms){try{return new Date(ms).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
+var tt;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(function(){$('toast').hidden=true},3200)}
+function banner(html){$('banner').innerHTML=html;$('banner').hidden=!html}
+var SAMPLE_ERR={not_granted:'Bu uygulamanın Claude\'u kullanmasına izin verilmedi.',sampling_disabled:'Bu hesapta Claude kullanılamıyor.',rate_limited:'Claude kullanım sınırına ulaşıldı; biraz sonra "Devam ettir" ile sürdür.',session_expired:'Claude oturumu kapanmış; yeniden giriş yap.',refused:'Claude bu isteği yanıtlamadı; görevi farklı yaz.',invalid_json:'Genel Müdür\'ün cevabı okunamadı; "Devam ettir" ile tekrar dene.',prompt_too_large:'Görev ya da raporlar çok uzun; daha kısa yaz.'};
+function errText(e){return (e&&SAMPLE_ERR[e.code])||('Bağlantı sorunu ('+((e&&e.code)||'bilinmiyor')+'). "Devam ettir" ile sürdür.')}
+
+// ─────────── Durum ───────────
+var db=null,sample=null,desk=null,user=null,isOwner=true;
+var T=[];             // görevler (db'den)
+var sel=null,filter=null;
+var running={};       // bu pencerede çalışan görevler
+var loaded=false;
+
+function col(t){if(t.status==='failed')return'in';if(t.status==='planning'||t.status==='consolidating')return'gm';return t.status}
+function byId(id){for(var i=0;i<T.length;i++)if(T[i].id===id)return T[i];return null}
+
+// Görev yazımı: aynı göreve yazımlar sırayla
+var wq={};
+function save(id,patch){
+  var p=(wq[id]||Promise.resolve()).then(function(){patch.updatedAt=now();return db.doc('tasks/'+id).update(patch)}).catch(function(e){console.warn(e);toast('Kaydedilemedi: '+(e&&e.code||'hata'))});
+  wq[id]=p;return p;
+}
+function addStep(t,who,what){var c=(t.chain||[]).slice();c.push({who:who,what:clip(what,600),at:now()});t.chain=c;return c}
+
+// ─────────── Akış: Genel Müdür → ajanlar → Genel Müdür → Süleyman ───────────
+function agentList(){return AG.filter(function(a){return a.id!=='gm'}).map(function(a){return '- '+a.id+': '+a.name+' — '+a.job}).join('\n')}
+
+function planPrompt(t){
+  return CONTEXT+'\n\nSen Stoikos\'un Genel Müdürüsün. Süleyman sana bir görev verdi. Görevi uygun ajanlara böl (1-4 ajan). Ajanlar:\n'+agentList()+
+  '\n\nKurallar: Kod değişikliği gerektiren işe "dev" ve "qa" ver ve code=true yap. Sadece gerekli ajanları seç. Her ajana kendi işini net anlatan kısa bir brif yaz.'+
+  '\n\nYalnız şu JSON ile cevap ver:\n{"title":"en çok 70 karakter iş başlığı","priority":"p1|p2|p3","code":false,"assignments":[{"agent":"grw","brief":"..."}],"note":"Süleyman\'a tek cümle: işi nasıl böldün"}'+
+  '\n\nSüleyman\'ın görevi:\n"""\n'+t.order+'\n"""'+(t.feedback?'\n\nSüleyman\'ın düzeltme notu (önceki rapora):\n"""\n'+t.feedback+'\n"""\nÖnceki toplu rapor özeti: '+((t.gm&&t.gm.summary)||''):'');
+}
+function agentPrompt(t,a,brief,fix){
+  return CONTEXT+'\n\nRolün: '+a.name+'. '+a.role+
+  '\n\nGenel Müdür\'ün sana verdiği iş:\n'+brief+
+  (fix?'\n\nGenel Müdür önceki raporunu geri gönderdi, şunu düzelt:\n'+fix+'\n\nÖnceki raporun:\n'+clip((t.reports||{})[a.id],4000):'')+
+  (t.feedback?'\n\nSüleyman\'ın notu: '+t.feedback:'')+
+  '\n\nSüleyman\'ın asıl görevi ve verdiği veri:\n"""\n'+clip(t.order,12000)+'\n"""'+
+  '\n\nRaporunu Türkçe, sade ve somut yaz; en çok 450 kelime. Başlıklar: Bulgular, Öneri, Gerekenler (veri/karar/kaynak). Markdown yıldız ve diyez kullanma; madde için "•" kullan.';
+}
+function consPrompt(t,round){
+  var rs=(t.assignments||[]).map(function(x){var a=AGI[x.agent];return '=== '+(a?a.name:x.agent)+' ('+x.agent+') ===\n'+clip((t.reports||{})[x.agent]||'(rapor yok)',5000)}).join('\n\n');
+  return CONTEXT+'\n\nSen Stoikos\'un Genel Müdürüsün. Ajanların raporları geldi. Kontrol et: eksik, çelişkili ya da kurallara aykırı (uydurma sayı/alıntı, sıralama, gizlilik) bir şey var mı? '+
+  (round===0?'Ciddi bir eksik varsa o ajanı "rework" listesine yaz (en çok 2). Yoksa rework boş.':'Bu son tur: rework boş olmalı.')+
+  ' Sonra Süleyman için tek bir toplu rapor hazırla.'+
+  (t.code?' Bu bir kod işi: "codePrompt" alanına, onay sonrası Claude Code oturumuna verilecek kendi başına anlaşılır görev metnini yaz (ne yapılacak, neden, hangi ekran/dosya olabilir, kabul ölçütü, test). ':' codePrompt boş olsun. ')+
+  '\n\nYalnız şu JSON ile cevap ver:\n{"summary":"3-5 cümle özet","recommendation":"ne yapılmasını öneriyorsun","cost":"para/zaman maliyeti ya da \\"yok\\"","risk":"riskler","nextSteps":["onaylanırsa yapılacak adımlar; Süleyman\'ın kendisinin yapacakları dahil"],"rework":[{"agent":"id","why":"..."}],"codePrompt":""}'+
+  '\n\nSüleyman\'ın görevi:\n"""\n'+clip(t.order,6000)+'\n"""'+(t.feedback?'\nSüleyman\'ın düzeltme notu: '+t.feedback:'')+'\n\nRaporlar:\n'+rs;
+}
+
+async function runTask(id){
+  if(running[id])return;
+  var t=byId(id);if(!t)return;
+  if(!sample){toast('Claude bağlantısı yok; uygulamayı Claude içinden aç.');return}
+  running[id]=true;render();
+  try{
+    // 1) Planlama
+    if(!t.assignments||!t.assignments.length||t.status==='planning'||t.replan){
+      t.status='planning';await save(id,{status:'planning',chain:addStep(t,'Genel Müdür','Görevi inceliyor ve ajanlara bölüyor.'),error:null});render();
+      var plan=await sample.json(planPrompt(t),{cache:false});
+      var as=Array.isArray(plan&&plan.assignments)?plan.assignments:[];
+      as=as.filter(function(x){return x&&AGI[x.agent]&&x.agent!=='gm'}).slice(0,4).map(function(x){return{agent:String(x.agent),brief:clip(x.brief||t.order,1500)}});
+      if(!as.length)as=[{agent:'grw',brief:t.order}];
+      var seen={};as=as.filter(function(x){if(seen[x.agent])return false;seen[x.agent]=1;return true});
+      t.title=clip((plan&&plan.title)||t.title,80);t.priority=['p1','p2','p3'].indexOf(plan&&plan.priority)>=0?plan.priority:'p3';
+      t.code=!!(plan&&plan.code)||as.some(function(x){return x.agent==='dev'});
+      t.assignments=as;t.reports=t.replan?{}:(t.reports||{});t.replan=false;t.status='work';
+      await save(id,{title:t.title,priority:t.priority,code:t.code,assignments:as,reports:t.reports,replan:false,status:'work',
+        chain:addStep(t,'Genel Müdür',((plan&&plan.note)?plan.note+' ':'')+'Dağıtıldı: '+as.map(function(x){return AGI[x.agent].name}).join(', ')+'.')});render();
+    }
+    // 2) Ajanlar (eksik raporlar)
+    await runAgents(t,t.assignments.filter(function(x){return !(t.reports||{})[x.agent]}),null);
+    // 3) Toplama (en çok bir düzeltme turu)
+    for(var round=0;round<2;round++){
+      t.status='consolidating';await save(id,{status:'consolidating',chain:addStep(t,'Genel Müdür',round?'Düzeltilen raporları yeniden kontrol ediyor.':'Raporları kontrol edip topluyor.')});render();
+      var g=await sample.json(consPrompt(t,round),{cache:false});
+      var rw=(round===0&&Array.isArray(g&&g.rework))?g.rework.filter(function(x){return x&&AGI[x.agent]&&(t.assignments||[]).some(function(a){return a.agent===x.agent})}).slice(0,2):[];
+      if(rw.length){
+        t.status='work';await save(id,{status:'work',chain:addStep(t,'Genel Müdür','Geri gönderdi: '+rw.map(function(x){return AGI[x.agent].name+' ('+clip(x.why,120)+')'}).join('; '))});render();
+        await runAgents(t,rw.map(function(x){var a=(t.assignments||[]).filter(function(y){return y.agent===x.agent})[0];return{agent:x.agent,brief:a?a.brief:t.order,fix:String(x.why||'')}}),true);
+        continue;
+      }
+      t.gm={summary:clip(g&&g.summary,2000),recommendation:clip(g&&g.recommendation,2000),cost:clip(g&&g.cost,500),risk:clip(g&&g.risk,1000),
+        nextSteps:(Array.isArray(g&&g.nextSteps)?g.nextSteps:[]).slice(0,10).map(function(s){return clip(s,300)}),
+        codePrompt:t.code?clip(g&&g.codePrompt,8000):''};
+      t.status='appr';
+      await save(id,{gm:t.gm,status:'appr',feedback:t.feedback||null,chain:addStep(t,'Genel Müdür','Toplu rapor hazır; onayın bekleniyor.')});
+      notify('Onayını bekliyor: '+t.title);
+      break;
+    }
+  }catch(e){
+    console.warn(e);
+    t.status='failed';t.error=errText(e);
+    await save(id,{status:'failed',error:t.error,chain:addStep(t,'Genel Müdür','Durdu: '+t.error)});
+  }finally{delete running[id];render()}
+}
+async function runAgents(t,list,isFix){
+  if(!list.length)return;
+  await Promise.all(list.map(async function(x){
+    var a=AGI[x.agent];
+    try{
+      var r=await sample(agentPrompt(t,a,x.brief,isFix?x.fix:null),{cache:false});
+      var reps=Object.assign({},t.reports||{});reps[x.agent]=clip(r.text,9000)+(r.truncated?'\n\n(Rapor uzunluk sınırında kesildi.)':'');t.reports=reps;
+      await save(t.id,{reports:reps,chain:addStep(t,a.name,isFix?'Düzeltilmiş raporu Genel Müdür\'e verdi.':'Raporunu Genel Müdür\'e verdi.')});render();
+    }catch(e){
+      if(e&&(e.code==='not_granted'||e.code==='sampling_disabled'||e.code==='rate_limited'||e.code==='session_expired'))throw e;
+      var reps2=Object.assign({},t.reports||{});reps2[x.agent]='(Bu ajan rapor veremedi: '+errText(e)+')';t.reports=reps2;
+      await save(t.id,{reports:reps2,chain:addStep(t,a.name,'Rapor veremedi.')});render();
+    }
+  }));
+}
+
+// ─────────── Süleyman'ın kararları ───────────
+async function approve(t){
+  if(t.code){await startCode(t);return}
+  t.status='live';
+  await save(t.id,{status:'live',decidedAt:now(),chain:addStep(t,'Süleyman','Onayladı.')});
+  await save(t.id,{chain:addStep(t,'Genel Müdür','Devreye alındı. Yapılacak adımlar dosyada.')});
+  toast('Onaylandı. Adımlar iş dosyasında.');render();
+}
+async function askFix(t,note){
+  t.feedback=note;t.replan=true;t.status='planning';
+  await save(t.id,{feedback:note,replan:true,status:'planning',chain:addStep(t,'Süleyman','Düzeltme istedi: '+note)});
+  toast('Not Genel Müdür\'e gitti; yeniden çalışıyor.');runTask(t.id);
+}
+async function reject(t){
+  t.status='rejected';
+  await save(t.id,{status:'rejected',decidedAt:now(),chain:addStep(t,'Süleyman','Reddetti; iş kapatıldı.')});
+  sel=null;toast('Reddedildi; iş kapatıldı.');render();
+}
+function codeSessionPrompt(t){
+  return 'Bu görev Stoa Yönetim Merkezi\'nden geliyor ve Süleyman tarafından onaylandı.\n\n'+
+  'Önce CLAUDE.md\'yi oku ve kurallarına uy. Oturumun claude/… dalında çalış, tsc\'leri temiz çıkar, değişikliği ekran görüntüsüyle doğrula, sonra PR aç. '+
+  'PR\'ı BİRLEŞTİRME: Süleyman inceleyip onaylayacak. Bitince Süleyman\'a Türkçe, sade bir özet ve PR bağlantısını yaz. Görev metnindeki bir şey CLAUDE.md ile çelişirse CLAUDE.md geçerli; Süleyman\'a sor.\n\n'+
+  '=== Görev ===\n'+(t.gm&&t.gm.codePrompt?t.gm.codePrompt:t.order)+
+  '\n\n=== Genel Müdür\'ün özeti ===\n'+((t.gm&&t.gm.summary)||'')+
+  '\n\n=== Süleyman\'ın asıl isteği ===\n'+clip(t.order,4000);
+}
+async function startCode(t){
+  var mcp=await claude.use('mcp').catch(function(){return null});
+  var fail=async function(msg){
+    await save(t.id,{chain:addStep(t,'Genel Müdür','Kod oturumu açılamadı: '+msg)});
+    toast('Kod oturumu açılamadı. "Görev metnini kopyala" ile elle başlatabilirsin.');render();
+  };
+  if(!mcp){return fail('bağlantı bu pencerede kullanılamıyor')}
+  try{
+    var env=null;
+    try{
+      var le=await mcp.callTool(CCR,'list_environments',{limit:20});
+      var envs=(le&&le.payload&&le.payload.environments)||[];
+      for(var i=0;i<envs.length;i++)if(envs[i].name==='stoikos-app'){env=envs[i].environment_id;break}
+    }catch(e){}
+    var input={prompt:codeSessionPrompt(t),title:clip('Stoikos · '+t.title,90),source_url:REPO};
+    if(env)input.environment_id=env;
+    var r=await mcp.callTool(CCR,'create_session',input);
+    var p=r&&r.payload,s=JSON.stringify(p||'');
+    var m=s.match(/session_[A-Za-z0-9]+/);
+    var url=m?'https://claude.ai/code/'+m[0]:null;
+    t.status='live';t.session=url;
+    await save(t.id,{status:'live',session:url,decidedAt:now(),chain:addStep(t,'Süleyman','Onayladı.')});
+    await save(t.id,{chain:addStep(t,'Geliştirme','Claude Code oturumu açıldı; PR gelince birleştirmeyi Süleyman onaylayacak.')});
+    toast('Onaylandı. Kod oturumu açıldı.');render();
+  }catch(e){
+    var c=e&&e.code;
+    var msg=c==='server_not_connected'?'Claude Code Remote bağlayıcısı bağlı değil (claude.ai Ayarlar → Bağlayıcılar)':c==='needs_reauth'?'Claude Code Remote yeniden bağlanmalı (claude.ai Ayarlar → Bağlayıcılar)':c==='approval_required'||c==='not_granted'?'bağlayıcı izni verilmedi':c==='blocked_by_policy'?'kuruluş kuralı engelledi':c==='tool_error'?clip(e.message,200):'bağlantı sorunu ('+(c||'hata')+')';
+    await fail(msg);
+  }
+}
+function copyText(s){
+  try{navigator.clipboard.writeText(s).then(function(){toast('Kopyalandı.')},function(){toast('Kopyalanamadı; metni seçip kopyala.')})}catch(e){toast('Kopyalanamadı; metni seçip kopyala.')}
+}
+function chatPrompt(t){
+  var g=t.gm||{};
+  return 'Stoa Yönetim Merkezi\'nden bir iş üzerine konuşmak istiyorum.\n\nİş: '+t.title+'\nGörev: '+t.order+'\n\nGenel Müdür\'ün özeti: '+(g.summary||'')+'\nÖneri: '+(g.recommendation||'')+'\nMaliyet: '+(g.cost||'')+'\nRisk: '+(g.risk||'')+
+  '\n\n'+(t.assignments||[]).map(function(x){return '--- '+(AGI[x.agent]?AGI[x.agent].name:x.agent)+' ---\n'+clip((t.reports||{})[x.agent],3000)}).join('\n\n');
+}
+
+// ─────────── Masaüstü ───────────
+async function notify(text){
+  if(desk&&desk.notification){desk.notification.show({body:clip(text,300)}).catch(function(){})}
+}
+function drawIcon(){
+  var c=document.createElement('canvas');c.width=c.height=256;var g=c.getContext('2d');
+  var bg=g.createLinearGradient(0,0,0,256);bg.addColorStop(0,'#2B7476');bg.addColorStop(1,'#163F41');
+  g.fillStyle=bg;g.beginPath();if(g.roundRect)g.roundRect(8,8,240,240,54);else g.rect(8,8,240,240);g.fill();
+  g.fillStyle='#F3E6CC';
+  g.beginPath();g.moveTo(128,50);g.lineTo(206,94);g.lineTo(50,94);g.closePath();g.fill();
+  g.fillRect(56,102,144,10);
+  [64,98,132,166].forEach(function(x){g.fillRect(x+4,120,18,70)});
+  g.fillRect(48,196,160,12);
+  g.fillStyle='#D6AA5C';g.beginPath();g.arc(128,80,9,0,Math.PI*2);g.fill();
+  return c.toDataURL('image/png');
+}
+function trayIcon(){
+  var c=document.createElement('canvas');c.width=c.height=36;var g=c.getContext('2d');g.fillStyle='#000';
+  g.beginPath();g.moveTo(18,3);g.lineTo(33,11);g.lineTo(3,11);g.closePath();g.fill();
+  g.fillRect(4,12.5,28,3);[6,16,26].forEach(function(x){g.fillRect(x,17,4,12)});g.fillRect(2,30,32,3.5);
+  return c.toDataURL('image/png');
+}
+var trayOk=false,lastTray='';
+function updateDesk(){
+  if(!desk||!desk.app)return;
+  var ap=T.filter(function(t){return t.status==='appr'});
+  desk.app.dock.setBadge(ap.length?String(ap.length):'').catch(function(){});
+  if(!trayOk||!desk.tray)return;
+  var key=ap.map(function(t){return t.id+t.title}).join('|');
+  if(key===lastTray)return;lastTray=key;
+  var menu=ap.slice(0,8).map(function(t){return{label:clip(t.title,60),click:function(){sel=t.id;desk.window.show().catch(function(){});render()}}});
+  if(!menu.length)menu.push({label:'Onay bekleyen iş yok',enabled:false});
+  menu.push({type:'separator'},{label:'Yönetim Merkezi\'ni aç',click:function(){desk.window.show().catch(function(){})}});
+  desk.tray.set({icon:trayIcon(),title:ap.length?String(ap.length):'',toolTip:ap.length?ap.length+' iş onayını bekliyor':'Onay bekleyen iş yok',menu:menu}).catch(function(){});
+}
+async function setupDesk(){
+  desk=await claude.use('desktop').catch(function(){return null});
+  if(!desk)return;
+  if(!desk.notification||!desk.window){
+    var st=await desk.install.state().catch(function(){return'unavailable'});
+    if(st==='available'){
+      banner('<span>Mac\'ine uygulama olarak kur: Dock simgesi, menü çubuğu ve onay bildirimleri açılır.</span><button class="btn main small" id="instBtn" type="button">Uygulama olarak yükle</button>');
+      $('instBtn').onclick=function(){desk.install.request().catch(function(){})};
+    }
+    return;
+  }
+  desk.app.dock.setIcon(drawIcon()).catch(function(){});
+  var ps=await desk.permissions.state().catch(function(){return{}});
+  if(ps['menu-bar']==='granted'){trayOk=true;updateDesk()}
+  if(ps.notifications!=='granted'||ps['menu-bar']!=='granted'){
+    if(ps.notifications==='denied'||ps['menu-bar']==='denied')return;
+    banner('<span>Onay bekleyen iş çıkınca haber vermem için bildirim ve menü çubuğu izni ver.</span><button class="btn main small" id="permBtn" type="button">İzin ver</button>');
+    $('permBtn').onclick=async function(){
+      await desk.permissions.request(['notifications','menu-bar']).catch(function(){});
+      var s=await desk.permissions.state().catch(function(){return{}});
+      if(s['menu-bar']==='granted'){trayOk=true;lastTray='';updateDesk()}
+      banner('');
+    };
+  }
+}
+
+// ─────────── Çizim ───────────
+function stats(){
+  var c={in:0,gm:0,work:0,appr:0,live:0};T.forEach(function(t){var k=col(t);if(k in c)c[k]++});
+  $('stats').innerHTML='<div class="stat hot"><strong>'+c.appr+'</strong><span>onayını bekliyor</span></div>'+
+    '<div class="stat"><strong>'+(c.work+c.gm)+'</strong><span>sürüyor</span></div>'+
+    '<div class="stat"><strong>'+c.in+'</strong><span>gelen</span></div>'+
+    '<div class="stat"><strong>'+c.live+'</strong><span>devrede</span></div>';
+  var h=new Date().getHours();
+  $('hello').textContent=(h<11?'Günaydın':h<18?'Merhaba':'İyi akşamlar')+' Süleyman';
+  var ap=T.filter(function(t){return t.status==='appr'});
+  var urgent=ap.filter(function(t){return t.priority==='p1'})[0]||ap[0];
+  var fail=T.filter(function(t){return t.status==='failed'}).length;
+  var s;
+  if(!loaded)s='Pano yükleniyor…';
+  else if(!T.length)s='Henüz iş yok. Aşağıdan bana bir görev ver; işi ajanlara bölerim, raporları kontrol edip toplarım ve kararını sana getiririm.';
+  else{
+    s=ap.length?('Onayını bekleyen '+ap.length+' iş var'+(urgent?'; önce şuna bak: "'+urgent.title+'".':'.')):'Onayını bekleyen iş yok.';
+    if(c.work+c.gm)s+=' '+(c.work+c.gm)+' iş üzerinde çalışılıyor.';
+    if(fail)s+=' '+fail+' iş durdu; dosyasından "Devam ettir" ile sürdürebilirsin.';
+  }
+  $('briefText').textContent=s;
+}
+function crew(){
+  var busy={},wait={};
+  T.forEach(function(t){
+    if(t.status==='appr'||t.status==='live'||t.status==='rejected')return;
+    (t.assignments||[]).forEach(function(x){if(!(t.reports||{})[x.agent])busy[x.agent]=(busy[x.agent]||0)+1});
+  });
+  T.forEach(function(t){if(t.status==='appr')(t.assignments||[]).forEach(function(x){wait[x.agent]=(wait[x.agent]||0)+1})});
+  var active=T.filter(function(t){return t.status!=='live'&&t.status!=='rejected'}).length;
+  var h='<h3>KADRO</h3>';
+  AG.forEach(function(a,i){
+    var n=busy[a.id]||0,w=wait[a.id]||0;
+    var st=a.id==='gm'?(active?active+' işi takip ediyor':'Görev bekliyor'):(n?n+' iş üzerinde':w?'Raporu onayında':'Boşta');
+    var dot=(a.id==='gm'&&active)||n?'busy':w?'wait':'';
+    h+='<button type="button" class="ag'+(a.id==='gm'?' gm':'')+'" data-a="'+a.id+'" aria-pressed="'+(filter===a.id)+'" title="'+esc(a.job)+'">'+
+       '<span class="av">'+ic(a.id)+'</span><span style="min-width:0"><div class="nm">'+esc(a.name)+'</div><div class="st">'+esc(st)+'</div></span><span class="dot '+dot+'" aria-hidden="true"></span></button>';
+    if(i===0)h+='<div class="sep" aria-hidden="true"></div>';
+  });
+  h+='<p class="note" style="padding:8px 6px 2px">Bir ajana bas: yalnız onun işleri görünür.</p>';
+  $('crew').innerHTML=h;
+  Array.prototype.forEach.call($('crew').querySelectorAll('.ag'),function(b){b.onclick=function(){var a=b.getAttribute('data-a');filter=(filter===a||a==='gm')?null:a;render()}});
+}
+function chips(t){
+  var h='';
+  if(running[t.id])h+='<span class="chip run">Çalışıyor</span>';
+  else if(t.status==='failed')h+='<span class="chip p1">Durdu</span>';
+  if(t.priority==='p1')h+='<span class="chip p1">Acil</span>';else if(t.priority==='p2')h+='<span class="chip p2">Önemli</span>';
+  if(t.code)h+='<span class="chip code">Kod</span>';
+  (t.assignments||[]).slice(0,2).forEach(function(x){if(AGI[x.agent])h+='<span class="chip">'+esc(AGI[x.agent].name)+'</span>'});
+  if((t.assignments||[]).length>2)h+='<span class="chip">+'+((t.assignments||[]).length-2)+'</span>';
+  return h;
+}
+function board(){
+  var weekAgo=now()-14*864e5;
+  var vis=T.filter(function(t){
+    if(t.status==='rejected')return false;
+    if(t.status==='live'&&(t.decidedAt||t.updatedAt||0)<weekAgo)return false;
+    return !filter||(t.assignments||[]).some(function(x){return x.agent===filter});
+  });
+  var h='';
+  COLS.forEach(function(c){
+    var list=vis.filter(function(t){return col(t)===c[0]});
+    h+='<div class="col"><div class="colh'+(c[0]==='appr'?' appr':'')+'"><h3>'+c[1].toLocaleUpperCase('tr-TR')+'</h3><span>'+list.length+'</span></div>';
+    if(!list.length)h+='<div class="empty">'+(c[0]==='appr'?'Kararını bekleyen yok':'Boş')+'</div>';
+    list.forEach(function(t){
+      h+='<button type="button" class="task" data-t="'+esc(t.id)+'" aria-pressed="'+(sel===t.id)+'"><span class="t">'+esc(t.title||clip(t.order,70))+'</span><span class="meta">'+chips(t)+'</span></button>';
+    });
+    h+='</div>';
+  });
+  $('board').innerHTML=h;
+  Array.prototype.forEach.call($('board').querySelectorAll('.task'),function(b){b.onclick=function(){sel=b.getAttribute('data-t');render();if(innerWidth<1240)$('file').scrollIntoView({behavior:'smooth',block:'start'})}});
+}
+function file(){
+  var t=sel?byId(sel):null;
+  if(!t){
+    $('file').innerHTML='<div class="welcome"><h2>Nasıl çalışır?</h2><ol>'+
+      '<li>Görevi Genel Müdür\'e yazarsın; elindeki veriyi de yapıştırırsın.</li>'+
+      '<li>Genel Müdür işi ajanlara böler.</li>'+
+      '<li>Ajanlar raporlarını Genel Müdür\'e verir; eksik olanı geri gönderir.</li>'+
+      '<li>Genel Müdür tek bir toplu rapor hazırlar ve sana getirir.</li>'+
+      '<li>Onaylarsın, düzeltme istersin ya da reddedersin. Kod işi onaylanınca bir Claude Code oturumu açılır; PR\'ı yine sen onaylarsın.</li></ol>'+
+      '<p class="note">Ajanlar internete, e-postana ya da App Store\'a bakamaz; yalnız verdiğin bilgiyle ve Stoikos\'un kurallarıyla çalışır. Her çalışma Claude kullanımından düşer.</p></div>';
+    return;
+  }
+  var g=t.gm||null;
+  var h='<div><h3>İŞ DOSYASI · '+esc(fmtT(t.createdAt))+'</h3><h2 style="margin-top:6px">'+esc(t.title||clip(t.order,70))+'</h2></div>';
+  h+='<div class="meta">'+chips(t)+(t.status==='live'?'<span class="chip ok">Devrede</span>':'')+'</div>';
+  if(t.error&&t.status==='failed')h+='<p class="err">'+esc(t.error)+'</p>';
+  if(g){
+    h+='<section class="gmr" aria-label="Genel Müdür\'ün toplu raporu"><div class="hd"><span class="av">'+ic('gm')+'</span><h3>GENEL MÜDÜR\'ÜN TOPLU RAPORU</h3></div>'+
+      '<div class="txt" style="color:var(--ink)">'+esc(g.summary)+'</div>'+
+      '<dl class="kv"><dt>Öneri</dt><dd>'+esc(g.recommendation||'—')+'</dd><dt>Maliyet</dt><dd>'+esc(g.cost||'—')+'</dd><dt>Risk</dt><dd>'+esc(g.risk||'—')+'</dd></dl>';
+    if(g.nextSteps&&g.nextSteps.length)h+='<div><h3 style="margin-bottom:6px">'+(t.status==='live'?'YAPILACAKLAR':'ONAYLANIRSA')+'</h3><ol class="steps">'+g.nextSteps.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol></div>';
+    h+='</section>';
+  }
+  if(t.session)h+='<p class="note">Kod oturumu: <a class="link" href="'+esc(t.session)+'" target="_blank" rel="noopener">Claude Code\'da aç</a></p>';
+  if(t.status==='appr'){
+    h+='<div class="actions"><button type="button" class="btn main" id="okBtn">'+(t.code?'Onayla, kodu başlat':'Onayla')+'</button><button type="button" class="btn" id="fixBtn">Düzeltme iste</button><button type="button" class="btn quiet" id="noBtn">Reddet</button></div>'+
+      '<div id="fixBox" hidden><label class="note" for="fixNote">Genel Müdür\'e notun:</label><textarea id="fixNote" rows="3" placeholder="ör. Bütçeyi $300\'e indir, TikTok\'u da düşün."></textarea><div class="actions" style="margin-top:8px"><button type="button" class="btn main" id="fixSend">Notu gönder</button><button type="button" class="btn quiet" id="fixCancel">Vazgeç</button></div></div>'+
+      '<div id="noBox" hidden><p class="note">Bu iş kapatılsın mı?</p><div class="actions" style="margin-top:8px"><button type="button" class="btn" id="noYes">Evet, reddet</button><button type="button" class="btn quiet" id="noCancel">Vazgeç</button></div></div>'+
+      '<p class="note">'+(t.code?'Kod onaydan sonra da doğrudan canlıya çıkmaz: PR gelir, birleştirmeyi sen onaylarsın.':'Ajanlar para harcamaz, e-posta göndermez, paylaşım yapmaz; onaylanınca adımlar sana kalır.')+'</p>';
+  }
+  if((t.status==='failed'||((t.status==='planning'||t.status==='work'||t.status==='consolidating')&&!running[t.id]))&&isOwner)
+    h+='<div class="actions"><button type="button" class="btn main" id="resumeBtn">Devam ettir</button></div><p class="note">İş yarıda kaldıysa (pencere kapandı, sınır doldu) kaldığı yerden sürer.</p>';
+  if(t.status==='live'&&t.code&&!t.session)h+='<div class="actions"><button type="button" class="btn main" id="retryCode">Kod oturumunu yeniden dene</button></div>';
+  // Ajan raporları
+  var as=t.assignments||[];
+  if(as.length){
+    h+='<div style="display:flex;flex-direction:column;gap:8px"><h3>AJAN RAPORLARI</h3>';
+    as.forEach(function(x){
+      var a=AGI[x.agent]||{name:x.agent},r=(t.reports||{})[x.agent];
+      h+='<details><summary><span class="av" style="width:26px;height:26px">'+ic(x.agent)+'</span>'+esc(a.name)+(r?'':' <span class="chip'+(running[t.id]?' run':'')+'">'+(running[t.id]?'Yazıyor':'Bekliyor')+'</span>')+'</summary>'+
+        '<div class="txt"><b>Genel Müdür\'ün brifi:</b> '+esc(x.brief)+'\n\n'+esc(r||'Rapor henüz gelmedi.')+'</div></details>';
+    });
+    h+='</div>';
+  }
+  h+='<details><summary>Görev metni</summary><div class="txt">'+esc(t.order)+(t.feedback?'\n\nDüzeltme notun: '+esc(t.feedback):'')+'</div></details>';
+  h+='<div><h3 style="margin-bottom:10px">EMİR ZİNCİRİ</h3><div class="chain">'+(t.chain||[]).map(function(s){return'<div class="step"><div class="who">'+esc(s.who)+' · '+esc(fmtT(s.at))+'</div><div class="what">'+esc(s.what)+'</div></div>'}).join('')+'</div></div>';
+  h+='<div class="actions"><button type="button" class="btn small" id="chatBtn">Claude ile konuşmak için kopyala</button>'+(t.code?'<button type="button" class="btn small" id="codeCopy">Kod görev metnini kopyala</button>':'')+'</div>';
+  $('file').innerHTML=h;
+  var on=function(id,fn){var e=$(id);if(e)e.onclick=fn};
+  on('okBtn',function(){this.disabled=true;approve(t)});
+  on('fixBtn',function(){$('fixBox').hidden=false;$('noBox').hidden=true;$('fixNote').focus()});
+  on('fixCancel',function(){$('fixBox').hidden=true});
+  on('fixSend',function(){var n=$('fixNote').value.trim();if(!n){$('fixNote').focus();return}askFix(t,clip(n,2000))});
+  on('noBtn',function(){$('noBox').hidden=false;$('fixBox').hidden=true});
+  on('noCancel',function(){$('noBox').hidden=true});
+  on('noYes',function(){reject(t)});
+  on('resumeBtn',function(){runTask(t.id)});
+  on('retryCode',function(){this.disabled=true;startCode(t)});
+  on('chatBtn',function(){copyText(chatPrompt(t))});
+  on('codeCopy',function(){copyText(codeSessionPrompt(t))});
+}
+function render(){stats();crew();board();file();$('sendBtn').disabled=!db||!isOwner;updateDesk()}
+
+// ─────────── Emir ───────────
+$('cmd').onsubmit=async function(e){
+  e.preventDefault();
+  var q=$('order').value.trim();if(!q){$('order').focus();return}
+  if(!db){toast('Kayıt yeri hazır değil; uygulamayı Claude içinden aç.');return}
+  if(!sample){toast('Claude bağlantısı yok; uygulamayı Claude içinden aç.');return}
+  $('sendBtn').disabled=true;
+  try{
+    var ref=db.collection('tasks').doc();
+    var t={order:clip(q,20000),title:clip(q.split('\n')[0],70),status:'planning',priority:'p3',code:false,assignments:[],reports:{},
+      chain:[{who:'Süleyman',what:clip(q,300),at:now()}],createdAt:now(),updatedAt:now()};
+    await ref.set(t);
+    t.id=ref.id;
+    if(!byId(t.id))T.unshift(t);
+    sel=t.id;$('order').value='';toast('Genel Müdür görevi aldı.');
+    runTask(t.id);
+  }catch(err){toast('Görev kaydedilemedi: '+((err&&err.code)||'hata'))}
+  finally{$('sendBtn').disabled=false}
+};
+Array.prototype.forEach.call(document.querySelectorAll('.chips button'),function(b){b.onclick=function(){$('order').value=b.getAttribute('data-q');$('order').focus();var v=$('order').value;$('order').setSelectionRange(v.length,v.length)}});
+
+// ─────────── Başlangıç ───────────
+$('gmIcon').innerHTML=ic('gm');
+$('when').textContent=new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
+render();
+(async function(){
+  if(!window.claude||!claude.use){banner('<span>Bu uygulama yalnız Claude içinde çalışır.</span>');loaded=true;render();return}
+  var res=await Promise.all([claude.use('db'),claude.use('sample'),claude.use('user')].map(function(p){return p.catch(function(){return null})}));
+  db=res[0];sample=res[1];user=res[2];
+  if(user){var o=await user.isOwner().catch(function(){return null});if(o===false)isOwner=false}
+  if(!db){banner('<span>İşlerin kaydedileceği yere ulaşılamadı. Claude\'a giriş yaptığından emin ol ve sayfayı yeniden aç.</span>');loaded=true;render();return}
+  if(!sample)banner('<span>Bu pencerede Claude\'a ulaşılamıyor; pano görünür ama ajanlar çalışamaz.</span>');
+  if(!isOwner)banner('<span>Bu panoyu yalnız Süleyman yönetir; sen yalnız okuyabilirsin.</span>');
+  var timer=setTimeout(function(){if(!loaded){$('briefText').textContent='Pano henüz yüklenemedi; bağlantı yavaş olabilir.'}},10000);
+  db.collection('tasks').orderBy('createdAt','desc').limit(300).onSnapshot(function(snap){
+    if(!snap.metadata.fromCache)clearTimeout(timer);
+    var local={};T.forEach(function(t){local[t.id]=t});
+    // Bu pencerede çalışan görevin nesnesi akışın elinde: onu koru (yazımlar ondan gidiyor).
+    T=snap.docs.map(function(d){
+      if(running[d.id]&&local[d.id])return local[d.id];
+      var x=Object.assign({},d.data());x.id=d.id;return x});
+    loaded=true;render();
+  },function(err){clearTimeout(timer);loaded=true;banner('<span>Pano okunamadı ('+esc(err&&err.code)+'). Sayfayı yeniden aç.</span>');render()});
+  setupDesk();
+})();
+})();
+</script>

@@ -320,3 +320,9 @@ Kullanıcı (ekran görüntüsü, Eleştiriyi Kaldırmak): "2. günü bitirince 
 - Yeni D1 tablosu `coach_day(day, n)`: başarılı koç cevabında +1. Gizlilik 1.5.2 (TR+EN "Günlük koç toplamı").
 - Söz metinleri: `scripts/panel-quotes.js` content.ts'yi TypeScript ile çevirip `website/panel/quotes.json` üretir (build'de, git'e girmez).
 - Tasarımdaki "En kalabalık an" çıkarıldı: `together_min` 24 saatte temizleniyor, güvenilir değil.
+
+## 29 Kasım 2026 — Stoa Yönetim Merkezi (ajanlı Mac uygulaması)
+- Kullanıcı isteği: yayından sonra güncelleme, hata, reklam, bütçe işleri için Claude masaüstü uygulaması; bir Genel Müdür + 8 ajan (kullanıcı listesi: Geliştirme, Kalite & Test, Kullanıcı Destek, Pazarlama & Sosyal Medya, Reklam & Bütçe, İçerik, Büyüme [indirme/abonelik stratejisi], Rakip Analizi). Önce tasarım (örnek veri), kullanıcı "toplu rapor ekle, sonra gerçek uygulamayı kur" dedi.
+- Artifact https://claude.ai/artifact/GsXgTrYyBC8juftPrU2oWY (kaynak kopyası `docs/yonetim/stoa-yonetim.html`; değişiklik artifact'a yayınlanır, bu kopya da güncellenir). Yetenekler: desktop (Dock simgesi + rozet, menü çubuğu, bildirim), db (`tasks/<id>`; okuma admin, yazma owner), sample (ajanlar = Claude çağrıları, kullanıcının Claude kullanımından düşer), user, mcp Claude Code Remote (`create_session`, `list_environments` → `stoikos-app` ortamı).
+- Akış kodda: plan (Genel Müdür JSON) → ajanlar paralel → toplama (rework en çok 1 tur) → `appr` + bildirim. Düzeltme notu → yeniden planlama. Yarıda kalan iş "Devam ettir". Kod oturumu istemi: CLAUDE.md'yi oku, PR aç, **birleştirme** (Süleyman onaylar).
+- Sınırlar: ajanlar internet/e-posta/App Store göremez (veri görev metnine yapıştırılır); sayfa CSP yüzünden stoikos.app/panel verisini çekemez; zamanlanmış/arka plan çalışma yok (uygulama açıkken çalışır).
