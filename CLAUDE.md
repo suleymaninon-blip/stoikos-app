@@ -35,6 +35,7 @@
   - Görseller: iStock/Shutterstock/Getty (filigranlı) **yasak**; Unsplash/Pexels'i kullanıcı indirip gönderir.
 - ⚠️ DNS'te **MX ve TXT** kayıtlarına dokunma (`support@stoikos.app`, Cloudflare Email Routing).
 - GitHub Pages yalnız eski adresten yönlendirme (`.github/workflows/deploy.yml`).
+- **Stoa paneli** `stoikos.app/panel/` (`website/panel/index.html`, noindex): yalnız toplamlar; Worker `GET /admin/stats?range=today|7|30`, `Authorization: Bearer ADMIN_KEY` (Worker sırrı; yanlış anahtar IP başına saatte 20). Söz metinleri `panel/quotes.json` ← `scripts/panel-quotes.js` (build'de). Koç cevap sayısı `coach_day` (D1, günlük toplam).
 - Web otomatik güncelleme: `public/sw.js` + `constants/registerSW.ts`.
 - **Backend**: Cloudflare Worker `stoikos-backend.stoikos-app.workers.dev` (`backend/`). `backend/` değişip `main`'e girince **otomatik deploy** olur (`deploy-backend.yml`) — sunucu davranışını değiştiren her şey hemen canlıya çıkar. Koç (Claude proxy, KV hafıza), D1: meydan okuma, birlikte nefes, Stoa nabzı. Tablolar ilk istekte kurulur. Yerel deneme `wrangler dev --local`.
 
@@ -85,7 +86,7 @@
 - Koç cevabında uydurma atıf yasağı (prompt'ta). Koç terapi değildir notu kalır.
 
 ## Gizlilik / hukuk
-- Sunucuya **yeni veri** (KV anahtarı, D1 tablosu, sağlayıcı, sayaç) eklenirse `public/gizlilik.html` + `public/privacy.html` güncellenir (sürüm numarası artar; şu an **1.5.1**). Koşullar `public/terms*.html` (1.3). `docs/gizlilik-politikasi.md` eski taslak.
+- Sunucuya **yeni veri** (KV anahtarı, D1 tablosu, sağlayıcı, sayaç) eklenirse `public/gizlilik.html` + `public/privacy.html` güncellenir (sürüm numarası artar; şu an **1.5.2**). Koşullar `public/terms*.html` (1.3). `docs/gizlilik-politikasi.md` eski taslak.
 - Günlük yazısı yalnız cihazda; koç hafızasına yalnız açık rıza ile (`stoikos_journal_coach_consent`, varsayılan kapalı). Program kapanış yansıması ve Kontrol Eleği yazıları **hiçbir zaman** gönderilmez.
 - IP yalnız kısa süreli sınır sayaçlarında. Yaş sınırı 18+ (koşullar §5); uygulamada yaş sorulmuyor; mağaza etiketi ankete göre dürüst.
 - Apple Sağlık / Health Connect: yalnız **yazma** (farkındalık dakikası), varsayılan kapalı.
@@ -138,7 +139,6 @@
 - **Plus fiyatı**: yayından sonra RevenueCat deneyiyle sınanacak. Reklam: önce ayda $300–500 ile kurulum bedelini ölç.
 
 ### Hazır, kod bekleyen
-- **Stoa paneli** (yönetim sayfası, tasarım onaylı https://claude.ai/artifact/6EXUBYBbmCVRBGrj64E5tU): yalnız toplamlar; Worker `GET /admin/stats?range=`, `website/panel/` → `stoikos.app/panel`, Cloudflare Access ile yalnız kullanıcı. Koç mesaj sayacı eklenirse gizlilik metnine bak. Kullanıcı "yap" deyince.
 - **Topluluk 2. aşama** (`docs/topluluk/asama-2.html`): Program grubu + davet zinciri. Ön koşul App Store yayını.
 
 ### Program takvimi
