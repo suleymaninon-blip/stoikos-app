@@ -18,7 +18,7 @@ import StoikosMark from './StoikosMark';
  * Açılış — "Eşik" (30 Kasım 2026; Stoa Yönetim Merkezi önerisi, Süleyman onayı;
  * tasarım https://claude.ai/artifact/MPx1g62XRmj7i5KhgbtCHj).
  *
- * Her soğuk açılışta en çok 1,5 sn: kemer, küre, Ω ve STOIKOS ilk karede hazır; küre bir nefeslik
+ * Her soğuk açılışta en çok 1,5 sn ("Bugün" satırı varken 2,5 sn; Hareketi Azalt'ta 0,5 / 1,5 sn): kemer, küre, Ω ve STOIKOS ilk karede hazır; küre bir nefeslik
  * genişler, son ~500 ms'de "Bugün seni bekleyen" satırı çıkar, sonra uygulamaya açılır.
  * - Zemin yerel splash ile aynı (`BRAND_SPLASH`): splash → açılış geçişinde renk sıçramaz. Bilerek temasız
  *   (klasik siyah-altın, `PALETTES.classic`); kapanırken saydamlaşır, altında temanın kendi zemini vardır.
@@ -38,6 +38,7 @@ const TOTAL = 1500;      // açılıştan kapanışın bitişine
 const EXIT = 300;        // kapanış (saydamlaşma)
 const LINE_AT = 1000;    // satırın belirdiği an (son ~500 ms)
 const REDUCED = 500;     // Hareketi Azalt: tek kare süresi
+const LINE_EXTRA = 1000; // satır varken okunup dokunulabilsin diye eşik bu kadar uzar (Süleyman, 30 Kasım 2026)
 const SEEN_KEY = 'stoikos_intro_seen'; // web sessionStorage
 
 const ARCH_R = Math.round(Math.min(width * 0.34, 136));
@@ -68,6 +69,7 @@ export function BrandIntro({ onFinish }: { onFinish: () => void }) {
   const [line, setLine] = useState<Line | null>(null);
   const lineRef = useRef<Line | null>(null);
   const showLineAllowed = useRef(true);   // süre dolunca geç gelen veri satır çıkarmasın
+  const hasLine = useRef(false);
 
   const arch = useRef(new Animated.Value(0)).current;
   const breath = useRef(new Animated.Value(1)).current;
@@ -113,7 +115,7 @@ export function BrandIntro({ onFinish }: { onFinish: () => void }) {
         l = { text: `${c.latin} · ${first}`, go: () => router.push('/practice') };
       }
       lineRef.current = l;
-      if (showLineAllowed.current && !isNotificationLaunch()) setLine(l);
+      if (showLineAllowed.current && !isNotificationLaunch()) { hasLine.current = true; setLine(l); }
     })();
     return () => { alive = false; };
   }, [skipAll, ready, plusLoading, plus, lang]);
@@ -128,7 +130,10 @@ export function BrandIntro({ onFinish }: { onFinish: () => void }) {
       arch.setValue(1);
       breath.setValue(1);
       lineOp.setValue(1);
-      at(REDUCED - 150, () => { showLineAllowed.current = false; leave(150); });
+      at(REDUCED - 150, () => {
+        showLineAllowed.current = false;
+        if (hasLine.current) at(LINE_EXTRA, () => leave(150)); else leave(150);
+      });
       return () => timers.forEach(clearTimeout);
     }
 
@@ -142,7 +147,7 @@ export function BrandIntro({ onFinish }: { onFinish: () => void }) {
       showLineAllowed.current = false;
       Animated.timing(lineOp, { toValue: 1, duration: 200, useNativeDriver: true }).start();
     });
-    at(TOTAL - EXIT, () => leave());
+    at(TOTAL - EXIT, () => { if (hasLine.current) at(LINE_EXTRA, () => leave()); else leave(); });
     return () => timers.forEach(clearTimeout);
   }, [skipAll, reduce]);
 
