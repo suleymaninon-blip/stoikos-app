@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 import { useLang } from '../constants/i18n';
 import { topUpReminders } from '../constants/notify';
+import { markNotificationLaunch } from '../constants/introStats';
 
 /**
  * Bildirim takvimini taze tutar ve bildirime dokununca ilgili ekranı açar (yalnız iOS/Android).
@@ -25,6 +26,7 @@ export function ReminderSync() {
     const open = (r: Notifications.NotificationResponse | null) => {
       const url = r?.notification.request.content.data?.url;
       if (typeof url !== 'string') return;
+      markNotificationLaunch();
       // Aynı dokunuş bir sonraki açılışta tekrar işlenmesin.
       Notifications.clearLastNotificationResponseAsync?.().catch(() => {});
       setTimeout(() => router.push(url as any), 300);

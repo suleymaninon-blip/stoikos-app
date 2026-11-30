@@ -3,6 +3,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const ONBOARDED_KEY = 'stoikos_onboarded';
 export const TIP_KEY_PREFIX = 'stoikos_tip_';
+/** İlk nefes (yalnız ilk kurulumda, tanıtımdan önce) yapıldı ya da geçildi. */
+export const FIRST_BREATH_KEY = 'stoikos_first_breath_done';
 
 type Listener = () => void;
 const listeners = new Set<Listener>();
@@ -15,7 +17,8 @@ export function onReplayOnboarding(l: Listener): () => void {
 
 // İlerleme ekranındaki "Tanıtımı tekrar göster" butonu bunu çağırır.
 export async function replayOnboarding(): Promise<void> {
-  try { await AsyncStorage.removeItem(ONBOARDED_KEY); } catch {}
+  // Kullanıcı kararı (30 Kasım 2026): tanıtım tekrar gösterilince ilk nefes de yeniden gelir.
+  try { await AsyncStorage.multiRemove([ONBOARDED_KEY, FIRST_BREATH_KEY]); } catch {}
   // Tanıtım yeniden izlenince ilk kullanım ipuçları da yeniden çıksın.
   try {
     const keys = (await AsyncStorage.getAllKeys()).filter((k) => k.startsWith(TIP_KEY_PREFIX));

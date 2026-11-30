@@ -13,10 +13,12 @@ import { EntitlementProvider } from '../constants/entitlement';
 import { BrandIntro } from '../components/BrandIntro';
 import { markIntroDone } from '../constants/introSignal';
 import { Onboarding } from '../components/Onboarding';
+import { FirstBreath } from '../components/FirstBreath';
+import { bumpIntroStat } from '../constants/introStats';
 import { ReminderSync } from '../components/ReminderSync';
 import { registerServiceWorker } from '../constants/registerSW';
 import { installWebColumn } from '../constants/layout';
-import { ONBOARDED_KEY, onReplayOnboarding, notifyOnboardingDone } from '../constants/onboarding';
+import { ONBOARDED_KEY, FIRST_BREATH_KEY, onReplayOnboarding, notifyOnboardingDone } from '../constants/onboarding';
 
 SplashScreen.preventAutoHideAsync();
 registerServiceWorker(); // web'de otomatik güncelleme; native'de no-op
@@ -31,6 +33,8 @@ export default function RootLayout() {
 
   const [introDone, setIntroDone] = useState(false);
   const [onboarded, setOnboarded] = useState<boolean | null>(null); // null = yükleniyor
+  // İlk nefes (30 Kasım 2026): yalnız ilk kurulumda, tanıtımdan önce. null = yükleniyor.
+  const [firstBreath, setFirstBreath] = useState<boolean | null>(null);
 
   useEffect(() => {
     if (fontsLoaded) SplashScreen.hideAsync().catch(() => {});
@@ -42,8 +46,21 @@ export default function RootLayout() {
       .catch(() => setOnboarded(true)); // hata olursa gösterme
   }, []);
 
+  useEffect(() => {
+    AsyncStorage.getItem(FIRST_BREATH_KEY)
+      .then((v) => setFirstBreath(v === '1'))
+      .catch(() => setFirstBreath(true));
+  }, []);
+
   // "Tanıtımı tekrar göster" (İlerleme ekranı) tetiklenince onboarding'i yeniden aç.
-  useEffect(() => onReplayOnboarding(() => setOnboarded(false)), []);
+  // Kullanıcı kararı (30 Kasım 2026): ilk nefes de yeniden gösterilir.
+  useEffect(() => onReplayOnboarding(() => { setOnboarded(false); setFirstBreath(false); }), []);
+
+  const finishFirstBreath = (r: 'done' | 'skipped') => {
+    setFirstBreath(true);
+    AsyncStorage.setItem(FIRST_BREATH_KEY, '1').catch(() => {});
+    bumpIntroStat(r === 'done' ? 'firstBreathDone' : 'firstBreathSkipped');
+  };
 
   const finishOnboarding = () => {
     setOnboarded(true);
@@ -52,7 +69,8 @@ export default function RootLayout() {
 
   if (!fontsLoaded) return null;
 
-  const showOnboarding = introDone && onboarded === false;
+  const showFirstBreath = introDone && onboarded === false && firstBreath === false;
+  const showOnboarding = introDone && onboarded === false && firstBreath === true;
 
   return (
     <ThemeProvider>
@@ -60,6 +78,7 @@ export default function RootLayout() {
         <EntitlementProvider>
           <ThemedStack />
           <ReminderSync />
+          {showFirstBreath && <FirstBreath onDone={finishFirstBreath} />}
           {showOnboarding && <Onboarding onDone={finishOnboarding} />}
           {!introDone && <BrandIntro onFinish={() => { setIntroDone(true); markIntroDone(); }} />}
         </EntitlementProvider>

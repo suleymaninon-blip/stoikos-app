@@ -79,6 +79,10 @@ export const PALETTES: Record<ThemeId, Palette> = {
 /** Temadan bağımsız yerler (marka kartı, paylaşım görseli) için klasik palet. */
 export const Colors = PALETTES.classic;
 
+/** Yerel açılış ekranının (native splash) zemini: app.json `splash.backgroundColor` ile AYNI olmalı.
+ *  Eşik (BrandIntro) ve İlk nefes bu renkle başlar, böylece splash → uygulama geçişinde renk sıçramaz. */
+export const BRAND_SPLASH = '#1a1814';
+
 // Spec'in semantik isimleriyle birebir erişim (yeni bileşenler için)
 export const colors = {
   bgDeep: '#14120e',

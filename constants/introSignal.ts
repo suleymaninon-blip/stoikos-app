@@ -1,5 +1,5 @@
 /**
- * Açılış animasyonu (BrandIntro, ~3,5 sn) bitti mi? Ana ekranın kademeli girişi (StaggerSection) bunu bekler;
+ * Açılış (BrandIntro "Eşik", en çok 1,5 sn) bitti mi? Ana ekranın kademeli girişi (StaggerSection) bunu bekler;
  * yoksa giriş hareketi açılışın arkasında oynayıp biter ve kullanıcı hiçbir şey görmez (19 Kasım 2026,
  * kullanıcı: "bir değişiklik göremedim").
  */

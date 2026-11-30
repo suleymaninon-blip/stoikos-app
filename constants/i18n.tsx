@@ -82,6 +82,13 @@ const UI: Record<Lang, Dict> = {
 
     'onb.intro': 'Antik bilgelik, bugünün sükûneti.', 'onb.langPrompt': 'Diline geç',
     'onb.next': 'İleri', 'onb.begin': 'Başla', 'onb.skip': 'Geç',
+    // Açılış (Eşik + Bugün satırı) ve İlk nefes — 30 Kasım 2026
+    'intro.skip': "Girişi atla", 'intro.todayDay': "{title} · {n}. gün · 1 dk", 'intro.todayTomorrow': "Bugünü yaşadın. {n}. gün yarın açılır.",
+    'fb.hold': "Basılı tut ve nefes al", 'fb.inhale': "Nefes al…", 'fb.release': "Şimdi bırak ve yavaşça ver",
+    'fb.exhale': "Yavaşça ver…", 'fb.idle': "Parmağını daireye koy", 'fb.short': "Biraz daha uzun tut",
+    'fb.together': "Birlikte yapalım", 'fb.question': "Bugün elinde olan tek şey ne?", 'fb.questionSub': "Cevabı yazman gerekmiyor. Aklında tut.",
+    'fb.continue': "Devam", 'fb.skip': "Şimdilik geç", 'fb.a11y': "Nefes dairesi",
+    'fb.a11yHint': "Dokununca birlikte bir nefes alırız",
     'onb.p1t': 'Günlük Pratik', 'onb.p1d': 'Sabah niyet, akşam yansıma. Kısa egzersizler yap, günlüğüne not düş, ilerlemeni izle.',
     'onb.p2t': 'Stoacı Koç', 'onb.p2d': "İçinden geçeni yaz; Stoacı bakışla düşünen bir yapay zekâ koç seni yargılamadan dinler. Birkaç soruyu ücretsiz dene, sınırsızı Plus'ta.",
     'onb.p3t': 'Bilgelik & Nefes', 'onb.p3d': '164 alıntı (filozofa ya da ruh haline göre), 12 kavram ve dokununca açılan nefes çiçeğiyle bir an dur.',
@@ -294,6 +301,13 @@ const UI: Record<Lang, Dict> = {
 
     'onb.intro': 'Ancient wisdom, the calm of today.', 'onb.langPrompt': 'Choose your language',
     'onb.next': 'Next', 'onb.begin': 'Begin', 'onb.skip': 'Skip',
+    // Açılış (Eşik + Bugün satırı) ve İlk nefes — 30 Kasım 2026
+    'intro.skip': "Skip intro", 'intro.todayDay': "{title} · Day {n} · 1 min", 'intro.todayTomorrow': "You lived today. Day {n} opens tomorrow.",
+    'fb.hold': "Press and hold, breathe in", 'fb.inhale': "Breathe in…", 'fb.release': "Now let go and breathe out slowly",
+    'fb.exhale': "Breathe out slowly…", 'fb.idle': "Rest your finger on the circle", 'fb.short': "Hold a little longer",
+    'fb.together': "Let’s do it together", 'fb.question': "What is the one thing in your hands today?", 'fb.questionSub': "No need to write it down. Keep it in mind.",
+    'fb.continue': "Continue", 'fb.skip': "Skip for now", 'fb.a11y': "Breathing circle",
+    'fb.a11yHint': "Tap to take one breath together",
     'onb.p1t': 'Daily Practice', 'onb.p1d': 'Morning intention, evening reflection. Do short exercises, jot in your journal, watch your progress.',
     'onb.p2t': 'Stoic Coach', 'onb.p2d': "Write what's on your mind; an AI coach that thinks like the Stoics listens without judgment. Try a few questions free, unlimited with Plus.",
     'onb.p3t': 'Wisdom & Breath', 'onb.p3d': '164 quotes (by philosopher or mood), 12 concepts and a breathing flower that opens with a tap — pause a moment.',
@@ -506,6 +520,13 @@ const UI: Record<Lang, Dict> = {
 
     'onb.intro': 'Antike Weisheit, die Ruhe von heute.', 'onb.langPrompt': 'Wähle deine Sprache',
     'onb.next': 'Weiter', 'onb.begin': 'Beginnen', 'onb.skip': 'Überspringen',
+    // Açılış (Eşik + Bugün satırı) ve İlk nefes — 30 Kasım 2026
+    'intro.skip': "Intro überspringen", 'intro.todayDay': "{title} · Tag {n} · 1 Min.", 'intro.todayTomorrow': "Heute ist gelebt. Tag {n} öffnet sich morgen.",
+    'fb.hold': "Gedrückt halten und einatmen", 'fb.inhale': "Einatmen…", 'fb.release': "Jetzt loslassen und langsam ausatmen",
+    'fb.exhale': "Langsam ausatmen…", 'fb.idle': "Leg deinen Finger auf den Kreis", 'fb.short': "Etwas länger halten",
+    'fb.together': "Machen wir es zusammen", 'fb.question': "Was liegt heute als Einziges in deiner Hand?", 'fb.questionSub': "Du musst es nicht aufschreiben. Behalte es im Kopf.",
+    'fb.continue': "Weiter", 'fb.skip': "Vorerst überspringen", 'fb.a11y': "Atemkreis",
+    'fb.a11yHint': "Tippe, um gemeinsam einen Atemzug zu nehmen",
     'onb.p1t': 'Tägliche Praxis', 'onb.p1d': 'Morgenvorsatz, Abendreflexion. Kurze Übungen, Notizen im Tagebuch, dein Fortschritt im Blick.',
     'onb.p2t': 'Stoischer Coach', 'onb.p2d': "Schreib, was dich bewegt; ein KI-Coach, der wie die Stoiker denkt, hört dir ohne Urteil zu. Ein paar Fragen kostenlos, unbegrenzt mit Plus.",
     'onb.p3t': 'Weisheit & Atem', 'onb.p3d': '164 Zitate (nach Philosoph oder Stimmung), 12 Begriffe und eine Atemblume, die sich mit einem Tippen öffnet — halte inne.',
@@ -718,6 +739,13 @@ const UI: Record<Lang, Dict> = {
 
     'onb.intro': 'Древняя мудрость, спокойствие сегодня.', 'onb.langPrompt': 'Выбери язык',
     'onb.next': 'Далее', 'onb.begin': 'Начать', 'onb.skip': 'Пропустить',
+    // Açılış (Eşik + Bugün satırı) ve İlk nefes — 30 Kasım 2026
+    'intro.skip': "Пропустить заставку", 'intro.todayDay': "{title} · день {n} · 1 мин", 'intro.todayTomorrow': "Сегодняшний день прожит. День {n} откроется завтра.",
+    'fb.hold': "Удерживай и вдыхай", 'fb.inhale': "Вдох…", 'fb.release': "Теперь отпусти и медленно выдохни",
+    'fb.exhale': "Медленный выдох…", 'fb.idle': "Положи палец на круг", 'fb.short': "Подержи чуть дольше",
+    'fb.together': "Давай вместе", 'fb.question': "Что сегодня по-настоящему в твоих руках?", 'fb.questionSub': "Записывать не нужно. Просто держи это в голове.",
+    'fb.continue': "Дальше", 'fb.skip': "Пока пропустить", 'fb.a11y': "Круг дыхания",
+    'fb.a11yHint': "Коснись, чтобы сделать вдох вместе",
     'onb.p1t': 'Ежедневная практика', 'onb.p1d': 'Утренний настрой, вечерняя рефлексия. Короткие практики, заметки в дневнике, виден твой прогресс.',
     'onb.p2t': 'Стоический коуч', 'onb.p2d': "Напиши, что у тебя на душе; ИИ-коуч, мыслящий как стоики, выслушает без осуждения. Несколько вопросов бесплатно, без ограничений — в Plus.",
     'onb.p3t': 'Мудрость и дыхание', 'onb.p3d': '164 цитаты (по философу или настроению), 12 понятий и дыхательный цветок, который раскрывается по нажатию, — остановись на миг.',
@@ -930,6 +958,13 @@ const UI: Record<Lang, Dict> = {
 
     'onb.intro': "Sagesse antique, le calme d'aujourd'hui.", 'onb.langPrompt': 'Choisis ta langue',
     'onb.next': 'Suivant', 'onb.begin': 'Commencer', 'onb.skip': 'Passer',
+    // Açılış (Eşik + Bugün satırı) ve İlk nefes — 30 Kasım 2026
+    'intro.skip': "Passer l’introduction", 'intro.todayDay': "{title} · Jour {n} · 1 min", 'intro.todayTomorrow': "Aujourd’hui est vécu. Le jour {n} s’ouvre demain.",
+    'fb.hold': "Maintiens et inspire", 'fb.inhale': "Inspire…", 'fb.release': "Relâche et expire lentement",
+    'fb.exhale': "Expire lentement…", 'fb.idle': "Pose ton doigt sur le cercle", 'fb.short': "Maintiens un peu plus longtemps",
+    'fb.together': "Faisons-le ensemble", 'fb.question': "Quelle est la seule chose entre tes mains aujourd’hui ?", 'fb.questionSub': "Inutile de l’écrire. Garde-le en tête.",
+    'fb.continue': "Continuer", 'fb.skip': "Passer pour l’instant", 'fb.a11y': "Cercle de respiration",
+    'fb.a11yHint': "Touche pour respirer une fois ensemble",
     'onb.p1t': 'Pratique quotidienne', 'onb.p1d': "Intention du matin, réflexion du soir. De courts exercices, des notes dans ton journal, ton progrès en vue.",
     'onb.p2t': 'Coach stoïcien', 'onb.p2d': "Écris ce que tu as en tête ; un coach IA qui pense comme les stoïciens t'écoute sans juger. Quelques questions gratuites, illimité avec Plus.",
     'onb.p3t': 'Sagesse & Souffle', 'onb.p3d': '164 citations (par philosophe ou humeur), 12 concepts et une fleur de respiration qui s’ouvre d’une touche — fais une pause.',
@@ -1142,6 +1177,13 @@ const UI: Record<Lang, Dict> = {
 
     'onb.intro': 'Sabiduría antigua, la calma de hoy.', 'onb.langPrompt': 'Elige tu idioma',
     'onb.next': 'Siguiente', 'onb.begin': 'Empezar', 'onb.skip': 'Saltar',
+    // Açılış (Eşik + Bugün satırı) ve İlk nefes — 30 Kasım 2026
+    'intro.skip': "Saltar la introducción", 'intro.todayDay': "{title} · Día {n} · 1 min", 'intro.todayTomorrow': "Hoy ya lo viviste. El día {n} se abre mañana.",
+    'fb.hold': "Mantén pulsado e inspira", 'fb.inhale': "Inspira…", 'fb.release': "Ahora suelta y espira despacio",
+    'fb.exhale': "Espira despacio…", 'fb.idle': "Apoya el dedo en el círculo", 'fb.short': "Mantén un poco más",
+    'fb.together': "Hagámoslo juntos", 'fb.question': "¿Qué es lo único que está en tus manos hoy?", 'fb.questionSub': "No hace falta escribirlo. Tenlo presente.",
+    'fb.continue': "Continuar", 'fb.skip': "Omitir por ahora", 'fb.a11y': "Círculo de respiración",
+    'fb.a11yHint': "Toca para respirar una vez juntos",
     'onb.p1t': 'Práctica diaria', 'onb.p1d': 'Intención matutina, reflexión nocturna. Breves ejercicios, notas en tu diario, sigue tu progreso.',
     'onb.p2t': 'Coach estoico', 'onb.p2d': "Escribe lo que llevas dentro; un coach de IA que piensa como los estoicos te escucha sin juzgar. Algunas preguntas gratis, ilimitado con Plus.",
     'onb.p3t': 'Sabiduría y Respiración', 'onb.p3d': '164 citas (por filósofo o ánimo), 12 conceptos y una flor de respiración que se abre con un toque — detente un momento.',
