@@ -17,7 +17,7 @@ import { Fonts } from '../../constants/theme';
 import { useTheme, useStyles, type Palette } from '../../constants/themeContext';
 import { MoonIcon, SettingsIcon } from '../../components/Icons';
 import { getTodaysQuote, getMoodQuote, MOOD_THEMES } from '../../constants/content';
-import { getPrograms, getProgress, getDoneAt, dayState, Program } from '../../constants/programs';
+import { getResume, type Resume } from '../../constants/resume';
 import { useLang, localeOf, upper } from '../../constants/i18n';
 import { useStreak } from '../../hooks/useStreak';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
@@ -41,8 +41,6 @@ const ALL_EXERCISE_IDS = ['neg_vis', 'intention', 'memento', 'review', 'gratitud
 // için aynı rengin başka opaklıkları gerekiyor.
 const tint = (color: string, a: number) => color.replace(/[\d.]+\)\s*$/, `${a})`);
 
-// next: ilk tamamlanmamış gün (aradaki bir günün işareti geri alınmış olabilir; sayı yetmez)
-type Resume = { program: Program; done: number[]; next: number; started: boolean; waiting?: boolean };
 
 // ── Kaldığın yer: yarım kalan program, yoksa başlanmamış ilk program ──
 // Alt menüde olmayan tek bölüm; eskiden listenin en sonundaydı (22 Ekim 2026).
@@ -313,22 +311,8 @@ export default function HomeScreen() {
         const done: string[] = raw ? JSON.parse(raw) : [];
         setPracticeDone(done.filter((id) => ALL_EXERCISE_IDS.includes(id)).length);
       });
-      // Yarım kalan ilk program; yoksa başlanmamış ilk program; hepsi bittiyse kart yok.
-      (async () => {
-        const programs = getPrograms(lang);
-        const all = await Promise.all(
-          programs.map(async (p) => {
-            const done = await getProgress(p.id);
-            const next = p.days.findIndex((_, i) => !done.includes(i));
-            const waiting = next > 0 && dayState(done, await getDoneAt(p.id), next) === 'tomorrow';
-            return { program: p, done, next, waiting };
-          })
-        );
-        const inProgress = all.find((x) => x.done.length > 0 && x.next >= 0);
-        const fresh = all.find((x) => x.done.length === 0);
-        const r = inProgress ?? fresh;
-        setResume(r ? { ...r, next: Math.max(0, r.next), started: r.done.length > 0 } : null);
-      })();
+      // Yarım kalan ilk program; yoksa başlanmamış ilk program; hepsi bittiyse kart yok (açılıştaki satırla ortak hesap).
+      getResume(lang).then(setResume).catch(() => {});
     }, [refresh, lang])
   );
 

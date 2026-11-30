@@ -5,8 +5,7 @@ import {
 } from 'react-native';
 import { useAppDimensions } from '../constants/layout';
 import { LinearGradient } from 'expo-linear-gradient';
-import Svg, { Circle, Defs, LinearGradient as SvgLinearGradient, Path, RadialGradient, Stop } from 'react-native-svg';
-import StoikosMark, { MARK_CENTER, MARK_PATH, MARK_PATH_LEN, MARK_VIEWBOX } from './StoikosMark';
+import StoikosMark from './StoikosMark';
 import { Fonts } from '../constants/theme';
 import { useTheme, useStyles, type Palette } from '../constants/themeContext';
 import { useLang, LANGUAGES, upper } from '../constants/i18n';
@@ -14,134 +13,8 @@ import { ThemePicker } from './ThemePicker';
 import { enableReminders, disableReminders, REMINDERS_SUPPORTED } from '../constants/notify';
 import { BellIcon, SunIcon } from './Icons';
 
-const AnimatedPath = Animated.createAnimatedComponent(Path);
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-
-// Stoikos işareti (nefes orbu + Ω) — tek sürekli çizgi: sol ayak → kavis → sağ ayak.
-// Biçim components/StoikosMark.tsx'ten gelir; burada yalnız çizim animasyonu var.
-const OMEGA_PATH = MARK_PATH;
-const OMEGA_LEN = MARK_PATH_LEN;
-
-// Fallback: simple fade-in + one breath (no SVG stroke draw)
-function OmegaFallback({ size }: { size: number }) {
-  const logoSt = useStyles(makeLogoSt);
-  const op = useRef(new Animated.Value(0)).current;
-  const sc = useRef(new Animated.Value(0.92)).current;
-  const brandOp = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    Animated.sequence([
-      Animated.delay(400),
-      Animated.parallel([
-        Animated.timing(op, { toValue: 0.75, duration: 1800, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
-        Animated.timing(sc, { toValue: 1, duration: 1800, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
-      ]),
-      Animated.parallel([
-        Animated.timing(op, { toValue: 1, duration: 700, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
-        Animated.timing(sc, { toValue: 1.03, duration: 700, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
-      ]),
-      Animated.parallel([
-        Animated.timing(op, { toValue: 0.85, duration: 700, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
-        Animated.timing(sc, { toValue: 1, duration: 700, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
-      ]),
-      Animated.timing(brandOp, { toValue: 1, duration: 500, useNativeDriver: true }),
-    ]).start();
-  }, []);
-  return (
-    <View style={logoSt.scene}>
-      <Animated.Text style={[logoSt.omegaText, { opacity: op, transform: [{ scale: sc }], fontSize: size * 0.62 }]}>
-        Ω
-      </Animated.Text>
-      <Animated.Text style={[logoSt.brand, { opacity: brandOp }]}>STOIKOS</Animated.Text>
-    </View>
-  );
-}
-
-// SVG stroke-draw scene: önce kavis çizilir, sonra içinde küre "nefes alarak" belirir.
-function OmegaSvgScene({ size }: { size: number }) {
-  const logoSt = useStyles(makeLogoSt);
-  const dashOff = useRef(new Animated.Value(OMEGA_LEN)).current;
-  const orbOp = useRef(new Animated.Value(0)).current;
-  const ringOp = useRef(new Animated.Value(0)).current;
-  const glowSc = useRef(new Animated.Value(1)).current;
-  const brandOp = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    Animated.sequence([
-      // 1: kavis ve ayaklar çizilir (0,5 sn bekleme + 2,5 sn)
-      Animated.timing(dashOff, {
-        toValue: 0, duration: 2500, delay: 500,
-        easing: Easing.inOut(Easing.ease), useNativeDriver: false,
-      }),
-      // 2: küre belirir, bir kez nefes alır
-      Animated.parallel([
-        Animated.timing(orbOp, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.ease), useNativeDriver: false }),
-        Animated.timing(ringOp, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.ease), useNativeDriver: false }),
-        Animated.timing(glowSc, { toValue: 1.04, duration: 900, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
-      ]),
-      Animated.timing(glowSc, { toValue: 1, duration: 750, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
-      // 3: STOIKOS
-      Animated.timing(brandOp, { toValue: 1, duration: 500, useNativeDriver: true }),
-    ]).start();
-  }, []);
-  const { x: cx, y: cy } = MARK_CENTER;
-  return (
-    <View style={logoSt.scene}>
-      <Animated.View style={{ transform: [{ scale: glowSc }] }}>
-        <Svg width={size} height={size} viewBox={MARK_VIEWBOX}>
-          <Defs>
-            <SvgLinearGradient id="obGold" x1="0" y1="250" x2="0" y2="760" gradientUnits="userSpaceOnUse">
-              <Stop offset="0" stopColor="#f4e2b8" />
-              <Stop offset="0.45" stopColor="#d4b376" />
-              <Stop offset="1" stopColor="#9a7b44" />
-            </SvgLinearGradient>
-            <RadialGradient id="obOrb" cx="42%" cy="36%" r="70%">
-              <Stop offset="0" stopColor="#f6e6c0" />
-              <Stop offset="0.45" stopColor="#cfae6c" />
-              <Stop offset="1" stopColor="#6e5530" />
-            </RadialGradient>
-            <RadialGradient id="obGlow" cx="50%" cy="50%" r="50%">
-              <Stop offset="0" stopColor="#e2b874" stopOpacity="0.45" />
-              <Stop offset="1" stopColor="#e2b874" stopOpacity="0" />
-            </RadialGradient>
-          </Defs>
-          <AnimatedCircle cx={cx} cy={cy} r={292} fill="none" stroke="#d4b376" strokeWidth={4} strokeOpacity={0.13} opacity={ringOp} />
-          <AnimatedCircle cx={cx} cy={cy} r={200} fill="url(#obGlow)" opacity={orbOp} />
-          <AnimatedCircle cx={cx} cy={cy} r={128} fill="url(#obOrb)" opacity={orbOp} />
-          <AnimatedPath
-            d={OMEGA_PATH}
-            fill="none"
-            stroke="url(#obGold)"
-            strokeWidth={34}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeDasharray={`${OMEGA_LEN}`}
-            strokeDashoffset={dashOff}
-          />
-        </Svg>
-      </Animated.View>
-      <Animated.Text style={[logoSt.brand, { opacity: brandOp }]}>STOIKOS</Animated.Text>
-    </View>
-  );
-}
-
-// Error boundary wraps SVG scene → falls back to fade-in version on any render error
-class LogoSceneBoundary extends React.Component<{ size: number }, { err: boolean }> {
-  constructor(props: { size: number }) { super(props); this.state = { err: false }; }
-  static getDerivedStateFromError() { return { err: true }; }
-  render() {
-    return this.state.err
-      ? <OmegaFallback size={this.props.size} />
-      : <OmegaSvgScene size={this.props.size} />;
-  }
-}
-
-const makeLogoSt = (Colors: Palette) => StyleSheet.create({
-  scene: { alignItems: 'center', justifyContent: 'center' },
-  omegaText: { fontFamily: Fonts.cinzel, color: Colors.sand2, lineHeight: 110 },
-  brand: {
-    fontFamily: Fonts.jost, fontSize: 12, letterSpacing: 5,
-    color: Colors.faint, marginTop: 24, textTransform: 'uppercase',
-  },
-});
+// İlk logo slaytı (kavis çizimi) 30 Kasım 2026'da kaldırıldı: yerini tanıtımdan önce gelen İlk nefes aldı
+// (components/FirstBreath.tsx) — logoyu kullanıcı kendi nefesiyle kuruyor.
 
 // Yumuşak nabız parıltısı (ikon arkası)
 function PulseGlow({ size }: { size: number }) {
@@ -217,7 +90,6 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   const [remindOn, setRemindOn] = useState(false);
 
   const slides = [
-    { key: 'logo' as const },
     { key: 'welcome' as const },
     { key: 'theme' as const, title: t('theme.pickTitle'), desc: t('theme.pickDesc') },
     { key: 'p1' as const, icon: '☀', title: t('onb.p1t'), desc: t('onb.p1d') },
@@ -279,9 +151,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           return (
             <View key={s.key} style={[styles.slide, { width }]}>
               <Animated.View style={[styles.slideInner, aStyle]}>
-                {s.key === 'logo' ? (
-                  <LogoSceneBoundary size={Math.min(width * 0.5, 230)} />
-                ) : s.key === 'welcome' ? (
+                {s.key === 'welcome' ? (
                   <>
                     <View style={styles.omega}><StoikosMark size={84} /></View>
                     <Text style={styles.brand}>STOIKOS</Text>
