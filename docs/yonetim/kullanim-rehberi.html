@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Stoa Yönetim Merkezi — Kullanım Rehberi</title>
+<style>
+  @font-face { font-family:'Jost'; font-weight:400; src:url('../../node_modules/@expo-google-fonts/jost/Jost_400Regular.ttf'); }
+  @font-face { font-family:'Jost'; font-weight:500; src:url('../../node_modules/@expo-google-fonts/jost/Jost_500Medium.ttf'); }
+  @font-face { font-family:'Cormorant'; font-weight:500; src:url('../../node_modules/@expo-google-fonts/cormorant-garamond/CormorantGaramond_500Medium.ttf'); }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Jost',sans-serif; font-size:10.3pt; line-height:1.48; color:#22302f; background:#fff; }
+  h1 { font-family:'Cormorant',serif; font-weight:500; font-size:30pt; line-height:1.02; margin:0 0 4pt; color:#173c3e; }
+  .sub { color:#5e6b70; font-size:10pt; margin-bottom:14pt; }
+  h2 { font-family:'Cormorant',serif; font-weight:500; font-size:17pt; margin:18pt 0 6pt; color:#173c3e; break-after:avoid; }
+  h3 { font-size:9pt; letter-spacing:1.2pt; text-transform:uppercase; color:#2b7476; margin:10pt 0 4pt; font-weight:500; break-after:avoid; }
+  p { margin:0 0 6pt; }
+  ul, ol { margin:2pt 0 6pt; padding-left:15pt; }
+  li { margin:2pt 0; }
+  b { font-weight:500; color:#173c3e; }
+  .lead { font-size:11.2pt; color:#2a3a3c; border-left:2.5pt solid #2b7476; padding:2pt 0 2pt 10pt; margin:0 0 12pt; }
+  .flow { display:grid; grid-template-columns:repeat(6,1fr); gap:5pt; margin:8pt 0 10pt; }
+  .flow div { background:#eef5f4; border-radius:6pt; padding:6pt 5pt; font-size:8.6pt; text-align:center; line-height:1.3; }
+  .flow div b { display:block; font-size:9pt; }
+  .flow div.you { background:#f6ecd5; }
+  table { width:100%; border-collapse:collapse; margin:4pt 0 8pt; font-size:9.4pt; }
+  th { text-align:left; font-weight:500; color:#5e6b70; font-size:8.4pt; letter-spacing:.8pt; text-transform:uppercase; border-bottom:1.2pt solid #cfd9d8; padding:4pt 6pt; }
+  td { border-bottom:1px solid #e6ecea; padding:5pt 6pt; vertical-align:top; }
+  tr { break-inside:avoid; }
+  td:first-child { font-weight:500; color:#173c3e; width:27%; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:10pt; }
+  .box { border:1px solid #dbe4e2; border-radius:7pt; padding:8pt 10pt; break-inside:avoid; }
+  .box.good { background:#f1f8f3; border-color:#cfe5d6; }
+  .box.slow { background:#fbf4e6; border-color:#ecdcb6; }
+  .box.warn { background:#fbefec; border-color:#f0d3cb; }
+  .box h3 { margin-top:0; }
+  .ex { font-size:9.2pt; background:#f5f7f6; border-radius:6pt; padding:6pt 9pt; margin:4pt 0; }
+  .ex .bad { color:#9a4b36; } .ex .ok { color:#2f7a4a; }
+  .tag { display:inline-block; font-size:8pt; font-weight:500; padding:1pt 7pt; border-radius:8pt; margin-right:4pt; }
+  .tn { background:#e6efee; color:#245f61; } .td { background:#f6ecd5; color:#7a5518; } .tb { background:#e7e9f5; color:#38427a; }
+  .note { font-size:8.8pt; color:#5e6b70; }
+  .page { break-before:page; }
+</style>
+</head>
+<body>
+
+<h1>Stoa Yönetim Merkezi</h1>
+<div class="sub">Kullanım rehberi · Süleyman için · 30 Kasım 2026</div>
+
+<p class="lead">Kısaca: Yönetim Merkezi, işi <b>yapan</b> değil, işi <b>hazırlayan ve takip eden</b> bir ekip. Araştırmayı, taslağı, kontrol listesini ve toplu raporu onlar hazırlar. Karar, para, paylaşım ve yayın sende kalır. Kazancın, aynı anda birden çok işi yürütebilmek ve her kararı tek bir sayfada, kaynağıyla görmek.</p>
+
+<h2>Nasıl işliyor?</h2>
+<div class="flow">
+  <div class="you"><b>Sen</b>görevi ve elindeki veriyi yazarsın</div>
+  <div><b>Genel Müdür</b>işi 1–4 ajana böler</div>
+  <div><b>Ajanlar</b>araştırır, rapor yazar</div>
+  <div><b>Genel Müdür</b>kontrol eder, eksik olanı geri gönderir, toplar</div>
+  <div class="you"><b>Sen</b>onay · düzeltme · ret</div>
+  <div><b>Devreye alma</b>adımlar sana; kod işi PR olarak gelir</div>
+</div>
+<p><span class="tag tn">Normal</span>hızlı, günlük işler. <span class="tag td">Dikkatli</span>daha güçlü model, daha uzun düşünme, bir tur fazla kontrol; daha yavaş ve daha çok kullanım. <span class="tag tb">Bulutta</span>iş Claude'un bulut sunucusunda yürür: Mac kapalıyken de biter ve <b>internete çıkabilen tek yol bu</b>.</p>
+
+<h2>Panelle neler yapabilirsin?</h2>
+<table>
+  <tr><th>Ajan</th><th>Ona verebileceğin tipik işler</th></tr>
+  <tr><td>Kullanıcı Destek</td><td>support@ e-postalarını yapıştır: sınıflandırır, aynı sorunları birleştirir, her birine kullanıcının dilinde cevap taslağı yazar. App Store yorumlarını okuyup işe çevirir (bulutta).</td></tr>
+  <tr><td>Geliştirme</td><td>Bildirilen hatanın olası nedenini ve düzeltme planını çıkarır. Onaylarsan iş Claude Code oturumuna gider; kod PR olarak gelir, birleştirmeyi sen onaylarsın.</td></tr>
+  <tr><td>Kalite &amp; Test</td><td>Her sürümden önce kontrol listesi: ekran boyutları, 6 dil, açık/koyu tema, bildirimler, ücretsiz/Plus ayrımı, gizlilik kuralları. "Yayına çıkmamalı" koşullarını açıkça yazar.</td></tr>
+  <tr><td>İçerik</td><td>Yeni 7 günlük programın konusu ve gün başlıkları, sonra tam metin, sonra 6 dil. Söz önerileri (künyesiyle). "Yeni Başlangıç" programı ilk iş olabilir.</td></tr>
+  <tr><td>Pazarlama &amp; Sosyal Medya</td><td>Instagram takvimi, açıklamalar (önce İngilizce, kısa Türkçe satır), mağaza metni ve ekran görüntüsü başlıkları.</td></tr>
+  <tr><td>Reklam &amp; Bütçe</td><td>Kampanya planı, bütçe dağılımı, ölçüt ve durdurma kuralı. Sonuçları yapıştırınca "devam / durdur / değiştir" önerisi. Parayı sen harcarsın.</td></tr>
+  <tr><td>Büyüme</td><td>Haftalık indirme / deneme / abonelik sayılarını yorumlar. Mağaza sayfası, ilk açılış ve ödeme duvarı için ölçülebilir deneyler önerir.</td></tr>
+  <tr><td>Rakip Analizi</td><td>Rakiplerin fiyatı, özellikleri, yorumları, mağaza dili. İlk bulut raporu bunun örneği: kaynaklı, tarihli.</td></tr>
+</table>
+
+<h2>Sende ne fark yaratacak?</h2>
+<div class="two">
+  <div class="box good">
+    <h3>Kazandıkların</h3>
+    <ul>
+      <li><b>Aynı anda birden çok iş.</b> Rakip raporu bulutta yürürken destek e-postaları Mac'te işlenir. Benimle tek bir sohbet ise bir seferde tek iş yürütür.</li>
+      <li><b>Karar tek sayfada.</b> Özet, öneri, maliyet, risk, yapılacaklar; altında her ajanın raporu ve kaynakları.</li>
+      <li><b>Kayıt kalıcı.</b> Kim ne dedi, neyi neden onayladın: emir zincirinde durur. Üç ay sonra "bunu neden yapmıştık?" sorusunun cevabı orada.</li>
+      <li><b>Gece çalışma.</b> Akşam bulutta bir iş başlat; sabah rapor onayında bekler.</li>
+      <li><b>Kurallar otomatik.</b> Uydurma sayı yok, sıralama yok, gizlilik: her ajan Stoikos kurallarıyla çalışır, Genel Müdür buna göre kontrol eder.</li>
+    </ul>
+  </div>
+  <div class="box slow">
+    <h3>Hızlandırmayacakları</h3>
+    <ul>
+      <li>Apple'ın inceleme ve onay süreleri, App Store Connect ve RevenueCat kurulumu.</li>
+      <li>Gerçek iPhone'da test (TestFlight), yayıncı değişikliği, avukat ve marka işleri.</li>
+      <li>Senin kararın. Onay kutusu dolarsa <b>darboğaz sen olursun</b>; aşağıdaki ritim bunun için.</li>
+      <li>Büyük kod işleri: bunlar yine Claude Code'da benimle, adım adım daha iyi gider.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Geliştirme ve yayma hızına etkisi</h3>
+<p>Bunlar ölçülmüş sayılar değil, beklentiler. Gerçek kazancı ilk ayın sonunda emir zincirindeki tarihlere bakarak birlikte değerlendirelim.</p>
+<ul>
+  <li><b>Hata → düzeltme:</b> Destek bildirimi işe çevirir, Geliştirme planı yazar, Kalite kontrol listesini ekler. Sen onaylayınca kod oturumu hazır bir görev metniyle başlar; hatayı yeniden anlatman gerekmez.</li>
+  <li><b>Yeni program:</b> TR başlıklar → TR metin → 6 dil zinciri ajanla taslaklanır; sen her aşamada yalnız onay verirsin. "Her ay en az bir yeni program" sözünü tutmak kolaylaşır.</li>
+  <li><b>Yayılma:</b> Haftalık Instagram planı, mağaza metni denemeleri, rakip izleme ve reklam ölçümü düzenli bir döngüye girer. Yayılmayı asıl hızlandıran şey bu düzenliliktir; tek seferlik büyük kampanyalar değil.</li>
+</ul>
+
+<h2 class="page">Verimli kullanım</h2>
+
+<h3>1 · İyi görev yazmak</h3>
+<p>Dört parça: <b>hedef</b> (ne istiyorsun), <b>veri</b> (yapıştır), <b>sınır</b> (bütçe, süre, kurallar), <b>çıktı</b> (ne bekliyorsun).</p>
+<div class="ex"><span class="bad">Zayıf:</span> "Reklam yapalım."</div>
+<div class="ex"><span class="ok">Güçlü:</span> "Aralık'ta Türkiye'de deneme başlatanları artırmak istiyorum. Bütçe en çok $400. Geçen haftanın App Store Connect sayıları aşağıda. İki kanallı bir plan, ölçüt ve durdurma kuralı istiyorum. [sayılar]"</div>
+
+<h3>2 · Hangi seçenek ne zaman?</h3>
+<table>
+  <tr><th>Durum</th><th>Seçim</th></tr>
+  <tr><td>Veri sende, hızlı taslak lazım</td><td><span class="tag tn">Normal</span> · Bu Mac'te. Örnek: e-posta cevapları, Instagram metni.</td></tr>
+  <tr><td>Para ya da yayın kararı</td><td><span class="tag td">Dikkatli</span>. Örnek: fiyat, reklam bütçesi, sürüm kontrolü.</td></tr>
+  <tr><td>İnternet gerekiyor ya da gece bitsin</td><td><span class="tag tb">Bulutta</span>. Örnek: rakip, mağaza, yorum araştırması. Başlamazsa "Bulut görev metnini kopyala" → Claude Code'da stoikos-app oturumuna yapıştır.</td></tr>
+</table>
+
+<h3>3 · Haftalık ritim (öneri)</h3>
+<table>
+  <tr><th>Gün</th><th>Görev</th></tr>
+  <tr><td>Pazartesi sabah</td><td><b>Haftalık büyüme:</b> App Store Connect + RevenueCat sayılarını yapıştır. <b>Destek:</b> haftanın e-postaları ve yorumları.</td></tr>
+  <tr><td>Salı</td><td>Gelen hatalar için düzeltme planlarını onayla; kod oturumlarını başlat.</td></tr>
+  <tr><td>Çarşamba</td><td><b>İçerik:</b> sıradaki programın bir aşaması ya da söz/çeviri işi.</td></tr>
+  <tr><td>Perşembe</td><td><b>Pazarlama:</b> gelecek haftanın Instagram planı. <b>Reklam:</b> sonuçları yapıştır, devam/durdur kararı.</td></tr>
+  <tr><td>Ayın ilk pazartesisi</td><td><b>Rakip raporu</b> (Bulutta + Dikkatli) ve Kalite'den yayın öncesi kontrol listesi.</td></tr>
+  <tr><td>Her akşam 10 dakika</td><td>"Onayını bekliyor" sütununu boşalt: onayla, düzeltme iste ya da reddet. İşler beklemesin.</td></tr>
+</table>
+
+<h3>4 · Küçük alışkanlıklar</h3>
+<ul>
+  <li>Aynı işi iki kez açma. Rapor eksikse <b>Düzeltme iste</b> ile notunu yaz; Genel Müdür eskisinin üstüne çalışır.</li>
+  <li>Kaynağı olmayan rakam görürsen düzeltme iste. Kuralımız: uydurma sayı yok.</li>
+  <li>Onaylanan işin "Yapılacaklar" listesi senin görev listendir; bitirdiğinde işi kapat.</li>
+  <li>Bir raporu benimle konuşmak istersen <b>"Claude ile konuşmak için kopyala"</b> → Claude Code'a yapıştır.</li>
+  <li>Her ajan çalışması Claude kullanım hakkından düşer. Normal bir iş 4–8, Dikkatli ya da Bulutta bir iş daha fazla çağrı yapar; gereksiz yere Dikkatli seçme.</li>
+</ul>
+
+<h2>Dürüst sınırlar (bugün itibarıyla)</h2>
+<div class="box warn">
+  <ul>
+    <li><b>İnternet yalnız bulutta.</b> Mac'te çalışan ajanlar Claude uygulamasının tarayıcısına bağlanamadı; neden emir zincirine yazılıyor.</li>
+    <li><b>Panel kendi başına oturum açamıyor</b> (kuruluş kuralı). Bulut işi ve kod işi için "kopyala → Claude Code'a yapıştır" adımı sende. Bu kuralı dolanmıyoruz.</li>
+    <li><b>Giriş gerektiren yerleri görmez:</b> App Store Connect, RevenueCat, Instagram istatistikleri, e-posta. Bu veriyi yapıştırırsın. support@ hangi hesaba yönleniyor, Cloudflare Email Routing'den bakılacak; Gmail ise Destek ajanına okuma eklenebilir.</li>
+    <li><b>Ajanlar hiçbir şeyi kendisi yapmaz:</b> para harcamaz, e-posta göndermez, paylaşım yapmaz, kodu canlıya çıkarmaz.</li>
+    <li><b>Kendiliğinden çalışmaz.</b> Görevi sen başlatırsın; Mac'teki işler uygulama açıkken sürer, yarıda kalan iş "Devam ettir" ile devam eder.</li>
+  </ul>
+</div>
+
+<h2>İlk iki hafta için hazır görevler</h2>
+<ol>
+  <li><b>İçerik (Dikkatli):</b> "Yeni Başlangıç" programı için TR konu ve 7 gün başlığı. Ocak'a yetişmesi için şimdi başlamalı.</li>
+  <li><b>Pazarlama:</b> Rakip raporundaki mağaza metni önerilerini EN + TR taslağa çevir: başlık, alt başlık, anahtar kelime, ilk 3 satır.</li>
+  <li><b>Kalite (Dikkatli):</b> TestFlight öncesi kontrol listesi. CLAUDE.md'deki "gerçek cihazda denenecekler" maddeleriyle birlikte.</li>
+  <li><b>Büyüme:</b> Ödeme duvarında deneme bitiş tarihi ve hatırlatma için öneri. Rakip yorumlarındaki en büyük şikâyet buydu.</li>
+  <li><b>Reklam &amp; Bütçe (Dikkatli):</b> Yayın sonrası ilk ay için $300–500'lük ölçüm planı.</li>
+  <li><b>Destek:</b> Hazır cevap şablonları (deneme/iptal, geri yükleme, koç terapi değildir, dil desteği), 6 dilde.</li>
+</ol>
+
+<p class="note">Uygulama: https://claude.ai/artifact/GsXgTrYyBC8juftPrU2oWY · Kaynak: docs/yonetim/stoa-yonetim.html · Kurallar: CLAUDE.md → "Stoa Yönetim Merkezi"</p>
+
+</body>
+</html>
