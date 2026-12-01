@@ -149,7 +149,7 @@
 - **Topluluk 2. aşama** (`docs/topluluk/asama-2.html`): Program grubu + davet zinciri. Ön koşul App Store yayını.
 
 ### Program takvimi
-- Stok (1 Aralık 2026): **5 program hazır, 6 dilde, `upcoming: true`, `releaseAt` yok** — sıra **Yeni Başlangıç (`newstart`, ocakta ilk açılacak; sikke fotoğrafı bekliyor ⏳)** → Ölümlülük (`mortality`) → Belirsizlikle Yaşamak (`uncertainty`) → Zor İnsanlar (`people`) → Beden Disiplini (`body`). Yayın günü belli olunca tarihler birlikte yazılır (ilk 3 ay 1. ve 3. pazartesi, sonra her ayın 1. pazartesisi).
+- Stok (1 Aralık 2026): **5 program hazır, 6 dilde, `upcoming: true`, `releaseAt` yok** — sıra **Yeni Başlangıç (`newstart`, ocakta ilk açılacak)** → Ölümlülük (`mortality`) → Belirsizlikle Yaşamak (`uncertainty`) → Zor İnsanlar (`people`) → Beden Disiplini (`body`). Yayın günü belli olunca tarihler birlikte yazılır (ilk 3 ay 1. ve 3. pazartesi, sonra her ayın 1. pazartesisi).
 - **Stok kuralı ≥3**. Yeni Başlangıç yazıldı (1 Aralık 2026). Sonraki adaylar: Karar Vermek, Akşamı Kapatmak, Şükran, Kıskançlık, Yalnızlık.
 - "Stoacı Yıl" (52 hafta) ve koçtan aylık mektup: altı ay sonraki veriye bağlı.
 
