@@ -1,0 +1,52 @@
+{
+ "programs": {
+  "newstart": {
+   "title": "Neubeginn",
+   "subtitle": "In 7 Tagen bei dir selbst beginnen, nicht beim Kalender"
+  }
+ },
+ "newstart": [
+  {
+   "title": "Jeder Tag kann ein Anfang sein",
+   "read": "Um Mitternacht endet der Countdown, die Gläser werden erhoben, dein Handy füllt sich mit Nachrichten. Am nächsten Morgen wachst du auf: dasselbe Zimmer, dieselbe Müdigkeit, dieselben Gewohnheiten. Was du „neues Jahr“ genannt hast, scheint über Nacht alt geworden zu sein.\n\nMark Aurel notiert für sich: Es liegt bei dir, wieder aufzuleben; sieh die Dinge wieder so, wie du sie einst gesehen hast, denn darin besteht das Wiederaufleben.\n\nMan hält einen Neubeginn für ein Datum. Das ist er nicht. Ein Kalenderblatt verändert dich nicht; was dich verändert, ist, wie du die Welt ansiehst. Wenn du also den 1. Januar verpasst hast, hast du nichts verpasst. Dieselbe Tür steht jeden Morgen offen.\n\nEines Morgens hebst du in der Straße, durch die du jeden Tag gehst, den Blick und siehst zum ersten Mal einen Baum, der seit Jahren dort steht.\n\nHeute kann so ein Morgen sein. Um anzufangen, brauchst du keine Erlaubnis.",
+   "body": "Sieh etwas, das dir gewöhnlich vorkommt (einen Weg, ein Gesicht, deinen Morgenkaffee), so an, als sähest du es zum ersten Mal.",
+   "ask": "Was hast du neu angesehen, und was hast du gesehen?"
+  },
+  {
+   "title": "Nicht das Klima, du",
+   "read": "Endlich bist du in den lang ersehnten Urlaub gefahren. Das Meer, eine neue Stadt, eine andere Sprache. Doch am dritten Tag wartete dieselbe Unruhe im Hotelzimmer auf dich, als wäre sie mit in den Koffer gestiegen.\n\nSeneca erinnert einen Freund, der klagt, seine Reisen hätten ihm nichts gebracht, an ein Wort des Sokrates: Was wunderst du dich, du nimmst dich ja selbst mit. Dann fügt er hinzu: Ändern musst du deine Seele, nicht das Klima.\n\nAuch ein neues Jahr ist eine Art Reise. Der Kalender wechselt, aber wenn du mit denselben Gewohnheiten hineingehst, beginnt einfach dasselbe Jahr noch einmal. Deshalb scheitern Ziele so oft: „Zehn Kilo abnehmen“ oder „mit Sport anfangen“ ist ein Ergebnis, und was ein Ergebnis hervorbringt, ist eine Gewohnheit.\n\nWie oft du den Koffer auch wechselst, die Hände, die ihn packen, bleiben dieselben.\n\nWenn sich dieses Jahr etwas ändern soll, dann bist du es. Das ist nicht schwer, sondern hoffnungsvoll: Du bist das Einzige, was ohnehin in deiner Hand liegt.",
+   "body": "Schreib in einem Satz auf, was sich dieses Jahr ändern soll, nicht als Ziel, sondern als Gewohnheit. Nicht „mit Sport anfangen“, sondern „Schweres nicht mehr aufschieben“.",
+   "ask": "Wo hat sich diese Gewohnheit heute gezeigt?"
+  },
+  {
+   "title": "Eine einzige Sache",
+   "read": "Du hast deine Neujahrsvorsätze in ein Heft geschrieben: früher aufstehen, Bücher lesen, Zucker weglassen, eine Sprache lernen, weniger Handy. Je länger die Liste wurde, desto größer die Begeisterung. Zwei Wochen später liegt das Heft in der Schublade.\n\nSeneca schreibt einem Freund, der ständig von einem neuen Buch zum nächsten springt: Wer überall ist, ist nirgends. Wer immer unterwegs ist, findet viele Herbergen, aber keine Freunde.\n\nViele Vorsätze sehen nach großer Veränderung aus. Doch je mehr sich deine Aufmerksamkeit verteilt, desto dünner wird jeder einzelne, und am ersten schweren Tag fallen alle zusammen. Eine einzige Sache zu wählen heißt nicht, weniger zu wollen; es heißt, diese eine Sache wirklich zu wollen.\n\nZerstreutes Sonnenlicht wärmt; durch eine Lupe auf einen Punkt gebündelt, setzt es Papier in Brand.\n\nDie Liste heute zu kürzen, mag sich wie Aufgeben anfühlen. In Wahrheit fängst du zum ersten Mal wirklich etwas an.",
+   "body": "Wähle nur einen deiner Vorsätze. Leg die anderen vorerst beiseite; du musst sie nicht löschen.",
+   "ask": "Welchen hast du gewählt, und warum gerade ihn?"
+  },
+  {
+   "title": "Vom Vorsatz zur Gewohnheit",
+   "read": "Je mehr du über das Gewählte nachdenkst, desto größer wird es: jeden Morgen eine Stunde gehen, jeden Tag dreißig Seiten. Du fühlst dich müde, bevor du überhaupt angefangen hast.\n\nSeneca schreibt seinem Freund Lucilius: Bleib dabei und stärke es durch tägliche Mühe, damit aus dem, was jetzt ein guter Wille ist, eine gute Haltung wird.\n\nMan glaubt, Veränderung komme mit einem großen Schritt. Das tut sie nicht. Eine Entscheidung wird einmal getroffen; eine Gewohnheit wird jeden Tag mit einem kleinen Schritt gebaut. Ein großer Schritt wird an einem Tag gemacht und ist vorbei; ein kleiner Schritt lässt sich jeden Tag machen.\n\nEin Pfad entsteht nicht auf einmal. Füße, die jeden Tag dieselbe Stelle überqueren, drücken das Gras nieder und verdichten den Boden; eines Tages schaust du hin, und da ist ein Weg.\n\nDein heutiger Schritt darf lächerlich klein sein. Wichtig ist, dass er klein genug ist, um ihn morgen wieder zu machen.",
+   "body": "Mach heute den kleinsten Schritt für das, was du gewählt hast, so klein, dass es seltsam wäre, ihn nicht zu machen. Eine Seite, fünf Minuten, ein einziger Liegestütz.",
+   "ask": "Hast du den Schritt gemacht? Was hat es leichter gemacht, was schwerer?"
+  },
+  {
+   "title": "Nicht ankündigen",
+   "read": "Du hast einer Freundin oder einem Freund von deinem Vorsatz erzählt; „Super“, hieß es. Du hast es gepostet, die Likes kamen. An dem Abend bist du seltsam satt eingeschlafen. Am nächsten Tag kam es dir vor, als müsstest du es gar nicht mehr tun.\n\nEpiktet sagt: Schafe bringen das Gras nicht zum Hirten zurück, um zu zeigen, wie viel sie gefressen haben; sie verdauen es innen und geben außen Wolle und Milch. Rede auch du nicht über deine Grundsätze; verdaue sie und zeige sie durch deine Taten.\n\nMan glaubt, einen Vorsatz anzukündigen mache ihn stärker. Oft bewirkt es das Gegenteil: Der Beifall gibt dir das Gefühl, angekommen zu sein, bevor du losgegangen bist. Ein still gehaltener Vorsatz nährt sich von innen, nicht von außen.\n\nDer Samen unter der Erde ist für niemanden sichtbar. Die Wurzel wächst leise nach unten; der Keim durchbricht die Oberfläche erst, wenn er bereit ist.\n\nTu heute etwas, ohne dass es jemand weiß. Darin liegt eine eigene, ruhige Kraft.",
+   "body": "Erwähne deinen Vorsatz heute niemandem und poste ihn nicht; tu es einfach.",
+   "ask": "Wie hat es sich angefühlt, es nicht zu sagen?"
+  },
+  {
+   "title": "Der Tag, an dem du fällst",
+   "read": "Zwei Tage hast du ausgelassen. Vielleicht warst du müde, vielleicht kam Besuch. Jetzt sagt eine innere Stimme: „Ist eh kaputt, nächsten Montag fange ich von vorn an.“ Dann vergeht auch der Montag.\n\nEpiktet verweist seine Schüler auf die Ringlehrer: Was sagt der Lehrer, wenn ein Junge fällt? Steh auf, ringe weiter, bis du stark bist. Dann fügt er hinzu: Mach es genauso.\n\nMan glaubt, Fallen heiße Scheitern. Das stimmt nicht. Beim Aufbau einer Gewohnheit fällt jeder; die meisten Vorsätze werden vor Ende Januar aufgegeben, nicht weil man fällt, sondern weil man danach nicht wieder aufsteht. „Ich fange von vorn an“ ist oft verkleideter Aufschub. Richtig heißt es: „Da, wo ich aufgehört habe.“\n\nAuf der Ringermatte verlangt niemand, der fällt, einen neuen Kampf; er steht auf und setzt denselben fort.\n\nDu musst heute nicht hart mit dir sein. Das Aufstehen zählt weit mehr als der Fall.",
+   "body": "Denk an einen Tag, den du ausgelassen hast (oder an heute, falls du ihn ausgelassen hast), und mach mit den Worten „da, wo ich aufgehört habe“ den einen Schritt wieder.",
+   "ask": "Was hast du dir gesagt, als du ausgelassen hast? Was wirst du dir morgen sagen?"
+  },
+  {
+   "title": "Wie lange noch?",
+   "read": "Seit einer Woche gehst du diesen Weg. Vielleicht nicht jeden Tag, aber du gehst. Trotzdem flüstert eine innere Stimme: „Ich bin noch nicht so weit. Ich sammle mich noch ein bisschen, dann fange ich richtig an.“\n\nEpiktet fragt: Wie lange willst du noch warten, bis du das Beste von dir forderst? Du bist kein Kind mehr. Der Wettkampf ist jetzt, die Olympischen Spiele haben begonnen, sie lassen sich nicht verschieben. So wurde Sokrates, der er war: indem er bei allem nur auf die Vernunft hörte. Auch wenn du noch nicht Sokrates bist, solltest du leben wie jemand, der Sokrates sein will.\n\nMan glaubt, bereit zu sein sei die Bedingung fürs Anfangen. Doch die Bereitschaft kommt nach dem Anfang. Der Mensch, der du sein willst, ist kein fernes Ziel; in jedem Moment, in dem du heute handelst wie er, bist du ein wenig mehr dieser Mensch.\n\nEine Läuferin kommt nicht „wenn sie bereit ist“ an die Linie; sie läuft, wenn der Pfiff ertönt, und lernt unterwegs, bereit zu sein.\n\nDiese Woche war ein Anfang. Wie es weitergeht, wartet nicht mehr auf ein Datum, sondern auf dich.",
+   "body": "Schreib in einem Satz auf, wer du dieses Jahr sein willst, und tu heute eine Sache, die dieser Mensch tun würde.",
+   "ask": "Welcher kleine Schritt liegt noch zwischen diesem Menschen und dir heute?"
+  }
+ ]
+}

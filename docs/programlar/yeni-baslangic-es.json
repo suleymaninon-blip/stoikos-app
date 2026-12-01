@@ -1,0 +1,52 @@
+{
+ "programs": {
+  "newstart": {
+   "title": "Un nuevo comienzo",
+   "subtitle": "Empezar por ti, no por el calendario, en 7 días"
+  }
+ },
+ "newstart": [
+  {
+   "title": "Cualquier día puede ser un comienzo",
+   "read": "A medianoche termina la cuenta atrás, se alzan las copas, tu teléfono se llena de mensajes. A la mañana siguiente te despiertas: la misma habitación, el mismo cansancio, los mismos hábitos. Lo que llamabas «un año nuevo» parece haber envejecido en una noche.\n\nMarco Aurelio se escribe una nota: está en tu mano volver a vivir; mira de nuevo las cosas como las veías antes, porque en eso consiste volver a vivir.\n\nSe cree que un nuevo comienzo es una fecha. No lo es. Una hoja del calendario no te cambia; lo que te cambia es cómo miras el mundo. Así que, si te perdiste el 1 de enero, no te perdiste nada. La misma puerta está abierta cada mañana.\n\nUna mañana, en la calle por la que pasas todos los días, levantas la vista y ves por primera vez un árbol que lleva años allí.\n\nHoy puede ser una mañana así. No necesitas permiso de nadie para empezar.",
+   "body": "Mira algo que te parezca corriente (un camino, una cara, tu café de la mañana) como si lo vieras por primera vez.",
+   "ask": "¿Qué miraste de nuevo y qué viste?"
+  },
+  {
+   "title": "No el clima, tú",
+   "read": "Por fin te fuiste de las vacaciones que tanto esperabas. El mar, una ciudad nueva, otro idioma. Pero al tercer día te esperaba en la habitación del hotel la misma inquietud, como si se hubiera metido en tu maleta.\n\nSéneca le recuerda a un amigo, que se queja de que sus viajes no le han servido de nada, lo que dijo Sócrates: ¿de qué te extrañas, si te llevas contigo? Y añade: lo que debes cambiar es el alma, no el clima.\n\nUn año nuevo también es una especie de viaje. El calendario cambia, pero si entras en él con los mismos hábitos, simplemente vuelve a empezar el mismo año. Por eso los objetivos fallan tan a menudo: «perder diez kilos» o «empezar a hacer deporte» es un resultado, y lo que produce un resultado es un hábito.\n\nPor mucho que cambies de maleta, las manos que la llenan son las mismas.\n\nSi algo va a cambiar este año, eres tú. Eso no pesa, da esperanza: eres lo único que ya está en tus manos.",
+   "body": "Escribe en una frase lo que quieres cambiar este año, no como objetivo sino como hábito. No «empezar a hacer deporte», sino «no aplazar lo difícil».",
+   "ask": "¿Dónde se mostró hoy ese hábito?"
+  },
+  {
+   "title": "Una sola cosa",
+   "read": "Escribiste tus propósitos de Año Nuevo en un cuaderno: levantarme antes, leer libros, dejar el azúcar, aprender un idioma, menos móvil. Cuanto más crecía la lista, más crecía la ilusión. Dos semanas después, el cuaderno está en un cajón.\n\nSéneca le escribe a un amigo que salta sin parar de un libro nuevo a otro: quien está en todas partes no está en ninguna. Quien pasa la vida viajando encuentra muchos alojamientos, pero ningún amigo.\n\nMuchos propósitos parecen un gran cambio. Pero cuanto más se divide tu atención, más se adelgaza cada uno, y el primer día difícil caen todos juntos. Elegir una sola cosa no es querer menos; es querer de verdad esa cosa.\n\nLa luz del sol dispersa calienta; concentrada con una lupa en un solo punto, prende fuego al papel.\n\nAcortar hoy la lista puede parecer una renuncia. En realidad, por primera vez estás empezando algo de verdad.",
+   "body": "Elige solo uno de tus propósitos. Deja los demás a un lado por ahora; no hace falta borrarlos.",
+   "ask": "¿Cuál elegiste y por qué ese?"
+  },
+  {
+   "title": "De la intención al hábito",
+   "read": "Cuanto más piensas en lo que elegiste, más grande se vuelve: una hora de caminata cada mañana, treinta páginas al día. Te sientes cansado o cansada antes incluso de empezar.\n\nSéneca le escribe a su amigo Lucilio: persevera y fortalécelo con el esfuerzo de cada día, para que lo que ahora es una buena intención llegue a ser una buena disposición.\n\nSe cree que el cambio llega con un gran impulso. No es así. Una decisión se toma una vez; un hábito se construye cada día con un paso pequeño. Un gran paso se da un día y se acaba; un paso pequeño se puede dar todos los días.\n\nUn sendero no se abre de una vez. Los pies que cruzan cada día por el mismo sitio aplastan la hierba y endurecen la tierra; un día miras y ya hay un camino.\n\nEl paso de hoy puede ser ridículamente pequeño. Lo que importa es que sea lo bastante pequeño para darlo también mañana.",
+   "body": "Da hoy el paso más pequeño hacia lo que elegiste, tan pequeño que sería raro no darlo. Una página, cinco minutos, una sola flexión.",
+   "ask": "¿Diste el paso? ¿Qué lo hizo más fácil y qué más difícil?"
+  },
+  {
+   "title": "No lo anuncies",
+   "read": "Le contaste tu propósito a un amigo; te dijo: «¡Genial!». Lo publicaste y llegaron los «me gusta». Esa noche te dormiste con una extraña sensación de saciedad. Al día siguiente te pareció que ya no hacía falta hacerlo.\n\nEpicteto dice: las ovejas no le llevan la hierba al pastor para mostrarle cuánto han comido; la digieren por dentro y dan por fuera lana y leche. Tú tampoco hables de tus principios; digiérelos y muéstralos con tus actos.\n\nSe cree que anunciar un propósito lo refuerza. A menudo ocurre lo contrario: el aplauso te da la sensación de haber llegado antes de haber salido. Un propósito guardado en silencio se alimenta desde dentro, no desde fuera.\n\nLa semilla bajo la tierra no la ve nadie. La raíz baja en silencio; el brote solo asoma a la superficie cuando está listo.\n\nHoy haz algo sin que nadie lo sepa. Hay en eso una fuerza serena, muy suya.",
+   "body": "Hoy no le hables a nadie de tu propósito ni lo publiques; simplemente hazlo.",
+   "ask": "¿Cómo te sentiste al no decirlo?"
+  },
+  {
+   "title": "El día que caes",
+   "read": "Te saltaste dos días. Quizá estabas cansado o cansada, quizá vinieron visitas. Ahora una voz interior dice: «Total, ya se ha roto; empezaré de cero el lunes que viene». Y luego también pasa el lunes.\n\nEpicteto pone a sus alumnos el ejemplo de los maestros de lucha: ¿qué dice el maestro cuando un muchacho cae? Levántate y vuelve a luchar hasta que seas fuerte. Y añade: haz tú lo mismo.\n\nSe cree que caer es fracasar. No lo es. Todo el mundo cae mientras construye un hábito; la mayoría de los propósitos se abandonan antes de que acabe enero, no porque uno caiga, sino porque después no se levanta. «Empezaré de cero» suele ser un aplazamiento disfrazado. Lo correcto es: «desde donde lo dejé».\n\nEn el tapiz de lucha, quien cae no pide un combate nuevo; se levanta y sigue con el mismo.\n\nHoy no hace falta que seas duro o dura contigo. Levantarse importa mucho más que la caída.",
+   "body": "Piensa en un día que te saltaste (o en hoy, si te lo saltaste) y, diciéndote «desde donde lo dejé», vuelve a dar ese único paso.",
+   "ask": "¿Qué te dijiste cuando fallaste? ¿Qué te dirás mañana?"
+  },
+  {
+   "title": "¿Hasta cuándo?",
+   "read": "Llevas una semana recorriendo este camino. Quizá no todos los días, pero lo recorres. Aun así, una voz interior susurra: «Todavía no estoy preparado. Me organizo un poco más y luego empiezo de verdad».\n\nEpicteto pregunta: ¿hasta cuándo vas a esperar para exigirte lo mejor? Ya no eres un niño. La competición es ahora, los Juegos Olímpicos han empezado y no se pueden aplazar. Así llegó Sócrates a ser quien fue: atendiendo en todo solo a la razón. Aunque todavía no seas Sócrates, debes vivir como alguien que quiere ser Sócrates.\n\nSe cree que estar preparado es la condición para empezar. Pero la preparación llega después de empezar. La persona que quieres ser no es una meta lejana; cada momento en que hoy actúas como ella, eres un poco más esa persona.\n\nUna corredora no llega a la línea de salida «cuando está lista»; corre cuando suena el silbato y aprende a estar lista por el camino.\n\nEsta semana fue un comienzo. Lo que sigue ya no espera una fecha; te espera a ti.",
+   "body": "Escribe en una frase la persona que quieres ser este año y haz hoy una cosa que esa persona haría.",
+   "ask": "¿Qué pequeño paso queda entre esa persona y quien eres hoy?"
+  }
+ ]
+}
