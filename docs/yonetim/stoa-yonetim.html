@@ -9,18 +9,19 @@
   --teal:#2B7476; --tealInk:#1F5C5E; --gold:#A8792E; --goldSoft:#F3E6CC;
   --ok:#2F7A4A; --okSoft:#DDEFE2; --warn:#9A6212; --warnSoft:#F6E7C9; --bad:#A6402A; --badSoft:#F6DED6;
   --onAccent:#FFFFFF;
+  --floor:#EFE6D4; --lit:#FFF1CF; --wallc:#9C8B6E; --hall:#E4D8C0; --tile:#DDD0B6; --grass:#CFDCC4;
   --display:"Cormorant Garamond",Georgia,serif; --body:Jost,system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#121719; --panel:#1A2125; --ink:#ECE6DA; --ink2:#CBC4B6; --mute:#9AA6AA; --line:#2B353A; --soft:#222B30;
   --teal:#5FA9AB; --tealInk:#86C5C7; --gold:#D6AA5C; --goldSoft:#3A3020;
   --ok:#7CC496; --okSoft:#1F3528; --warn:#E3B061; --warnSoft:#3A2F1C; --bad:#E58A72; --badSoft:#3D2520;
-  --onAccent:#0E1416; color-scheme:dark}}
+  --onAccent:#0E1416; --floor:#252D31; --lit:#3B3B2A; --wallc:#56626A; --hall:#2C353A; --tile:#303A40; --grass:#1B2722; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#121719; --panel:#1A2125; --ink:#ECE6DA; --ink2:#CBC4B6; --mute:#9AA6AA; --line:#2B353A; --soft:#222B30;
   --teal:#5FA9AB; --tealInk:#86C5C7; --gold:#D6AA5C; --goldSoft:#3A3020;
   --ok:#7CC496; --okSoft:#1F3528; --warn:#E3B061; --warnSoft:#3A2F1C; --bad:#E58A72; --badSoft:#3D2520;
-  --onAccent:#0E1416; color-scheme:dark}
+  --onAccent:#0E1416; --floor:#252D31; --lit:#3B3B2A; --wallc:#56626A; --hall:#2C353A; --tile:#303A40; --grass:#1B2722; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
@@ -68,6 +69,29 @@ h3{margin:0;font:600 12px/1.3 var(--body);letter-spacing:1.4px;color:var(--mute)
 .colh{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
 .colh span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
 .colh.appr h3{color:var(--warn)}
+/* Bina planı (kuşbakışı): panodaki 5 sütun binada 5 yer; belgeler koridorda yürür */
+.plan{padding:10px;display:flex;flex-direction:column;gap:6px}
+.planhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 4px;flex-wrap:wrap}
+.pscroll{overflow-x:auto;border-radius:12px}
+.pfig{position:relative;aspect-ratio:1400/640;width:100%;min-width:880px;background:var(--grass);border-radius:12px}
+.pfig svg{position:absolute;inset:0;width:100%;height:100%}
+.proom{cursor:pointer}
+.proom .fl{transition:fill .5s}
+.proom:hover .fl,.proom:focus-visible .fl,.proom.on .fl{stroke:var(--teal);stroke-width:4}
+.proom:focus{outline:none}
+.pp{transform-box:fill-box;transform-origin:50% 50%}
+@media (prefers-reduced-motion:no-preference){.pp{animation:br 3.6s ease-in-out infinite}.busy .pp{animation:typ .45s ease-in-out infinite}.busy .scr{animation:glw .5s ease-in-out infinite alternate}}
+@keyframes br{50%{transform:scale(1.03)}}
+@keyframes typ{50%{transform:translateY(1.5px) scale(1.02)}}
+@keyframes glw{to{opacity:.35}}
+.bub rect{fill:var(--panel);stroke:var(--line)}
+.bub text{fill:var(--ink);font:500 17px var(--body)}
+.pfig text{font-family:var(--body)}
+.tok{cursor:pointer;transition:opacity .3s}
+.tok .ring{opacity:0}
+.tok.sel .ring{opacity:1}
+.tok.dim{opacity:.28}
+.listv summary{min-height:40px}
 .task{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:6px;width:100%}
 .task:hover{border-color:var(--teal)}
 .task[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 25%,transparent)}
@@ -154,7 +178,11 @@ textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:1
         </div>
       </section>
 
-      <section class="board" aria-label="İş akışı" id="board"></section>
+      <section class="card plan" aria-label="Stoa binası: işlerin yeri">
+        <div class="planhd"><h3>STOA BİNASI</h3><span class="note" id="planNote">Belgeye bas: iş dosyası açılır. Odaya bas: yalnız o ajanın işleri.</span></div>
+        <div class="pscroll"><div class="pfig"><svg id="planSvg" viewBox="0 0 1400 640" role="img" aria-label="Kuşbakışı bina planı: giriş, Genel Müdür salonu, koridorun iki yanında sekiz ajan odası, senin masan ve Devrede panosu"></svg></div></div>
+      </section>
+      <details class="listv"><summary>Liste görünümü</summary><section class="board" aria-label="İş akışı" id="board"></section></details>
 
       <form class="card cmd" id="cmd">
         <label for="order">Genel Müdür'e görev ver. Giriş gerektiren yerlerdeki veriyi de yapıştır (support@ e-postaları, App Store Connect sayıları, reklam sonuçları). Herkese açık sayfalara ajanlar kendisi bakar.</label>
@@ -708,7 +736,109 @@ function file(){
   on('cloudCopy',function(){copyText(cloudPrompt(t))});
   on('codeCopy',function(){copyText(codeSessionPrompt(t))});
 }
-function render(){stats();crew();board();file();$('sendBtn').disabled=!db||!isOwner;updateDesk()}
+// ─────────── Bina planı (kuşbakışı; 1 Ara 2026, Süleyman onayı) ───────────
+// Panodaki beş sütun binada beş yer: Gelen=giriş, Genel Müdür=salon, Ajanlarda=odalar,
+// Onayını bekliyor=senin masan, Devrede=pano. Durum değişince belge koridordan yürür.
+var PCOR=320,PGM=[310,292],PIN=[95,320],PDESK=[1165,300];
+var PA={dev:{c:0,top:1,robe:'#4f7cac',skin:'#e8c4a0',hair:'#2b211c'},qa:{c:1,top:1,robe:'#5f9a78',skin:'#c99a74',hair:'#1c1a18',n:'Kalite & Test'},
+ sup:{c:2,top:1,robe:'#c98b5a',skin:'#8d5f3e',hair:'#141210',n:'Destek'},mkt:{c:3,top:1,robe:'#b5577a',skin:'#f1d3b5',hair:'#7a4a2a',n:'Pazarlama'},
+ ads:{c:0,top:0,robe:'#b8943a',skin:'#d9a877',hair:'#3a2a1e'},cnt:{c:1,top:0,robe:'#7d6bb0',skin:'#f0cfae',hair:'#a8743c'},
+ grw:{c:2,top:0,robe:'#3f8f86',skin:'#a7744f',hair:'#191513'},cmp:{c:3,top:0,robe:'#7f8550',skin:'#e2b893',hair:'#4b3526'}};
+Object.keys(PA).forEach(function(k){var a=PA[k];a.x=450+a.c*155;a.y=a.top?30:360;a.cx=a.x+72;a.py=a.top?110:530;a.dy=a.top?178:460;a.n=a.n||AGI[k].name});
+var reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pPerson(cx,cy,o,down,gm){var d=down?1:-1;
+  return '<g class="pp"><ellipse cx="'+(cx-15)+'" cy="'+(cy+d*14)+'" rx="6" ry="10" fill="'+o.robe+'"/><ellipse cx="'+(cx+15)+'" cy="'+(cy+d*14)+'" rx="6" ry="10" fill="'+o.robe+'"/>'+
+  '<circle cx="'+(cx-15)+'" cy="'+(cy+d*23)+'" r="4.5" fill="'+o.skin+'"/><circle cx="'+(cx+15)+'" cy="'+(cy+d*23)+'" r="4.5" fill="'+o.skin+'"/>'+
+  '<ellipse cx="'+cx+'" cy="'+cy+'" rx="24" ry="14" fill="'+o.robe+'"/>'+(gm?'<path d="M'+(cx-22)+' '+(cy-4)+' L'+(cx+18)+' '+(cy+9)+'" stroke="#D6AA5C" stroke-width="5"/>':'')+
+  '<circle cx="'+cx+'" cy="'+(cy+d*3)+'" r="11" fill="'+o.skin+'"/><circle cx="'+cx+'" cy="'+(cy-d)+'" r="10" fill="'+o.hair+'"/>'+
+  (gm?'<circle cx="'+cx+'" cy="'+(cy-d)+'" r="11" fill="none" stroke="#D6AA5C" stroke-width="3" stroke-dasharray="4 3"/>':'')+'</g>'}
+function pDesk(cx,y,col){return '<rect x="'+(cx-44)+'" y="'+(y-13)+'" width="88" height="26" rx="3" fill="var(--wallc)"/><rect x="'+(cx-14)+'" y="'+(y-9)+'" width="28" height="18" rx="2" fill="#1f282c"/><rect class="scr" x="'+(cx-11)+'" y="'+(y-6)+'" width="22" height="12" rx="1.5" fill="'+col+'" opacity=".9"/><rect x="'+(cx+20)+'" y="'+(y-7)+'" width="14" height="11" rx="1" fill="#F3E6CC" opacity=".8"/>'}
+function pBub(id,x,y){return '<g class="bub" id="bb-'+id+'" opacity="0" transform="translate('+x+' '+y+')"><rect rx="12" height="34" width="120" x="-60" y="-34"/><path d="M-8 0 l8 9 l8 -9Z" fill="var(--panel)" stroke="var(--line)"/><text text-anchor="middle" y="-11"></text></g>'}
+function pPlant(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="13" fill="#4d7a4f"/><circle cx="'+(x-5)+'" cy="'+(y-4)+'" r="7" fill="#6a9a5f"/><circle cx="'+(x+5)+'" cy="'+(y+3)+'" r="6" fill="#5c8a55"/>'}
+var planReady=false;
+function planDraw(){
+  var s='<rect x="10" y="10" width="1380" height="620" rx="10" fill="var(--wallc)"/><rect x="430" y="'+(PCOR-35)+'" width="650" height="70" fill="var(--hall)"/>';
+  for(var x=440;x<1080;x+=40)s+='<line x1="'+x+'" x2="'+x+'" y1="'+(PCOR-35)+'" y2="'+(PCOR+35)+'" stroke="var(--tile)" stroke-width="2"/>';
+  s+='<path d="M440 '+PCOR+' H1070" stroke="var(--gold)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="10 12"/><text x="755" y="'+(PCOR+5)+'" text-anchor="middle" font-size="14" fill="var(--mute)" letter-spacing="2">KORİDOR</text>';
+  s+='<g class="proom" data-a="in" tabindex="0" role="button" aria-label="Giriş: gelen ve duran işler"><rect class="fl" x="20" y="20" width="150" height="600" fill="var(--floor)"/><text x="34" y="48" font-size="19" font-weight="600" fill="var(--ink)">Giriş</text>'+
+    '<rect x="6" y="'+(PCOR-40)+'" width="22" height="80" fill="var(--hall)"/><rect x="64" y="'+(PCOR-22)+'" width="62" height="44" rx="4" fill="none" stroke="var(--gold)" stroke-width="3"/><text x="95" y="'+(PCOR+52)+'" text-anchor="middle" font-size="14" fill="var(--mute)">Gelen tepsisi</text>'+pPlant(150,600)+pPlant(40,600)+'</g><rect x="166" y="'+(PCOR-35)+'" width="28" height="70" fill="var(--hall)"/>';
+  s+='<g class="proom" data-a="gm" tabindex="0" role="button" aria-label="Genel Müdür salonu: tüm işler"><rect class="fl" x="190" y="20" width="240" height="600" fill="var(--floor)"/><text x="310" y="48" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)">Genel Müdür</text>'+
+    '<rect x="222" y="190" width="176" height="250" rx="16" fill="var(--hall)"/><rect x="232" y="200" width="156" height="230" rx="12" fill="none" stroke="var(--gold)" stroke-opacity=".5" stroke-width="2"/>';
+  [[215,85],[405,85],[215,555],[405,555]].forEach(function(p){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="17" fill="var(--wallc)"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="11" fill="var(--hall)"/>'});
+  s+=pPerson(310,238,{robe:'#efe7d8',skin:'#d9a877',hair:'#8a8a8a'},true,true)+pDesk(310,PGM[1],'#D6AA5C')+'<text x="310" y="600" text-anchor="middle" font-size="14" fill="var(--mute)">İşi böler, raporları toplar</text>'+pBub('gm',310,204)+'</g><rect x="426" y="'+(PCOR-35)+'" width="10" height="70" fill="var(--hall)"/>';
+  Object.keys(PA).forEach(function(k){var a=PA[k],doorY=a.top?a.y+246:a.y-6;
+    s+='<g class="proom" id="pr-'+k+'" data-a="'+k+'" tabindex="0" role="button" aria-label="'+esc(a.n)+' odası"><rect class="fl" x="'+a.x+'" y="'+a.y+'" width="145" height="250" fill="var(--floor)"/><rect x="'+(a.cx-22)+'" y="'+doorY+'" width="44" height="10" fill="var(--hall)"/>'+
+    '<text x="'+(a.x+12)+'" y="'+(a.top?a.y+28:a.y+240)+'" font-size="18" font-weight="600" fill="var(--ink)">'+esc(a.n)+'</text>'+pPerson(a.cx,a.py,a,a.top)+pDesk(a.cx,a.dy,a.robe)+(a.top?pPlant(a.x+128,a.y+70):pPlant(a.x+128,a.y+175))+pBub(k,a.cx,a.top?a.y+240:a.y+60)+'</g>'});
+  s+='<rect x="1076" y="'+(PCOR-35)+'" width="10" height="70" fill="var(--hall)"/><g class="proom" data-a="desk" tabindex="0" role="button" aria-label="Senin masan: onayını bekleyen işler"><rect class="fl" x="1080" y="20" width="170" height="600" fill="var(--floor)"/><text x="1165" y="48" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)">Senin masan</text>'+
+    '<rect x="1105" y="272" width="120" height="60" rx="5" fill="var(--wallc)"/><rect id="pTray" x="1137" y="'+(PDESK[1]-15)+'" width="56" height="30" rx="4" fill="var(--gold)" opacity=".35"/><circle cx="1165" cy="372" r="20" fill="var(--hall)" stroke="var(--wallc)" stroke-width="3"/><text x="1165" y="420" text-anchor="middle" font-size="14" fill="var(--mute)">Onay tepsisi</text>'+pPlant(1230,600)+'</g>'+
+    '<rect x="1246" y="'+(PCOR-35)+'" width="28" height="70" fill="var(--hall)"/><g class="proom" data-a="live" tabindex="0" role="button" aria-label="Devrede panosu"><rect class="fl" x="1270" y="20" width="110" height="600" fill="var(--floor)"/><text x="1325" y="48" text-anchor="middle" font-size="19" font-weight="600" fill="var(--ink)">Devrede</text><rect x="1284" y="70" width="82" height="530" rx="6" fill="#a97b4f" opacity=".55"/></g><g id="pToks"></g>';
+  var svg=$('planSvg');svg.innerHTML=s;planReady=true;
+  svg.addEventListener('click',function(e){
+    var tk=e.target.closest('.tok');if(tk){sel=tk.getAttribute('data-t');render();if(innerWidth<1100)$('file').scrollIntoView({behavior:'smooth',block:'start'});return}
+    var r=e.target.closest('.proom');if(!r)return;var a=r.getAttribute('data-a');
+    if(AGI[a]){filter=filter===a?null:a;render();return}
+    if(a==='gm'){filter=null;render();return}
+    var pick=a==='desk'?T.filter(function(t){return t.status==='appr'})[0]:a==='in'?T.filter(function(t){return col(t)==='in'})[0]:a==='live'?T.filter(function(t){return t.status==='live'})[0]:null;
+    if(pick){sel=pick.id;render()}else toast(a==='desk'?'Onayını bekleyen iş yok.':a==='in'?'Girişte bekleyen iş yok.':'Devrede iş yok.');
+  });
+  svg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var r=e.target.closest('.proom,.tok');if(r){e.preventDefault();r.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}});
+}
+function pSay(id,t){var g=$('bb-'+id);if(!g)return;if(!t){g.setAttribute('opacity',0);return}var w=Math.max(70,t.length*9.2+26),r=g.querySelector('rect');r.setAttribute('width',w);r.setAttribute('x',-w/2);g.querySelector('text').textContent=t;g.setAttribute('opacity',1)}
+function pRoute(a,b){if(a[0]===b[0]&&a[1]===b[1])return[b];return[[a[0],PCOR],[b[0],PCOR],b]}
+var ptok={},pMain={},pFirst=true;
+function pMove(o,to,delay){
+  o.to=to;var from=o.pos.slice(),pts=pRoute(from,to);
+  if(reduceM||pFirst){o.pos=to;o.el.setAttribute('transform','translate('+to[0]+' '+to[1]+')');return 0}
+  var P=[from].concat(pts),L=[],tot=0;for(var i=1;i<P.length;i++){var d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L.push(d);tot+=d}
+  if(!tot)return 0;var ms=Math.min(3200,tot*2.2),t0=0,id=(o.anim=(o.anim||0)+1);
+  setTimeout(function(){requestAnimationFrame(function f(t){if(o.anim!==id)return;if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;var dd=k*tot,j=0;while(j<L.length-1&&dd>L[j]){dd-=L[j];j++}
+    var a=P[j],b=P[j+1],u=L[j]?dd/L[j]:1,x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;o.pos=[x,y];o.el.setAttribute('transform','translate('+x+' '+y+')');if(k<1)requestAnimationFrame(f);else o.pos=to})},delay||0);
+  return ms+(delay||0)}
+function pTokEl(t,col){var g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','tok');g.setAttribute('data-t',t.id);g.setAttribute('tabindex','0');g.setAttribute('role','button');
+  g.innerHTML='<title></title><circle class="ring" r="24" fill="none" stroke="var(--teal)" stroke-width="3"/><circle r="20" fill="'+col+'" opacity=".2"/><rect x="-14" y="-10" width="28" height="20" rx="3" fill="#F3E6CC" stroke="'+col+'" stroke-width="2"/><rect x="-17" y="-12" width="6" height="24" rx="3" fill="'+col+'"/><rect x="11" y="-12" width="6" height="24" rx="3" fill="'+col+'"/><line x1="-8" x2="8" y1="-3" y2="-3" stroke="#A8792E" stroke-width="1.5"/><line x1="-8" x2="5" y1="3" y2="3" stroke="#A8792E" stroke-width="1.5"/>';
+  $('pToks').appendChild(g);return g}
+var POFF=[[0,0],[0,-40],[0,40],[0,-80],[0,80],[0,-120],[0,120]],HOFF=[[0,0],[-38,0],[38,0],[-76,0],[76,0]];
+function plan(){
+  if(!planReady){if(!$('planSvg'))return;planDraw()}
+  var weekAgo=now()-14*864e5,want={},cnt={},liveN=0,busy={},gmSay='',fail=0;
+  T.forEach(function(t){
+    if(t.status==='rejected')return;if(t.status==='live'&&(t.decidedAt||t.updatedAt||0)<weekAgo)return;
+    var c=col(t),items=[];
+    if(c==='in'){items.push({k:'m',at:'in'});if(t.status==='failed')fail++}
+    else if(c==='gm'){items.push({k:'m',at:'gm'});gmSay=gmSay||(t.status==='consolidating'?'Kontrol ediyorum…':'İnceliyorum…')}
+    else if(c==='work'){var pend=(t.assignments||[]).filter(function(x){return PA[x.agent]&&!(t.reports||{})[x.agent]});
+      if(pend.length)pend.forEach(function(x){items.push({k:x.agent,at:'room',ag:x.agent});busy[x.agent]=1});
+      else{items.push({k:'m',at:'gm'});gmSay=gmSay||(t.where==='cloud'?'Bulutta çalışılıyor…':'Raporlar geliyor…')}}
+    else if(c==='appr')items.push({k:'m',at:'desk'});
+    else if(c==='live')items.push({k:'m',at:'live'});
+    items.forEach(function(it){var g=it.at+(it.ag||''),n=cnt[g]=(cnt[g]||0)+1;n--;var p;
+      if(it.at==='in')p=[PIN[0]+POFF[n%7][0],PIN[1]+POFF[n%7][1]];
+      else if(it.at==='gm')p=[PGM[0]+HOFF[n%5][0],PGM[1]+40+Math.floor(n/5)*40];
+      else if(it.at==='room'){var a=PA[it.ag];p=[a.cx-28+(n%3)*28,a.dy+(n>2?(a.top?30:-30):0)]}
+      else if(it.at==='desk')p=[PDESK[0]+HOFF[n%5][0]*.8,PDESK[1]];
+      else{var m=liveN++%14;p=[1307+(m%2)*36,110+Math.floor(m/2)*66]}
+      want[t.id+':'+it.k]={t:t,pos:p,ag:it.ag}});
+  });
+  var arrive={};
+  Object.keys(ptok).forEach(function(key){if(want[key])return;var o=ptok[key],tid=key.split(':')[0];delete ptok[key];
+    var main=want[tid+':m'],dest=main?main.pos:o.pos;var ms=pMove(o,dest);arrive[tid]=Math.max(arrive[tid]||0,ms);setTimeout(function(){o.el.remove()},ms+30)});
+  Object.keys(want).forEach(function(key){var w=want[key],o=ptok[key],tid=w.t.id;
+    if(!o){var col0=w.ag?PA[w.ag].robe:'#D6AA5C';var start=w.ag?(pMain[tid]||PGM):(pMain[tid]||[-30,PCOR]);
+      o=ptok[key]={el:pTokEl(w.t,col0),pos:start.slice()};o.el.setAttribute('transform','translate('+start[0]+' '+start[1]+')');
+      if(!w.ag&&arrive[tid]&&!pFirst){o.el.style.opacity=0;setTimeout(function(){o.el.style.opacity=''},arrive[tid])}
+      pMove(o,w.pos,w.ag?0:(arrive[tid]||0))}
+    else if(!o.to||o.to[0]!==w.pos[0]||o.to[1]!==w.pos[1])pMove(o,w.pos);
+    if(!w.ag)pMain[tid]=w.pos;
+    o.el.querySelector('title').textContent=(w.t.title||clip(w.t.order,70))+(w.ag?' · '+PA[w.ag].n:'');
+    o.el.setAttribute('aria-label',o.el.querySelector('title').textContent);
+    o.el.classList.toggle('sel',sel===tid);
+    o.el.classList.toggle('dim',!!filter&&!(w.t.assignments||[]).some(function(x){return x.agent===filter}));
+  });
+  Object.keys(PA).forEach(function(k){var r=$('pr-'+k);r.classList.toggle('busy',!!busy[k]);r.classList.toggle('on',filter===k);r.querySelector('.fl').setAttribute('fill',busy[k]?'var(--lit)':'var(--floor)');pSay(k,busy[k]?'Çalışıyor…':'')});
+  pSay('gm',gmSay);$('pTray').setAttribute('opacity',T.some(function(t){return t.status==='appr'})?1:.35);
+  if(loaded)pFirst=false;
+}
+function render(){stats();crew();board();plan();file();$('sendBtn').disabled=!db||!isOwner;updateDesk()}
 
 // ─────────── Emir ───────────
 $('cmd').onsubmit=async function(e){
