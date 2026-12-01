@@ -1,0 +1,52 @@
+{
+ "programs": {
+  "newstart": {
+   "title": "Yeni Başlangıç",
+   "subtitle": "7 günde takvimden değil, kendinden başlamak"
+  }
+ },
+ "newstart": [
+  {
+   "title": "Her gün başlanabilir",
+   "read": "Gece yarısı geri sayım biter, kadehler kalkar, telefonun mesajlarla dolar. Ertesi sabah uyanırsın; aynı oda, aynı yorgunluk, aynı alışkanlıklar. \"Yeni yıl\" dediğin şey bir gecede eskimiş gibidir.\n\nMarcus Aurelius kendine şöyle not düşer: yeniden yaşamak elindedir; şeylere bir zamanlar baktığın gibi yeniden bak, yeniden yaşamak budur.\n\nYeni başlangıç bir tarih sanılır. Değildir. Takvimin bir sayfası seni değiştirmez; değiştiren, dünyaya nasıl baktığındır. Bu yüzden 1 Ocak'ı kaçırdıysan hiçbir şey kaçmadı. Her sabah aynı kapı açıktır.\n\nHer gün geçtiğin sokakta bir sabah başını kaldırırsın ve yıllardır orada duran bir ağacı ilk kez görürsün.\n\nBugün de böyle bir sabah olabilir. Başlamak için izin beklemene gerek yok.",
+   "body": "Sana sıradan gelen bir şeye (bir yol, bir yüz, sabah kahven) ilk kez görüyormuş gibi bak.",
+   "ask": "Neye yeniden baktın, ne gördün?"
+  },
+  {
+   "title": "İklim değil, sen",
+   "read": "Uzun zamandır beklediğin tatile çıktın. Deniz, yeni bir şehir, başka bir dil. Ama üçüncü gün aynı huzursuzluk otel odasında seni bekliyordu; sanki bavula o da girmişti.\n\nSeneca, yolculuklarından bir şey kazanamadığından yakınan dostuna Sokrates'in sözünü hatırlatır: buna neden şaşırıyorsun, yanında kendini de götürüyorsun. Sonra ekler: değiştirmen gereken iklim değil, ruhun.\n\nYeni yıl da bir yolculuk gibidir. Takvim değişir, ama sen aynı huyla girersen aynı yıl yeniden başlar. Hedefler bu yüzden çoğu zaman tutmaz: \"on kilo vermek\", \"spora başlamak\" bir sonuçtur; sonucu doğuran ise bir huydur.\n\nBavulu ne kadar değiştirsen de içine koyduğun eller aynı eller.\n\nBu yıl değişecek bir şey varsa, o sensin. Bu ağır değil, umut verici: elinde olan tek şey zaten o.",
+   "body": "Bu yıl değişmesini istediğin şeyi hedef olarak değil, huy olarak tek cümleyle yaz. \"Spora başlamak\" değil, \"zor olanı ertelememek\".",
+   "ask": "Bu huy bugün nerede kendini gösterdi?"
+  },
+  {
+   "title": "Tek bir şey",
+   "read": "Bir deftere yeni yıl kararlarını yazdın: daha erken kalkmak, kitap okumak, şekeri bırakmak, bir dil öğrenmek, daha az telefon. Liste uzadıkça içinde bir heyecan büyüdü. İki hafta sonra defter çekmecede.\n\nSeneca, durmadan yeni kitaplara atlayan dostuna şöyle yazar: her yerde olan hiçbir yerde değildir. Sürekli yolda olan çok misafirlik bulur ama hiç dost bulamaz.\n\nÇok karar, büyük bir değişim gibi görünür. Oysa dikkat bölündükçe her biri incelir ve ilk zor günde hepsi birlikte düşer. Tek bir şey seçmek az istemek değildir; o tek şeyi gerçekten istemektir.\n\nGüneş ışığını dağınık bırakırsan ısıtır; büyüteçle tek noktaya toplarsan kâğıdı tutuşturur.\n\nBugün listeyi kısaltmak bir vazgeçiş gibi gelebilir. Aslında ilk kez bir şeye gerçekten başlıyorsun.",
+   "body": "Kararlarından yalnız birini seç. Gerisini şimdilik bir kenara koy, silmene gerek yok.",
+   "ask": "Hangisini seçtin, neden o?"
+  },
+  {
+   "title": "Niyetten huya",
+   "read": "Seçtiğin şeyi düşündükçe gözünde büyüyor: her sabah bir saat yürüyüş, her gün otuz sayfa. Daha başlamadan yorulmuş gibisin.\n\nSeneca dostu Lucilius'a şöyle yazar: sürdür ve her günkü çabanla güçlendir ki bugün iyi bir niyet olan şey, yarın iyi bir huy olsun.\n\nDeğişim büyük bir hamleyle gelir sanılır. Gelmez. Karar bir kez verilir, huy her gün küçük bir adımla kurulur. Büyük adım bir gün atılır ve biter; küçük adım her gün atılabilir.\n\nPatika bir kerede açılmaz. Aynı yerden her gün geçen ayaklar otları yatırır, toprağı sertleştirir; bir gün bakarsın, yol olmuş.\n\nBugünkü adımın gülünç derecede küçük olabilir. Önemli olan yarın da atılabilecek kadar küçük olması.",
+   "body": "Seçtiğin şey için bugün en küçük adımı at; o kadar küçük olsun ki yapmamak tuhaf gelsin. Bir sayfa, beş dakika, tek bir şınav.",
+   "ask": "Adımı attın mı? Ne kolaylaştırdı, ne zorlaştırdı?"
+  },
+  {
+   "title": "İlan etme",
+   "read": "Kararını bir arkadaşına anlattın; \"harika\" dedi. Paylaştın, beğeniler geldi. O akşam garip bir doygunlukla uyudun. Ertesi gün, yapmasan da olurmuş gibi geldi.\n\nEpiktetos şöyle der: koyunlar ne kadar ot yediklerini göstermek için otu çobana geri getirmez; içeride sindirir, dışarıya yün ve süt verirler. Sen de ilkelerini anlatma; onları sindir, işlerinle göster.\n\nKararı duyurmak onu güçlendirir sanılır. Çoğu zaman tersini yapar: alkış, daha yola çıkmadan varmışsın hissi verir. Sessiz tutulan karar ise dışarıdan değil, içeriden beslenir.\n\nToprağın altındaki tohum kimseye görünmez. Kök sessizce iner; filiz ancak hazır olduğunda yüzeye çıkar.\n\nBugün kimse bilmeden bir şey yap. Bunun kendine has, sakin bir gücü var.",
+   "body": "Bugün kararından kimseye söz etme, paylaşma; yalnız yap.",
+   "ask": "Söylememek nasıl hissettirdi?"
+  },
+  {
+   "title": "Düştüğün gün",
+   "read": "İki gün aksattın. Belki yorgundun, belki misafir geldi. Şimdi içinden bir ses diyor ki: \"Zaten bozuldu, gelecek pazartesi baştan başlarım.\" Sonra pazartesi de geçiyor.\n\nEpiktetos öğrencilerine güreş hocalarını örnek gösterir: çocuk düştüğünde hoca ne der? Kalk, güçlenene kadar yeniden güreş. Sonra ekler: sen de böyle yap.\n\nDüşmek, başaramamak sanılır. Değildir. Huy kurulurken herkes düşer; ocak bitmeden kararların çoğunun bırakılması da düşmekten değil, düştükten sonra kalkmamaktandır. \"Baştan başlarım\" çoğu zaman bir erteleme kılığıdır. Doğrusu \"kaldığım yerden\".\n\nGüreş minderinde kimse düştüğü yerden yeni bir maç istemez; kalkar ve aynı maça devam eder.\n\nBugün kendine sert davranmana gerek yok. Kalkmak, düşmenin kendisinden çok daha önemli.",
+   "body": "Aksattığın bir günü düşün (ya da bugün aksattıysan onu) ve \"kaldığım yerden\" diyerek tek adımı yine at.",
+   "ask": "Aksadığında kendine ne dedin? Yarın ne diyeceksin?"
+  },
+  {
+   "title": "Ne zamana kadar?",
+   "read": "Bir haftadır bu yolu yürüyorsun. Belki her gün değil, ama yürüyorsun. Yine de içinde bir ses fısıldıyor: \"Daha hazır değilim, biraz daha toparlanayım, sonra gerçekten başlarım.\"\n\nEpiktetos sorar: en iyisini kendinden ne zaman isteyeceksin? Artık çocuk değilsin. Yarışma şimdi, Olimpiyat başladı, ertelenemez. Sokrates de böyle oldu: her işinde yalnızca akla kulak vererek. Sen henüz Sokrates değilsen bile, Sokrates olmak isteyen biri gibi yaşamalısın.\n\nHazır olmak başlamanın şartı sanılır. Oysa hazırlık başladıktan sonra gelir. Olmak istediğin insan uzakta bir hedef değil; bugün onun gibi davrandığın her an, biraz daha o insansın.\n\nKoşucu, çizgiye \"hazır olunca\" gelmez; düdük çaldığında koşar ve hazır olmayı yolda öğrenir.\n\nBu hafta bir başlangıçtı. Devamı artık bir tarih beklemiyor; seni bekliyor.",
+   "body": "Bu yıl olmak istediğin insanı tek cümleyle yaz ve bugün o insanın yapacağı tek bir şeyi yap.",
+   "ask": "O insanla bugünkü sen arasında hangi küçük adım kaldı?"
+  }
+ ]
+}

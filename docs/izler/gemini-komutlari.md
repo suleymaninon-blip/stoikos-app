@@ -28,6 +28,7 @@ DO NOT include: any text, letters, numbers, inscriptions or writing on the rim; 
 | work | İşte Stoacı Olmak | bronze with teal verdigris patina | three hexagonal honeycomb cells with one small bee flying above them | ✅ |
 | patience | Sabır | rose copper | a single ripe fig with one fig leaf on its stem | ✅ |
 | criticism | Eleştiriyi Kaldırmak | warm grey iron-bronze | a blacksmith's anvil seen from the side, three small sparks above it, no hammer | ✅ |
+| newstart | Yeni Başlangıç | warm rose-gold bronze with a soft peach glow | a half sun rising from a straight horizon line, seven short straight rays above it, two short lines below the horizon like calm water, no face on the sun | ✅ |
 | mortality | Ölümlülük | pewter grey | a single poppy flower on a thin stem with one leaf | ✅ |
 | uncertainty | Belirsizlikle Yaşamak | blue-grey bronze | a compass rose with a single needle and sixteen fine tick marks around it | ✅ |
 | people | Zor İnsanlar | copper | a stone arch bridge over gentle water, seen from the side | ✅ |
