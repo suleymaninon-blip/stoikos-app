@@ -161,6 +161,17 @@ function build(): Record<string, TraceMotif> {
     fill: '',
   };
 
+  // Yeni Başlangıç (yayın bekliyor) — ufuktan doğan güneş: takvimden değil, bakıştan başlamak
+  h = '';
+  for (const a of [200, 225, 250, 270, 290, 315, 340]) {
+    p = polar(32, 38, 15, a); q = polar(32, 38, a === 270 ? 22 : 20, a); h += ln(p[0], p[1], q[0], q[1]);
+  }
+  M.newstart = {
+    thick: ln(6, 38, 58, 38) + 'M21 38A11 11 0 0 1 43 38',
+    thin: h + ln(14, 44, 50, 44) + ln(22, 49, 42, 49),
+    fill: '',
+  };
+
   // Ölümlülük (yayın bekliyor) — gelincik: kısa ömürlü, o yüzden güzel
   L = leaf(30, 46, -150, 11, 3.6);
   M.mortality = {
@@ -207,5 +218,5 @@ export const TRACE_RGB: Record<string, [number, number, number]> = {
   control: [80, 160, 120], calm: [196, 169, 106], anger: [198, 108, 74], regard: [140, 160, 190],
   time: [160, 120, 170], grief: [90, 120, 170], enough: [140, 150, 90], work: [70, 150, 150],
   patience: [180, 110, 130], criticism: [150, 140, 125], mortality: [150, 145, 140],
-  uncertainty: [120, 150, 175], people: [184, 120, 80], body: [125, 105, 70],
+  newstart: [226, 160, 120], uncertainty: [120, 150, 175], people: [184, 120, 80], body: [125, 105, 70],
 };

@@ -99,7 +99,7 @@
 - Apple Sağlık / Health Connect: yalnız **yazma** (farkındalık dakikası), varsayılan kapalı.
 
 ## Yapı haritası (nerede ne var)
-- **Sabitler**: `constants/i18n.tsx` (metinler), `content.ts` (15 yazar, 164 alıntı, 12 kavram, 10 filozof, egzersizler, `REFLECTION_PROMPTS`, `MOOD_THEMES`), `programs.ts` (10 yayında + 4 stokta), `theme.ts` + `themeContext.tsx` (5 tema: Otomatik/Ege/Zeytin/Gece mavisi/Klasik; yazı seti Klasik/Kitap/Yumuşak, boyut ×1,15), `fontLoader.ts`, `config.ts` (`FEATURES`, `APP_INFO`, `ENFORCE_PLUS_GATE`), `entitlement.tsx` (`usePlus`), `notify.ts` (14 günlük tarihli bildirim, pazar hatırlatması, `scheduleAll` sıralı), `journal.ts`, `breathLog.ts` (ritimler), `together.ts`, `stoa.ts`, `focus.ts`, `traces.ts`, `health*.ts`, `review.ts`, `dialog.ts`, `dataReset.ts`, `audio.ts`, `shareCard.ts`, `lifeWeeks.ts`.
+- **Sabitler**: `constants/i18n.tsx` (metinler), `content.ts` (15 yazar, 164 alıntı, 12 kavram, 10 filozof, egzersizler, `REFLECTION_PROMPTS`, `MOOD_THEMES`), `programs.ts` (10 yayında + 5 stokta), `theme.ts` + `themeContext.tsx` (5 tema: Otomatik/Ege/Zeytin/Gece mavisi/Klasik; yazı seti Klasik/Kitap/Yumuşak, boyut ×1,15), `fontLoader.ts`, `config.ts` (`FEATURES`, `APP_INFO`, `ENFORCE_PLUS_GATE`), `entitlement.tsx` (`usePlus`), `notify.ts` (14 günlük tarihli bildirim, pazar hatırlatması, `scheduleAll` sıralı), `journal.ts`, `breathLog.ts` (ritimler), `together.ts`, `stoa.ts`, `focus.ts`, `traces.ts`, `health*.ts`, `review.ts`, `dialog.ts`, `dataReset.ts`, `audio.ts`, `shareCard.ts`, `lifeWeeks.ts`.
 - **Sekmeler** `app/(tabs)/`: `index` (Ana: selamlama + nabız · nefes çiçeği · Kontrol Eleği satırı · Kaldığın yer · duygu çiçeği · günün sözü · kısayollar · süreklilik), `practice` (Bugün | Programlar), `coach`, `wisdom` (Alıntılar/Kavramlar/Filozoflar, tek tekerlek, katlanan başlık), `progress` (istatistik + İzler).
 - **Ekranlar** `app/`: `programs`, `sieve` (Kontrol Eleği), `journal`, `settings` (5 katlanır bölüm), `help`, `wallpaper` (Hayat haftaları), `challenge*` (gizli), `breathe` (eski, erişilemez).
 - **Bileşenler**: `BreathOrb`, `TogetherBreath`, `MoodBloom`, `ConceptModal`, `ConceptGlyph`, `EmbossTile`, `PaperBg`, `QuoteCard`, `FirstBreath`, `QuoteShareModal`, `TraceCoin/TraceSeal/TracesSection`, `StoaPulse`, `Paywall`, `CoachWaiting`, `DoneMark`, `FirstTip`, `Onboarding`, `BrandIntro`, `StoikosMark`, `ThemePicker`, `TypePicker`, `PracticePrograms`, `ReminderSync`, `Icons`.
@@ -149,8 +149,8 @@
 - **Topluluk 2. aşama** (`docs/topluluk/asama-2.html`): Program grubu + davet zinciri. Ön koşul App Store yayını.
 
 ### Program takvimi
-- Stok (25 Kasım 2026): **4 program hazır, 6 dilde, `upcoming: true`, `releaseAt` yok** — sıra Ölümlülük (`mortality`) → Belirsizlikle Yaşamak (`uncertainty`) → Zor İnsanlar (`people`) → Beden Disiplini (`body`). Yayın günü belli olunca tarihler birlikte yazılır (ilk 3 ay 1. ve 3. pazartesi, sonra her ayın 1. pazartesisi).
-- **Stok kuralı ≥3** → yayından sonraki ilk ay içinde **5. program "Yeni Başlangıç"** yazılmalı (ocağa denk gelsin). Sonraki adaylar: Karar Vermek, Akşamı Kapatmak, Şükran, Kıskançlık, Yalnızlık.
+- Stok (1 Aralık 2026): **5 program hazır, 6 dilde, `upcoming: true`, `releaseAt` yok** — sıra **Yeni Başlangıç (`newstart`, ocakta ilk açılacak; sikke fotoğrafı bekliyor ⏳)** → Ölümlülük (`mortality`) → Belirsizlikle Yaşamak (`uncertainty`) → Zor İnsanlar (`people`) → Beden Disiplini (`body`). Yayın günü belli olunca tarihler birlikte yazılır (ilk 3 ay 1. ve 3. pazartesi, sonra her ayın 1. pazartesisi).
+- **Stok kuralı ≥3**. Yeni Başlangıç yazıldı (1 Aralık 2026). Sonraki adaylar: Karar Vermek, Akşamı Kapatmak, Şükran, Kıskançlık, Yalnızlık.
 - "Stoacı Yıl" (52 hafta) ve koçtan aylık mektup: altı ay sonraki veriye bağlı.
 
 ### TestFlight / yayın sonrası
