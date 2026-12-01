@@ -1,0 +1,283 @@
+<title>Stoa Binası Tasarımı</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, playful but calm (management tool for one person)
+   IDEA the Stoa as a dollhouse cross-section: each column of the old board becomes a place in the building
+   PICTURE the building, three floors, Genel Müdür's hall on the ground floor, 8 agent rooms above, a scroll travelling between them
+   COLOUR night stone #121719, warm plaster rooms, teal #5FA9AB lead, gold #D6AA5C accent (the existing Yönetim Merkezi palette)
+   TYPE Cormorant Garamond 700 + Jost
+   LAYOUT laptop: narrow before/after column left, building + order box right; phone: title, building, order, before/after */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3EFE6,#121719);--panel:light-dark(#FBF8F2,#1A2125);--ink:light-dark(#1D2A2F,#ECE6DA);--mute:light-dark(#5E6B70,#9AA6AA);--line:light-dark(#E2DACB,#2B353A);
+--teal:light-dark(#2B7476,#5FA9AB);--gold:light-dark(#A8792E,#D6AA5C);--onA:light-dark(#fff,#0E1416);
+--wall:light-dark(#EFE6D4,#262E33);--wallLit:light-dark(#FFF3D6,#3A3A2C);--stone:light-dark(#D9CDB6,#384248);--floor:light-dark(#B9A88A,#4A5258);--sky:light-dark(#DCE7EA,#0D1215)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto;padding-block:20px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(32px,4vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;margin:0 0 4px}
+.lede{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{font:700 24px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 10px}
+h3{font:600 14px/1.3 Jost,sans-serif;margin:14px 0 6px;color:var(--mute)}
+.mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.mini div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px;font-size:11px;line-height:1.2;color:var(--mute);min-height:58px}
+.mini i{display:block;height:9px;border-radius:3px;background:var(--line);margin-top:4px}
+.map{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.map li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+.map b{font-weight:500;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:13px;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.stage{padding:10px}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:3px 10px;font-size:13px;color:var(--mute)}
+.stat strong{color:var(--ink);font:700 18px/1 "Cormorant Garamond",serif;margin-right:4px}
+.stat.hot{border-color:var(--gold)}
+.fig{position:relative;aspect-ratio:1000/720;width:100%;border-radius:12px;overflow:hidden;background:var(--sky)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.room{cursor:pointer}
+.room rect.w{transition:fill .5s}
+.room:hover rect.w{stroke:var(--teal);stroke-width:3}
+.pp{transform-box:fill-box;transform-origin:50% 100%;animation:br 3.6s ease-in-out infinite}
+.busy .pp{animation:bob .5s ease-in-out infinite}
+.busy .scr{animation:glow .5s ease-in-out infinite alternate}
+@keyframes br{50%{transform:scaleY(1.025)}}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes glow{to{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.pp,.busy .pp,.busy .scr{animation:none}}
+.bub rect{fill:var(--panel);stroke:var(--line)}
+.bub text{fill:var(--ink);font:500 17px Jost,sans-serif}
+svg text{font-family:Jost,sans-serif}
+.info{min-height:44px;margin:8px 2px 0;font-size:14px;color:var(--mute)}
+.info b{color:var(--ink);font-weight:600}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+textarea{grid-column:1/-1;width:100%;font:16px/1.4 Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;align-items:center}
+.opts label{display:inline-flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.opts input{accent-color:var(--teal);width:17px;height:17px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer}
+.btn.main{background:var(--teal);border-color:var(--teal);color:var(--onA)}
+.btn:disabled{opacity:.5;cursor:default}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;font:13px Jost,sans-serif;min-height:32px;cursor:pointer}
+.low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+.log{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);font-size:14px;max-height:230px;overflow:auto}
+.log li{position:relative;padding:0 0 8px}
+.log li::before{content:"";position:absolute;left:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.log li:last-child::before{background:var(--gold)}
+.log small{display:block;color:var(--mute);font-size:12px}
+.appr{border:1px solid var(--gold);border-radius:12px;padding:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acts .btn{flex:1 1 auto;white-space:nowrap}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.before{order:2}}
+@media (max-width:640px){.low{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="wrap">
+  <h1>Stoa binası</h1>
+  <p class="lede">Yönetim Merkezi'nin yeni görünümü için prototip. Akış aynı kalıyor: görev Genel Müdür'e gidiyor, o işi ajanlara bölüyor, raporlar ona dönüyor, toplu rapor senin masana geliyor. Değişen tek şey, bu yolculuğu artık bir binanın içinde izlemen.</p>
+
+  <div class="grid">
+    <aside class="card before">
+      <h2>Önce ve sonra</h2>
+      <h3>Önce: beş sütunlu pano</h3>
+      <div class="mini" aria-hidden="true">
+        <div>Gelen<i></i></div><div>Genel Müdür</div><div>Ajanlarda<i></i><i></i></div><div>Onayında<i></i></div><div>Devrede<i></i></div>
+      </div>
+      <h3>Sonra: her sütun binada bir yer</h3>
+      <ul class="map">
+        <li><b>Gelen</b><span>Giriş kapısındaki tepsi</span></li>
+        <li><b>Genel Müdür</b><span>Zemin kattaki sütunlu salon</span></li>
+        <li><b>Ajanlarda</b><span>Üst iki kattaki 8 oda; çalışan odanın ışığı yanar</span></li>
+        <li><b>Onayını bekliyor</b><span>Senin masandaki tepsi parlar</span></li>
+        <li><b>Devrede</b><span>Masanın üstündeki panoya iğnelenir</span></li>
+      </ul>
+      <h3>Değişmeyenler</h3>
+      <p class="note" style="margin-top:0">Görev kutusu, Normal/Dikkatli, Mac/Bulut, iş dosyası, raporlar, onay düğmeleri ve emir zinciri aynen kalır. Bina panonun yerini alır; bir odaya basınca o ajanın işleri açılır. Hareketi Azalt açıksa belge yürümez, yerinde belirir.</p>
+    </aside>
+
+    <section class="card stage" aria-label="Dokunulabilir prototip">
+      <div class="stats" id="stats"></div>
+      <div class="fig"><svg id="b" viewBox="0 0 1000 720" role="img" aria-label="Stoa binası: Genel Müdür salonu ve sekiz ajan odası"></svg></div>
+      <p class="info" id="info">Bir odaya bas ya da aşağıdan görev gönder.</p>
+      <form id="f">
+        <textarea id="q" rows="2">Stoacılık ve meditasyon uygulamalarında rakipler ne yapıyor? Kısa rapor hazırla.</textarea>
+        <div class="opts">
+          <label><input type="radio" name="p" checked> Normal</label><label><input type="radio" name="p" id="care"> Dikkatli</label>
+          <label><input type="radio" name="w" checked> Bu Mac'te</label><label><input type="radio" name="w" id="cloud"> Bulutta</label>
+        </div>
+        <button class="btn main" id="go">Gönder</button>
+        <div class="chips">
+          <button type="button" data-q="Stoacılık ve meditasyon uygulamalarında rakipler ne yapıyor? Kısa rapor hazırla.">Rakip raporu</button>
+          <button type="button" data-q="Önümüzdeki 2 haftanın Instagram planını çıkar.">Instagram planı</button>
+          <button type="button" data-q="Kullanıcı bildirimlerindeki hataları önceliklendir, düzeltme öner.">Kullanıcı bildirimleri</button>
+          <button type="button" data-q="Yeni bir 7 günlük program için konu ve başlık öner.">Yeni program</button>
+        </div>
+      </form>
+      <div class="low">
+        <div><h3 style="margin-top:0">Emir zinciri</h3><ul class="log" id="log"><li>Henüz iş yok.<small>Görev gönderince adımlar burada da yazılır.</small></li></ul></div>
+        <div id="desk"></div>
+      </div>
+      <p class="note">Prototip: raporlar ve süreler örnek. Gerçek uygulamada ajanlar sahiden çalışır, belge onların hızında yürür.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+const AG=[
+ {id:'dev',n:'Geliştirme',job:'Hata düzeltme, güncelleme',robe:'#4f7cac',skin:'#e8c4a0',hair:'#2b211c',r:[40,120]},
+ {id:'qa',n:'Kalite & Test',job:'Yayından önce kontrol',robe:'#5f9a78',skin:'#c99a74',hair:'#1c1a18',r:[250,120]},
+ {id:'sup',n:'Kullanıcı Destek',job:'E-postalar, yorumlar',robe:'#c98b5a',skin:'#8d5f3e',hair:'#141210',r:[550,120]},
+ {id:'mkt',n:'Pazarlama',job:'Instagram, videolar',robe:'#b5577a',skin:'#f1d3b5',hair:'#7a4a2a',r:[760,120]},
+ {id:'ads',n:'Reklam & Bütçe',job:'Kampanya ve harcama',robe:'#b8943a',skin:'#d9a877',hair:'#3a2a1e',r:[40,300]},
+ {id:'cnt',n:'İçerik',job:'Programlar, sözler, çeviri',robe:'#7d6bb0',skin:'#f0cfae',hair:'#a8743c',r:[250,300]},
+ {id:'grw',n:'Büyüme',job:'İndirme ve abonelik',robe:'#3f8f86',skin:'#a7744f',hair:'#191513',r:[550,300]},
+ {id:'cmp',n:'Rakip Analizi',job:'Rakipleri izler',robe:'#7f8550',skin:'#e2b893',hair:'#4b3526',r:[760,300]}];
+const A={};AG.forEach(a=>A[a.id]=a);
+const RW=200,RH=170;
+const S=document.getElementById('b'),NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function person(cx,feet,o,gm){
+  const h=feet-64;
+  return `<g class="pp">
+  <path d="M${cx-17} ${feet} L${cx-13} ${h+22} Q${cx} ${h+14} ${cx+13} ${h+22} L${cx+17} ${feet} Z" fill="${o.robe}"/>
+  <path d="M${cx-13} ${h+24} Q${cx-22} ${h+40} ${cx-12} ${h+52}" stroke="${o.robe}" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M${cx+13} ${h+24} Q${cx+24} ${h+38} ${cx+20} ${h+50}" stroke="${o.robe}" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M${cx-9} ${h+20} L${cx+11} ${feet-4}" stroke="#ffffff" stroke-opacity=".28" stroke-width="5"/>
+  ${gm?`<path d="M${cx-12} ${h+22} L${cx+14} ${feet-6}" stroke="#D6AA5C" stroke-width="5"/>`:''}
+  <circle cx="${cx}" cy="${h+6}" r="13" fill="${o.skin}"/>
+  <path d="M${cx-13} ${h+4} Q${cx-12} ${h-10} ${cx} ${h-9} Q${cx+13} ${h-9} ${cx+13} ${h+3} Q${cx+5} ${h-3} ${cx-13} ${h+4}Z" fill="${o.hair}"/>
+  ${gm?`<path d="M${cx-14} ${h-1} q14 -9 28 0" stroke="#D6AA5C" stroke-width="3" fill="none" stroke-dasharray="3 2"/>`:''}
+  <circle cx="${cx-4}" cy="${h+8}" r="1.6" fill="#1d1a17"/><circle cx="${cx+5}" cy="${h+8}" r="1.6" fill="#1d1a17"/>
+  <path d="M${cx-3} ${h+13} q3 2 6 0" stroke="#1d1a17" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  </g>`;
+}
+function bubbleSVG(id,x,y){return `<g class="bub" id="bb-${id}" opacity="0" transform="translate(${x} ${y})"><rect rx="12" height="34" width="120" x="-60" y="-34"/><path d="M-8 0 l8 10 l8 -10Z" fill="var(--panel)" stroke="var(--line)"/><text text-anchor="middle" y="-11"></text></g>`}
+
+function draw(){
+  let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--bg)"/></linearGradient></defs>
+  <rect width="1000" height="720" fill="url(#sk)"/>
+  <g id="cloudSky" opacity="0"><path d="M820 70 a22 22 0 0 1 40-14 a26 26 0 0 1 48 10 a18 18 0 0 1 4 36 h-86 a16 16 0 0 1 -6-32z" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="866" y="96" text-anchor="middle" font-size="15" fill="var(--mute)">Bulutta</text></g>
+  <polygon points="20,114 500,22 980,114" fill="var(--stone)"/><polygon points="70,106 500,36 930,106" fill="none" stroke="var(--floor)" stroke-width="2"/>
+  <text x="500" y="96" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="40" fill="var(--ink)" letter-spacing="6">STOA</text>
+  <rect x="30" y="112" width="940" height="576" fill="var(--stone)"/>
+  <rect x="455" y="120" width="90" height="360" fill="var(--wall)"/>`;
+  for(let y=132;y<470;y+=22)s+=`<line x1="470" x2="530" y1="${y}" y2="${y}" stroke="var(--floor)" stroke-width="3"/>`;
+  s+=`<line x1="470" x2="470" y1="120" y2="480" stroke="var(--floor)" stroke-width="3"/><line x1="530" x2="530" y1="120" y2="480" stroke="var(--floor)" stroke-width="3"/>`;
+  AG.forEach(a=>{
+    const [x,y]=a.r,cx=x+64,feet=y+RH-10;
+    s+=`<g class="room" id="rm-${a.id}" data-a="${a.id}" tabindex="0" role="button" aria-label="${esc(a.n)} odası">
+    <rect class="w" x="${x}" y="${y}" width="${RW}" height="${RH}" fill="var(--wall)"/>
+    <rect x="${x}" y="${y+RH-8}" width="${RW}" height="8" fill="var(--floor)"/>
+    <rect x="${x+132}" y="${y+40}" width="44" height="34" rx="3" fill="var(--sky)" stroke="var(--floor)" stroke-width="3"/>
+    <text x="${x+12}" y="${y+26}" font-size="18" font-weight="600" fill="var(--ink)">${esc(a.n)}</text>
+    <rect x="${x+12}" y="${y+34}" width="100" height="5" rx="2.5" fill="var(--line)"/><rect id="pg-${a.id}" x="${x+12}" y="${y+34}" width="0" height="5" rx="2.5" fill="var(--teal)"/>
+    ${person(cx,feet,a)}
+    <rect x="${x+92}" y="${feet-40}" width="90" height="8" rx="2" fill="var(--floor)"/><rect x="${x+98}" y="${feet-32}" width="5" height="32" fill="var(--floor)"/><rect x="${x+171}" y="${feet-32}" width="5" height="32" fill="var(--floor)"/>
+    <rect x="${x+112}" y="${feet-62}" width="38" height="24" rx="3" fill="#20292d"/><rect class="scr" x="${x+115}" y="${feet-59}" width="32" height="17" rx="2" fill="${a.robe}" opacity=".85"/>
+    ${bubbleSVG(a.id,cx,y+RH-80)}</g>`;
+  });
+  // zemin kat: giriş, salon, masa
+  s+=`<g class="room" data-a="in" id="rm-in" tabindex="0" role="button" aria-label="Giriş kapısı"><rect class="w" x="40" y="480" width="200" height="200" fill="var(--wall)"/>
+   <text x="52" y="506" font-size="18" font-weight="600" fill="var(--ink)">Giriş</text>
+   <path d="M60 680 V580 a40 40 0 0 1 80 0 V680Z" fill="var(--floor)"/><path d="M70 680 V584 a30 30 0 0 1 60 0 V680Z" fill="var(--sky)"/>
+   <rect x="160" y="628" width="64" height="10" rx="3" fill="var(--gold)"/><text x="192" y="658" text-anchor="middle" font-size="14" fill="var(--mute)">Gelen</text></g>
+  <g class="room" data-a="gm" id="rm-gm" tabindex="0" role="button" aria-label="Genel Müdür salonu"><rect class="w" x="250" y="480" width="500" height="200" fill="var(--wall)"/>`;
+  [272,330,650,708].forEach(c=>s+=`<rect x="${c}" y="490" width="20" height="186" fill="var(--stone)"/><rect x="${c-5}" y="486" width="30" height="8" fill="var(--floor)"/><rect x="${c-5}" y="670" width="30" height="8" fill="var(--floor)"/>`);
+  s+=`<text x="500" y="508" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">Genel Müdür</text>
+   ${person(500,670,{robe:'#efe7d8',skin:'#d9a877',hair:'#5b5b5b'},true)}
+   <rect x="400" y="626" width="200" height="10" rx="3" fill="var(--floor)"/><rect x="412" y="636" width="6" height="40" fill="var(--floor)"/><rect x="582" y="636" width="6" height="40" fill="var(--floor)"/>
+   ${bubbleSVG('gm',500,590)}</g>
+  <g class="room" data-a="desk" id="rm-desk" tabindex="0" role="button" aria-label="Senin masan"><rect class="w" x="760" y="480" width="200" height="200" fill="var(--wall)"/>
+   <text x="772" y="506" font-size="18" font-weight="600" fill="var(--ink)">Senin masan</text>
+   <rect x="782" y="518" width="160" height="56" rx="4" fill="var(--panel)" stroke="var(--floor)" stroke-width="3"/><text x="790" y="536" font-size="13" fill="var(--mute)">Devrede</text><g id="pins"></g>
+   <rect x="790" y="632" width="150" height="10" rx="3" fill="var(--floor)"/><rect x="800" y="642" width="6" height="36" fill="var(--floor)"/><rect x="924" y="642" width="6" height="36" fill="var(--floor)"/>
+   <rect id="tray" x="808" y="620" width="56" height="12" rx="3" fill="var(--gold)" opacity=".5"/><path d="M884 632 v-30 h34 v30" fill="none" stroke="var(--floor)" stroke-width="5"/></g>
+  <rect x="20" y="684" width="960" height="12" fill="var(--floor)"/><rect x="0" y="696" width="1000" height="24" fill="var(--stone)"/>
+  <g id="tokens"></g>`;
+  S.innerHTML=s;
+}
+draw();
+
+// ── durum, sayaçlar, kayıt
+const st={in:0,gm:0,work:0,appr:0,live:0};let pins=0,busy=false;
+function stats(){$('stats').innerHTML=[['appr','onayını bekliyor',1],['work','sürüyor'],['in','gelen'],['live','devrede']].map(([k,l,h])=>`<span class="stat${h&&st.appr?' hot':''}"><strong>${k==='work'?st.work+st.gm:st[k]}</strong>${l}</span>`).join('')}
+stats();
+let logged=false;
+function log(who,what){const ul=$('log');if(!logged){ul.innerHTML='';logged=true}const li=document.createElement('li');li.innerHTML=`<small>${esc(who)}</small>${esc(what)}`;ul.appendChild(li);ul.scrollTop=1e6}
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,250):ms));
+function say(id,t,ms){const g=$('bb-'+id);if(!g)return;const w=Math.max(70,t.length*9.2+26);g.querySelector('rect').setAttribute('width',w);g.querySelector('rect').setAttribute('x',-w/2);g.querySelector('text').textContent=t;g.setAttribute('opacity',1);if(ms)setTimeout(()=>g.setAttribute('opacity',0),ms)}
+function hush(id){const g=$('bb-'+id);if(g)g.setAttribute('opacity',0)}
+function light(id,on){const r=$('rm-'+id);if(!r)return;r.classList.toggle('busy',on);r.querySelector('rect.w').setAttribute('fill',on?'var(--wallLit)':'var(--wall)')}
+
+// belge (rulo) ve yolculuk
+function token(x,y,col){const g=document.createElementNS(NS,'g');g.innerHTML=`<rect x="-14" y="-10" width="28" height="20" rx="3" fill="#F3E6CC" stroke="${col||'#A8792E'}" stroke-width="2"/><rect x="-17" y="-12" width="6" height="24" rx="3" fill="${col||'#D6AA5C'}"/><rect x="11" y="-12" width="6" height="24" rx="3" fill="${col||'#D6AA5C'}"/><line x1="-8" x2="8" y1="-3" y2="-3" stroke="#A8792E" stroke-width="1.5"/><line x1="-8" x2="5" y1="3" y2="3" stroke="#A8792E" stroke-width="1.5"/>`;g.setAttribute('transform',`translate(${x} ${y})`);$('tokens').appendChild(g);g._p=[x,y];return g}
+function move(g,pts,ms){
+  return new Promise(res=>{
+    const P=[g._p,...pts];const L=[];let tot=0;for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);L.push(d);tot+=d}
+    if(reduce||!tot){g._p=P[P.length-1];g.setAttribute('transform',`translate(${g._p[0]} ${g._p[1]})`);return setTimeout(res,reduce?200:0)}
+    const t0=performance.now();
+    (function f(t){let k=Math.min(1,(t-t0)/ms);k=k<.5?2*k*k:1-(-2*k+2)**2/2;let d=k*tot,i=0;while(i<L.length-1&&d>L[i]){d-=L[i];i++}const a=P[i],b=P[i+1],u=L[i]?d/L[i]:1;const x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u+Math.sin(u*Math.PI)*-6;g.setAttribute('transform',`translate(${x} ${y})`);if(k<1)requestAnimationFrame(f);else{g._p=P[P.length-1];res()}})(t0);
+  });
+}
+const GM=[500,612];
+function route(id){const [x,y]=A[id].r,fy=y+RH-30;return [[500,652],[500,fy],[x+150,fy],[x+131,y+RH-80]]}
+function back(id){const [x,y]=A[id].r,fy=y+RH-30;return [[x+150,fy],[500,fy],[500,652],GM]}
+function pick(q){q=q.toLocaleLowerCase('tr');const s=new Set();
+  if(/instagram|video|paylaş|sosyal/.test(q))s.add('mkt');
+  if(/reklam|bütçe|kampanya/.test(q))s.add('ads');
+  if(/program|söz|çeviri|kavram|içerik/.test(q))s.add('cnt');
+  if(/hata|bildirim|yorum|destek/.test(q)){s.add('sup');s.add('dev');s.add('qa')}
+  if(/indirme|abone|büyü/.test(q))s.add('grw');
+  if(/rakip/.test(q)){s.add('cmp');s.add('grw')}
+  if(!s.size){s.add('grw');s.add('cmp')}
+  return [...s].slice(0,3)}
+
+async function work(id,care){
+  light(id,true);say(id,'Çalışıyor…');log(A[id].n,'İşi aldı, çalışıyor.');
+  const bar=$('pg-'+id),steps=care?14:9;
+  for(let i=1;i<=steps;i++){bar.setAttribute('width',100*i/steps);await wait(230)}
+  say(id,'Rapor hazır',900);light(id,false);
+}
+async function run(q){
+  busy=true;$('go').disabled=true;$('desk').innerHTML='';
+  const care=$('care').checked,cloud=$('cloud').checked;
+  $('cloudSky').setAttribute('opacity',cloud?1:0);
+  st.in++;stats();log('Süleyman',q.length>90?q.slice(0,89)+'…':q);
+  const t=token(100,600);await wait(400);await move(t,[[192,622]],700);await wait(300);
+  st.in--;st.gm++;stats();await move(t,[[400,652],GM],1400);
+  say('gm',cloud?'Buluta taşıyorum…':'İnceliyorum…');await wait(1100);
+  const ids=pick(q);say('gm','Dağıtıyorum: '+ids.map(i=>A[i].n).join(', '),1600);
+  log('Genel Müdür','Dağıttı: '+ids.map(i=>A[i].n).join(', ')+'.');t.remove();
+  st.gm--;st.work++;stats();
+  await Promise.all(ids.map(async(id,i)=>{await wait(i*350);const k=token(GM[0],GM[1]);await move(k,route(id),1700);k.remove();await work(id,care);
+    const r=token(A[id].r[0]+131,A[id].r[1]+RH-80,A[id].robe);await move(r,back(id),1700);r.remove();log(A[id].n,'Raporunu Genel Müdür\'e verdi.')}));
+  say('gm','Raporları kontrol ediyorum…');await wait(1300);
+  if(care){const id=ids[ids.length-1];say('gm',A[id].n+': bir şey eksik',1500);log('Genel Müdür','Geri gönderdi: '+A[id].n+' (örnek düzeltme turu).');
+    const k=token(GM[0],GM[1],'#E58A72');await move(k,route(id),1500);k.remove();await work(id,false);const r=token(A[id].r[0]+131,A[id].r[1]+RH-80,A[id].robe);await move(r,back(id),1500);r.remove();say('gm','Şimdi tamam');await wait(900)}
+  say('gm','Toplu rapor hazır',1500);log('Genel Müdür','Toplu rapor hazır; onayın bekleniyor.');
+  const f=token(GM[0],GM[1]);await move(f,[[640,652],[836,612]],1600);
+  st.work--;st.appr++;stats();$('tray').setAttribute('opacity',1);
+  showDesk(q,f,ids);busy=false;$('go').disabled=false;
+}
+function showDesk(q,f,ids){
+  $('desk').innerHTML=`<div class="appr"><h3 style="margin-top:0">Senin masanda</h3><b>Toplu rapor</b><p class="note" style="margin-top:4px">${esc(ids.map(i=>A[i].n).join(', '))} raporları toplandı. Gerçek uygulamada özet, öneri, maliyet ve risk burada okunur.</p>
+  <div class="acts"><button class="btn main" id="ok">Onayla</button><button class="btn" id="fix">Düzeltme iste</button><button class="btn" id="no">Reddet</button></div></div>`;
+  const done=()=>{$('desk').innerHTML='';$('tray').setAttribute('opacity',.5);st.appr--;stats()};
+  $('ok').onclick=async()=>{done();log('Süleyman','Onayladı.');const n=pins++%6;await move(f,[[802+n*22,552]],900);f.setAttribute('transform',`translate(${802+n*22} 552) scale(.55)`);st.live++;stats();say('gm','Devreye alındı',1400)};
+  $('fix').onclick=async()=>{done();log('Süleyman','Düzeltme istedi.');st.gm++;stats();await move(f,[[640,652],GM],1300);f.remove();st.gm--;stats();say('gm','Notunu aldım, yeniden bakıyoruz',1800)};
+  $('no').onclick=async()=>{done();log('Süleyman','Reddetti; iş kapatıldı.');await move(f,[[901,640]],700);f.remove()};
+}
+$('f').onsubmit=e=>{e.preventDefault();if(busy)return;const q=$('q').value.trim();if(!q){$('q').focus();return}run(q)};
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q});
+const INFO={in:'<b>Giriş</b> · Gelen işler burada bekler. Duran bir iş de buraya döner; dosyasından "Devam ettir".',gm:'<b>Genel Müdür</b> · İşi böler, raporları kontrol eder, toplu raporu masana getirir. Basınca tüm işler görünür.',desk:'<b>Senin masan</b> · Onayını bekleyen raporlar tepside parlar; onaylananlar üstteki Devrede panosuna iğnelenir.'};
+S.addEventListener('click',e=>{const r=e.target.closest('.room');if(!r)return;const k=r.dataset.a;$('info').innerHTML=INFO[k]||`<b>${esc(A[k].n)}</b> · ${esc(A[k].job)}. Basınca yalnız bu ajanın işleri listelenir (gerçek uygulamada iş dosyaları açılır).`});
+S.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const r=e.target.closest('.room');if(r){e.preventDefault();r.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}});
+}
+</script>
