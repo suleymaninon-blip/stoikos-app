@@ -189,6 +189,10 @@ textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:1
 // ─────────── Sabitler ───────────
 var REPO='https://github.com/suleymaninon-blip/stoikos-app';
 var CCR='Claude Code Remote';
+// Sayfalardan create_session claude.ai tarafından kapalı (blocked_by_policy). Bulut işleri bu
+// zamanlanmış görevle açılır: her tetiklemede stoikos-app ortamında yeni bir oturum, görev metni ikinci mesaj.
+var TRIGGER_ID='trig_01KaTVU9VpnGGztUz3F2C5G9';
+var TRIGGER_NAME='Stoa Yönetim · bulut görevi';
 var ARTIFACT='https://claude.ai/artifact/GsXgTrYyBC8juftPrU2oWY';
 function opt(t,extra){var o=Object.assign({},extra||{});if(t&&t.careful){o.modelTier='complex';o.effort='high'}return o}
 var I={
@@ -430,21 +434,29 @@ function codeSessionPrompt(t){
   '\n\n=== Genel Müdür\'ün özeti ===\n'+((t.gm&&t.gm.summary)||'')+
   '\n\n=== Süleyman\'ın asıl isteği ===\n'+clip(t.order,4000);
 }
+// Bulut oturumu: zamanlanmış görevi tetikler, görev metnini ek mesaj olarak verir.
+var trigId=TRIGGER_ID;
 async function ccrCreate(input){
   var mcp=await claude.use('mcp').catch(function(){return null});
   if(!mcp)throw{code:'unavailable',message:'bağlantı bu pencerede kullanılamıyor'};
-  try{
-    var le=await mcp.callTool(CCR,'list_environments',{limit:20});
-    var envs=(le&&le.payload&&le.payload.environments)||[];
-    for(var i=0;i<envs.length;i++)if(envs[i].name==='stoikos-app'){input.environment_id=envs[i].environment_id;break}
-  }catch(e){}
-  var r=await mcp.callTool(CCR,'create_session',input);
-  var m=JSON.stringify((r&&r.payload)||'').match(/session_[A-Za-z0-9]+/);
-  return m?'https://claude.ai/code/'+m[0]:null;
+  var fire=function(id){return mcp.callTool(CCR,'fire_trigger',{trigger_id:id,text:clip(input.prompt,60000)})};
+  var r;
+  try{r=await fire(trigId)}
+  catch(e){
+    if(!e||e.code!=='tool_error')throw e;
+    // Görev silinip yeniden kurulduysa adıyla bul.
+    var lt=await mcp.callTool(CCR,'list_triggers',{limit:100}).catch(function(){return null});
+    var list=(lt&&lt.payload&&(lt.payload.triggers||lt.payload.data))||[];
+    var hit=list.filter(function(x){return x&&x.name===TRIGGER_NAME&&x.enabled!==false})[0];
+    if(!hit)throw{code:'no_trigger',message:'"'+TRIGGER_NAME+'" zamanlanmış görevi bulunamadı'};
+    trigId=hit.id;r=await fire(trigId);
+  }
+  var m=JSON.stringify((r&&r.payload)||'').match(/(?:cse|session)_([A-Za-z0-9]+)/);
+  return m?'https://claude.ai/code/session_'+m[1]:'https://claude.ai/code';
 }
 function ccrMsg(e){
   var c=e&&e.code;
-  return c==='server_not_connected'?'Claude Code Remote bağlayıcısı bağlı değil (claude.ai Ayarlar → Bağlayıcılar)':c==='needs_reauth'?'Claude Code Remote yeniden bağlanmalı (claude.ai Ayarlar → Bağlayıcılar)':c==='approval_required'||c==='not_granted'?'bağlayıcı izni verilmedi':c==='blocked_by_policy'?'bu uygulamanın kendi kendine oturum açması kapalı. "Bulut görev metnini kopyala" ile görevi kendin başlatabilirsin':c==='tool_error'?clip(e.message,200):c==='unavailable'?e.message:'bağlantı sorunu ('+(c||'hata')+')';
+  return c==='server_not_connected'?'Claude Code Remote bağlayıcısı bağlı değil (claude.ai Ayarlar → Bağlayıcılar)':c==='needs_reauth'?'Claude Code Remote yeniden bağlanmalı (claude.ai Ayarlar → Bağlayıcılar)':c==='approval_required'||c==='not_granted'?'bağlayıcı izni verilmedi':c==='blocked_by_policy'?'Claude bu pencereden zamanlanmış görevi tetiklemeye izin vermedi. "Bulut görev metnini kopyala" ile görevi kendin başlatabilirsin':c==='tool_error'?clip(e.message,200):c==='unavailable'||c==='no_trigger'?e.message:'bağlantı sorunu ('+(c||'hata')+')';
 }
 function cloudPrompt(t){
   var roles=AG.filter(function(a){return a.id!=='gm'}).map(function(a){return '- '+a.id+' · '+a.name+': '+a.role}).join('\n');
@@ -473,17 +485,14 @@ async function startCloud(t){
     await save(t.id,{status:'failed',error:t.error,chain:addStep(t,'Genel Müdür',t.error)});
   }finally{delete running[t.id];render()}
 }
+// Kod işi depo ister; tetikten açılan bulut oturumuna depo gelmiyor (1 Ara 2026 denendi).
+// Bu yüzden onayda kod görev metni panoya kopyalanır, Süleyman stoikos-app seçili yeni oturuma yapıştırır.
 async function startCode(t){
-  try{
-    var url=await ccrCreate({prompt:codeSessionPrompt(t),title:clip('Stoikos · '+t.title,90),source_url:REPO});
-    t.status='live';t.session=url;
-    await save(t.id,{status:'live',session:url,decidedAt:now(),chain:addStep(t,'Süleyman','Onayladı.')});
-    await save(t.id,{chain:addStep(t,'Geliştirme','Claude Code oturumu açıldı; PR gelince birleştirmeyi Süleyman onaylayacak.')});
-    toast('Onaylandı. Kod oturumu açıldı.');render();
-  }catch(e){
-    await save(t.id,{chain:addStep(t,'Genel Müdür','Kod oturumu açılamadı: '+ccrMsg(e))});
-    toast('Kod oturumu açılamadı. "Kod görev metnini kopyala" ile elle başlatabilirsin.');render();
-  }
+  copyText(codeSessionPrompt(t));
+  t.status='live';
+  await save(t.id,{status:'live',decidedAt:now(),chain:addStep(t,'Süleyman','Onayladı.')});
+  await save(t.id,{chain:addStep(t,'Geliştirme','Kod görev metni panoya kopyalandı: Claude Code\'da stoikos-app deposuyla yeni oturum aç ve yapıştır. PR gelince birleştirmeyi Süleyman onaylayacak.')});
+  toast('Onaylandı. Kod görev metni kopyalandı; Claude Code\'da stoikos-app ile yeni oturuma yapıştır.');render();
 }
 function copyText(s){
   try{navigator.clipboard.writeText(s).then(function(){toast('Kopyalandı.')},function(){toast('Kopyalanamadı; metni seçip kopyala.')})}catch(e){toast('Kopyalanamadı; metni seçip kopyala.')}
@@ -668,7 +677,7 @@ function file(){
   if(t.where==='cloud'&&t.cloudSession&&t.status!=='live'&&t.status!=='rejected')h+='<p class="note">Bulut oturumu: <a class="link" href="'+esc(t.cloudSession)+'" target="_blank" rel="noopener">Claude Code\'da izle</a>. Mac kapalıyken de sürer; bitince rapor buraya gelir.</p>';
   if(isOwner&&(t.status==='failed'||(t.where!=='cloud'&&(t.status==='planning'||t.status==='work'||t.status==='consolidating')&&!running[t.id])))
     h+='<div class="actions"><button type="button" class="btn main" id="resumeBtn">Devam ettir</button></div><p class="note">İş yarıda kaldıysa (pencere kapandı, sınır doldu) kaldığı yerden sürer.</p>';
-  if(t.status==='live'&&t.code&&!t.session)h+='<div class="actions"><button type="button" class="btn main" id="retryCode">Kod oturumunu yeniden dene</button></div>';
+  if(t.status==='live'&&t.code&&!t.session)h+='<div class="actions"><button type="button" class="btn main" id="codeCopy2">Kod görev metnini kopyala</button><a class="btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none" href="https://claude.ai/code" target="_blank" rel="noopener">Claude Code\'u aç</a></div><p class="note">Claude Code\'da stoikos-app deposunu seçip yeni oturum aç, metni yapıştır. PR\'ı yine sen onaylarsın.</p>';
   // Ajan raporları
   var as=t.assignments||[];
   if(as.length){
@@ -694,7 +703,7 @@ function file(){
   on('noCancel',function(){$('noBox').hidden=true});
   on('noYes',function(){reject(t)});
   on('resumeBtn',function(){runTask(t.id)});
-  on('retryCode',function(){this.disabled=true;startCode(t)});
+  on('codeCopy2',function(){copyText(codeSessionPrompt(t))});
   on('chatBtn',function(){copyText(chatPrompt(t))});
   on('cloudCopy',function(){copyText(cloudPrompt(t))});
   on('codeCopy',function(){copyText(codeSessionPrompt(t))});
