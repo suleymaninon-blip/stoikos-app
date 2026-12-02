@@ -70,6 +70,26 @@ section{margin-top:26px}
 @media (prefers-reduced-motion:no-preference){.who i.on::before{animation:pl 1.2s ease-in-out infinite}}
 @keyframes pl{50%{opacity:.25}}
 .empty{color:var(--mute);font-size:15px;padding:10px 2px}
+.team{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 6px 6px}
+.team .sh{padding:0 10px}
+.tscroll{overflow-x:auto}
+.tfig{position:relative;min-width:600px;aspect-ratio:720/228}
+.tfig svg{position:absolute;inset:0;width:100%;height:100%}
+.tfig text{font-family:Jost,sans-serif}
+.ln{fill:none;stroke-linecap:round}
+.ln.base{stroke:var(--line);stroke-width:2}
+.ln.glow{stroke-width:9;opacity:0;transition:opacity .4s}
+.ln.dash{stroke-width:3;stroke-dasharray:7 9;opacity:0;transition:opacity .4s}
+.on .ln.glow{opacity:.22}.on .ln.dash{opacity:1}
+.go-t .ln{stroke:var(--teal)}.go-g .ln{stroke:var(--gold)}
+@media (prefers-reduced-motion:no-preference){.on .ln.dash{animation:flow .8s linear infinite}.back .ln.dash{animation-direction:reverse}}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.nd circle.ring{fill:var(--panel);stroke:var(--line);stroke-width:2;transition:stroke .3s}
+.nd.busy circle.ring{stroke:var(--teal);stroke-width:3}
+.nd.ret circle.ring{stroke:var(--gold);stroke-width:3}
+.nd text.nm{fill:var(--ink);font-size:13px;font-weight:500}
+.nd text.st{fill:var(--mute);font-size:12px}
+.nd.busy text.st{fill:var(--teal)}.nd.ret text.st{fill:var(--gold)}
 details.old summary{cursor:pointer;color:var(--mute);font-size:15px;min-height:36px;display:flex;align-items:center}
 .bina{border:1px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;color:var(--mute)}
 /* çekmece */
@@ -102,7 +122,7 @@ details.old summary{cursor:pointer;color:var(--mute);font-size:15px;min-height:3
       <h2>Sonra</h2>
       <div class="sk after" aria-hidden="true"><div class="mid"><div></div><div style="background:var(--goldSoft)"></div><div></div><div></div></div></div>
       <ul class="cmp">
-        <li><span class="minus">−</span><span><b>Kadro listesi</b> kalkar; kimin çalıştığı işin altında yazar.</span></li>
+        <li><span class="minus">−</span><span><b>Kadro listesi</b> kalkar; yerine ince bir <b>Ekip</b> şeridi: işin yolu ışıklı kesik çizgilerle akar.</span></li>
         <li><span class="minus">−</span><span><b>Sabit sağ panel</b> kalkar; iş dosyası işe basınca yandan açılır.</span></li>
         <li><span class="minus">−</span><span><b>Beş sütunlu pano</b> kalkar; yerine üç liste.</span></li>
         <li><span class="plus">+</span><span><b>Kararını bekleyenler</b> en üstte, altın kenarlı.</span></li>
@@ -126,6 +146,7 @@ details.old summary{cursor:pointer;color:var(--mute);font-size:15px;min-height:3
         <span>Örnek: <button type="button" class="ex" data-q="Rakipler ne yapıyor? Kısa rapor hazırla.">rakip raporu</button>, <button type="button" class="ex" data-q="Önümüzdeki 2 haftanın Instagram planını çıkar.">Instagram planı</button></span>
       </div>
 
+      <div class="team"><div class="sh"><h3>Ekip</h3><span id="teamNote">İşin yolu ışıklı şeritle görünür.</span></div><div class="tscroll"><div class="tfig"><svg id="team" viewBox="0 0 720 228" role="img" aria-label="Sen, Genel Müdür ve sekiz ajan; iş akışı ışıklı şeritlerle"></svg></div></div></div>
       <div id="vList">
         <section><div class="sh"><h3>Kararını bekliyor</h3><span id="nWait"></span></div><div class="list" id="wait"></div></section>
         <section><div class="sh"><h3>Çalışılıyor</h3><span id="nWork"></span></div><div class="list" id="work"></div></section>
@@ -150,17 +171,38 @@ let T=[
  {id:2,title:'Kavram sözlüğü hazırla',st:'work',ag:['cnt'],done:[],cloud:true},
  {id:3,title:'2 haftalık Instagram planı',st:'work',ag:['mkt','cnt'],done:['cnt']},
  {id:4,title:'Rakip uygulamaların fiyatları',st:'live',ag:['cmp'],sum:'Rakipler $60-70/yıl bandında.'}];
-let next=5,open=null;
+let next=5,open=null,sent=0;
+const TEAM=[['dev','Geliştirme','#4f7cac'],['qa','Kalite','#5f9a78'],['sup','Destek','#c98b5a'],['mkt','Pazarlama','#b5577a'],['ads','Reklam','#b8943a'],['cnt','İçerik','#7d6bb0'],['grw','Büyüme','#3f8f86'],['cmp','Rakip Analizi','#7f8550']];
+const CY=112,POS={me:[52,CY],gm:[196,CY]};TEAM.forEach(([id],i)=>POS[id]=[330+(i%4)*118,i<4?50:174]);
+function face(x,y,col,gm){return `<circle class="ring" cx="${x}" cy="${y}" r="24"/><path d="M${x-14} ${y+16} q14 -16 28 0" fill="${col}"/><circle cx="${x}" cy="${y-4}" r="8" fill="#e2b893"/><path d="M${x-8} ${y-6} q8 -10 16 0 q-8 -3 -16 0z" fill="#3a2a1e"/>${gm?`<path d="M${x-9} ${y-10} q9 -6 18 0" stroke="#D6AA5C" stroke-width="2.5" fill="none"/>`:''}`}
+function link(id,a,b){const [x1,y1]=POS[a],[x2,y2]=POS[b];let d;if(y1===y2)d=`M${x1+26} ${y1} H${x2-26}`;else{const up=y2<y1,ey=up?y2+26:y2-26;d=`M${x1+26} ${y1} H${x2-12} Q${x2} ${y1} ${x2} ${y1+(up?-12:12)} V${ey}`}return `<g id="ln-${id}"><path class="ln base" d="${d}"/><path class="ln glow" d="${d}"/><path class="ln dash" d="${d}"/></g>`}
+function drawTeam(){let s=link('me','me','gm');TEAM.forEach(([id])=>s+=link(id,'gm',id));
+  s+=`<g class="nd" id="nd-me">${face(...POS.me,'#2B7476')}<text class="nm" x="${POS.me[0]}" y="${POS.me[1]+44}" text-anchor="middle">Sen</text></g>`;
+  s+=`<g class="nd" id="nd-gm">${face(...POS.gm,'#efe7d8',1)}<text class="nm" x="${POS.gm[0]}" y="${POS.gm[1]+44}" text-anchor="middle">Genel Müdür</text><text class="st" id="st-gm" x="${POS.gm[0]}" y="${POS.gm[1]+60}" text-anchor="middle"></text></g>`;
+  TEAM.forEach(([id,n,c],i)=>{const [x,y]=POS[id],top=i<4;s+=`<g class="nd" id="nd-${id}">${face(x,y,c)}<text class="nm" x="${x}" y="${top?y-32:y+42}" text-anchor="middle">${n}</text><text class="st" id="st-${id}" x="${i%4===3?x-30:x+30}" y="${y+4}" text-anchor="${i%4===3?'end':'start'}"></text></g>`});
+  $('team').innerHTML=s}
+function setLine(id,mode){const g=$('ln-'+id);g.setAttribute('class',mode?'on '+(mode==='back'?'back go-g':mode==='gold'?'go-g':'go-t'):'')}
+function team(){
+  const W=T.filter(t=>t.st==='work'),busy={},ret={};
+  W.forEach(t=>t.ag.forEach(a=>{if((t.done||[]).includes(a))ret[a]=1;else busy[a]=1}));
+  TEAM.forEach(([id])=>{const m=busy[id]?'go':ret[id]?'back':'';setLine(id,m);const n=$('nd-'+id);n.classList.toggle('busy',!!busy[id]);n.classList.toggle('ret',!busy[id]&&!!ret[id]);$('st-'+id).textContent=busy[id]?'çalışıyor':ret[id]?'dönüyor':''});
+  const gmBusy=T.some(t=>t.st==='gm'),appr=T.some(t=>t.st==='appr');
+  setLine('me',Date.now()-sent<1600||gmBusy?'go':appr?'gold':'');
+  $('st-gm').textContent=gmBusy?'inceliyor':Object.keys(ret).length?'raporları topluyor':appr?'rapor sende':'';
+  $('nd-gm').classList.toggle('busy',gmBusy);
+  $('teamNote').textContent=W.length||gmBusy?'Camgöbeği şerit: iş gidiyor. Altın şerit: rapor dönüyor.':appr?'Altın şerit: rapor sana geldi.':'Şu an kimse çalışmıyor.'}
+
 function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,2600)}
 function who(t){return '<span class="who">'+t.ag.map(a=>`<i class="${(t.done||[]).includes(a)?'':'on'}">${esc(AGN[a])}${(t.done||[]).includes(a)?' · bitti':''}</i>`).join('')+'</span>'}
 function render(){
   const h=new Date().getHours();$('hello').textContent=(h<11?'Günaydın':h<18?'İyi günler':'İyi akşamlar')+' Süleyman';
-  const W=T.filter(t=>t.st==='appr'),K=T.filter(t=>t.st==='work'),D=T.filter(t=>t.st==='live');
+  const W=T.filter(t=>t.st==='appr'),K=T.filter(t=>t.st==='work'||t.st==='gm'),D=T.filter(t=>t.st==='live');
   $('nWait').textContent=W.length?W.length+' iş':'';$('nWork').textContent=K.length?K.length+' iş':'';$('sOld').textContent='Biten işler ('+D.length+')';
   $('wait').innerHTML=W.length?W.map(t=>`<button class="item wait" data-id="${t.id}"><span><b>${esc(t.title)}</b><small>${esc(t.sum)}</small></span><span class="go">Karar ver</span></button>`).join(''):'<p class="empty">Kararını bekleyen iş yok.</p>';
-  $('work').innerHTML=K.length?K.map(t=>`<button class="item" data-id="${t.id}"><span><b>${esc(t.title)}</b>${who(t)}</span><span class="go">${t.cloud?'Bulutta':'Bu Mac\'te'}</span></button>`).join(''):'<p class="empty">Şu an çalışılan iş yok.</p>';
+  $('work').innerHTML=K.length?K.map(t=>`<button class="item" data-id="${t.id}"><span><b>${esc(t.title)}</b>${t.st==='gm'?'<small>Genel Müdür inceliyor…</small>':who(t)}</span><span class="go">${t.cloud?'Bulutta':'Bu Mac\'te'}</span></button>`).join(''):'<p class="empty">Şu an çalışılan iş yok.</p>';
   $('done').innerHTML=D.map(t=>`<button class="item" data-id="${t.id}"><span><b>${esc(t.title)}</b><small>${esc(t.sum||'')}</small></span><span class="go">Devrede</span></button>`).join('');
   document.querySelectorAll('.item').forEach(b=>b.onclick=()=>show(+b.dataset.id));
+  team();
 }
 function show(id){
   const t=T.find(x=>x.id===id);if(!t)return;open=id;const d=$('drawer');
@@ -177,11 +219,13 @@ function show(id){
 function close(){document.body.classList.remove('open');$('drawer').setAttribute('aria-hidden','true');open=null}
 $('scrim').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)close()});
 $('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q){$('q').focus();return}
-  const t={id:next++,title:q.length>60?q.slice(0,59)+'…':q,st:'work',ag:/instagram/i.test(q)?['mkt']:['cmp','grw'],done:[],cloud:$('cloud').checked};T.unshift(t);$('q').value='';render();toast('Genel Müdür görevi aldı.');
-  setTimeout(()=>{t.done=[...t.ag];render()},2600);
-  setTimeout(()=>{Object.assign(t,{st:'appr',sum:'Örnek toplu rapor: bulgular ve öneri burada özetlenir.',rec:'Örnek öneri.',cost:'Örnek.',risk:'Örnek.'});render();toast('Kararını bekleyen yeni bir iş var.')},4200)};
+  const t={id:next++,title:q.length>60?q.slice(0,59)+'…':q,st:'gm',ag:/instagram/i.test(q)?['mkt','cnt']:['cmp','grw'],done:[],cloud:$('cloud').checked};T.unshift(t);sent=Date.now();$('q').value='';render();toast('Genel Müdür görevi aldı.');
+  setTimeout(()=>{t.st='work';render()},1800);
+  setTimeout(()=>{t.done=[t.ag[0]];render()},4600);
+  setTimeout(()=>{t.done=[...t.ag];render()},6000);
+  setTimeout(()=>{Object.assign(t,{st:'appr',sum:'Örnek toplu rapor: bulgular ve öneri burada özetlenir.',rec:'Örnek öneri.',cost:'Örnek.',risk:'Örnek.'});render();toast('Kararını bekleyen yeni bir iş var.')},7800)};
 document.querySelectorAll('.ex').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q;$('q').focus()});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('vList').hidden=b.dataset.v!=='list';$('vBina').hidden=b.dataset.v!=='bina'});
-render();
+drawTeam();render();
 }
 </script>
