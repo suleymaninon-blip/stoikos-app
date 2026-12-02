@@ -1,0 +1,187 @@
+<title>Sade Yönetim Merkezi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* VOICE work, calm; one person's control desk
+   IDEA a quiet desk with three trays: what I want, what waits for my decision, what is being worked on
+   PICTURE the simplified screen itself, live and clickable, beside a sketch of today's crowded screen
+   COLOUR existing Yönetim Merkezi palette: night stone, teal lead, gold for "waits for you"
+   TYPE Cormorant Garamond 700 + Jost
+   LAYOUT laptop: narrow before/after column left, prototype right in a 720px column; phone: prototype first */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3EFE6,#121719);--panel:light-dark(#FBF8F2,#1A2125);--ink:light-dark(#1D2A2F,#ECE6DA);--ink2:light-dark(#3C4A50,#CBC4B6);--mute:light-dark(#5E6B70,#9AA6AA);--line:light-dark(#E2DACB,#2B353A);--soft:light-dark(#ECE5D6,#222B30);
+--teal:light-dark(#2B7476,#5FA9AB);--gold:light-dark(#A8792E,#D6AA5C);--goldSoft:light-dark(#F3E6CC,#3A3020);--bad:light-dark(#A6402A,#E58A72);--onA:light-dark(#fff,#0E1416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+h1{font:700 clamp(32px,4vw,44px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
+h2{font:700 24px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+.lede{color:var(--mute);margin:0 0 14px}
+.side{position:sticky;top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.sk{display:grid;grid-template-columns:22% minmax(0,1fr) 30%;gap:5px;height:150px;margin:6px 0 10px}
+.sk div{background:var(--soft);border-radius:6px;position:relative}
+.sk .mid{display:grid;grid-template-rows:20% 34% 14% 1fr;gap:5px;background:none}
+.sk .mid div{background:var(--soft)}
+.sk.after{grid-template-columns:1fr;height:150px}
+.sk.after .mid{grid-template-rows:14% 22% 34% 1fr}
+.cmp{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:6px}
+.cmp li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px}
+.cmp b{font-weight:600}
+.minus{color:var(--bad)}.plus{color:var(--teal)}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+/* prototip */
+.app{max-width:720px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.hd h2{font-size:30px;margin:0}
+.tabs{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px}
+.tabs button{border:0;background:none;color:var(--mute);font:500 14px Jost,sans-serif;padding:6px 16px;border-radius:999px;cursor:pointer;min-height:34px}
+.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.ask textarea{width:100%;font:16px/1.4 Jost,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:none;min-height:52px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Jost,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.main{background:var(--teal);border-color:var(--teal);color:var(--onA)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:14px;color:var(--mute)}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}
+.sw input{appearance:none;width:34px;height:20px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked{background:var(--teal)}
+.sw input:checked::after{transform:translateX(14px)}
+.ex{border:0;background:none;color:var(--teal);font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+section{margin-top:26px}
+.sh{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}
+.sh h3{font:600 17px/1.2 Jost,sans-serif;margin:0}
+.sh span{font-size:14px;color:var(--mute)}
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.item:hover{border-color:var(--teal)}
+.item.wait{border-color:var(--gold);background:color-mix(in srgb,var(--goldSoft) 55%,var(--panel))}
+.item b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.item small{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:2px}
+.go{color:var(--mute);font-size:14px;white-space:nowrap}
+.wait .go{color:var(--gold);font-weight:600}
+.who{display:inline-flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.who i{font-style:normal;font-size:13px;background:var(--soft);border-radius:999px;padding:1px 9px;color:var(--ink2)}
+.who i.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-right:5px;vertical-align:1px}
+@media (prefers-reduced-motion:no-preference){.who i.on::before{animation:pl 1.2s ease-in-out infinite}}
+@keyframes pl{50%{opacity:.25}}
+.empty{color:var(--mute);font-size:15px;padding:10px 2px}
+details.old summary{cursor:pointer;color:var(--mute);font-size:15px;min-height:36px;display:flex;align-items:center}
+.bina{border:1px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;color:var(--mute)}
+/* çekmece */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:4}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:5;transform:translateX(102%);transition:transform .28s ease;display:flex;flex-direction:column;padding:18px 18px max(18px,env(safe-area-inset-bottom,0px));padding-top:max(18px,env(safe-area-inset-top,0px));overflow:auto}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+.drawer h2{font-size:28px;margin:4px 0 4px}
+.kv{display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 10px;font-size:15px;margin:12px 0}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.acts .btn{flex:1 1 auto}
+.x{align-self:flex-end;border:0;background:var(--soft);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+.drawer details{border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.drawer details summary{padding:10px 12px;cursor:pointer;font-size:15px}
+.drawer details p{margin:0;padding:0 12px 12px;font-size:14px;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:6}
+@media (max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.side{position:static;order:2}}
+@media (max-width:520px){.ask{grid-template-columns:minmax(0,1fr)}.hd h2{font-size:26px}}
+</style>
+
+<div class="wrap" id="root">
+  <h1>Sade Yönetim Merkezi</h1>
+  <p class="lede">Prototip. Aynı sistem, daha az ekran: ne istediğini yazarsın, kararını bekleyenleri görürsün, çalışanları izlersin. Kalan her şey işe basınca açılır.</p>
+  <div class="top">
+    <aside class="card side">
+      <h2>Önce</h2>
+      <div class="sk" aria-hidden="true"><div></div><div class="mid"><div></div><div></div><div></div><div></div></div><div></div></div>
+      <p class="note" style="margin:0 0 12px">Üç sütun: kadro, bina + pano + uzun görev kutusu, sabit iş dosyası. Her şey aynı anda.</p>
+      <h2>Sonra</h2>
+      <div class="sk after" aria-hidden="true"><div class="mid"><div></div><div style="background:var(--goldSoft)"></div><div></div><div></div></div></div>
+      <ul class="cmp">
+        <li><span class="minus">−</span><span><b>Kadro listesi</b> kalkar; kimin çalıştığı işin altında yazar.</span></li>
+        <li><span class="minus">−</span><span><b>Sabit sağ panel</b> kalkar; iş dosyası işe basınca yandan açılır.</span></li>
+        <li><span class="minus">−</span><span><b>Beş sütunlu pano</b> kalkar; yerine üç liste.</span></li>
+        <li><span class="plus">+</span><span><b>Kararını bekleyenler</b> en üstte, altın kenarlı.</span></li>
+        <li><span class="plus">+</span><span><b>Bina</b> ayrı sekmede; istediğinde açarsın.</span></li>
+        <li><span class="plus">+</span><span>Dikkatli ve Bulutta iki küçük anahtar; hazır görevler tek satırda.</span></li>
+      </ul>
+      <p class="note">Değişmeyen: Genel Müdür, ajanlar, bulut işleri, onay/düzeltme/ret, emir zinciri. Yalnız görünüm sadeleşir.</p>
+    </aside>
+
+    <div class="app" aria-label="Dokunulabilir prototip">
+      <div class="hd"><h2 id="hello">İyi günler Süleyman</h2>
+        <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-v="list">Masam</button><button role="tab" aria-selected="false" data-v="bina">Bina</button></div></div>
+
+      <form class="ask" id="f">
+        <textarea id="q" rows="1" placeholder="Genel Müdür'e ne yaptırmak istiyorsun?"></textarea>
+        <button class="btn main">Gönder</button>
+      </form>
+      <div class="row">
+        <label class="sw"><input type="checkbox" id="care"> Dikkatli</label>
+        <label class="sw"><input type="checkbox" id="cloud"> Bulutta</label>
+        <span>Örnek: <button type="button" class="ex" data-q="Rakipler ne yapıyor? Kısa rapor hazırla.">rakip raporu</button>, <button type="button" class="ex" data-q="Önümüzdeki 2 haftanın Instagram planını çıkar.">Instagram planı</button></span>
+      </div>
+
+      <div id="vList">
+        <section><div class="sh"><h3>Kararını bekliyor</h3><span id="nWait"></span></div><div class="list" id="wait"></div></section>
+        <section><div class="sh"><h3>Çalışılıyor</h3><span id="nWork"></span></div><div class="list" id="work"></div></section>
+        <section><details class="old"><summary id="sOld">Biten işler</summary><div class="list" id="done"></div></details></section>
+      </div>
+      <div id="vBina" hidden><section><div class="bina">Burada bugünkü kuşbakışı bina planı durur: aynı işler, odalar arasında yürüyen belgeler olarak. Değişmeden kalır.</div></section></div>
+      <p class="note">Örnek işler gösteriliyor; gerçek uygulamada senin işlerin gelir.</p>
+    </div>
+  </div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="İş dosyası" aria-hidden="true"></aside>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AGN={cmp:'Rakip Analizi',grw:'Büyüme',mkt:'Pazarlama',cnt:'İçerik',sup:'Destek',dev:'Geliştirme',qa:'Kalite'};
+let T=[
+ {id:1,title:'Ocak öncesi Stoacılık ilgi eğilimi',st:'appr',ag:['cmp','grw'],sum:'Ocak artışı gerçek; asıl kaldıraç yayın tarihi. Yeni Başlangıç programı hazır.',rec:'Yayın tarihini netleştir, mağaza metnini Aralık sonuna hazırla.',cost:'Para yok; 2-3 günlük iş.',risk:'Ocak sonuna kalırsa artış kaçar.'},
+ {id:2,title:'Kavram sözlüğü hazırla',st:'work',ag:['cnt'],done:[],cloud:true},
+ {id:3,title:'2 haftalık Instagram planı',st:'work',ag:['mkt','cnt'],done:['cnt']},
+ {id:4,title:'Rakip uygulamaların fiyatları',st:'live',ag:['cmp'],sum:'Rakipler $60-70/yıl bandında.'}];
+let next=5,open=null;
+function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').hidden=true,2600)}
+function who(t){return '<span class="who">'+t.ag.map(a=>`<i class="${(t.done||[]).includes(a)?'':'on'}">${esc(AGN[a])}${(t.done||[]).includes(a)?' · bitti':''}</i>`).join('')+'</span>'}
+function render(){
+  const h=new Date().getHours();$('hello').textContent=(h<11?'Günaydın':h<18?'İyi günler':'İyi akşamlar')+' Süleyman';
+  const W=T.filter(t=>t.st==='appr'),K=T.filter(t=>t.st==='work'),D=T.filter(t=>t.st==='live');
+  $('nWait').textContent=W.length?W.length+' iş':'';$('nWork').textContent=K.length?K.length+' iş':'';$('sOld').textContent='Biten işler ('+D.length+')';
+  $('wait').innerHTML=W.length?W.map(t=>`<button class="item wait" data-id="${t.id}"><span><b>${esc(t.title)}</b><small>${esc(t.sum)}</small></span><span class="go">Karar ver</span></button>`).join(''):'<p class="empty">Kararını bekleyen iş yok.</p>';
+  $('work').innerHTML=K.length?K.map(t=>`<button class="item" data-id="${t.id}"><span><b>${esc(t.title)}</b>${who(t)}</span><span class="go">${t.cloud?'Bulutta':'Bu Mac\'te'}</span></button>`).join(''):'<p class="empty">Şu an çalışılan iş yok.</p>';
+  $('done').innerHTML=D.map(t=>`<button class="item" data-id="${t.id}"><span><b>${esc(t.title)}</b><small>${esc(t.sum||'')}</small></span><span class="go">Devrede</span></button>`).join('');
+  document.querySelectorAll('.item').forEach(b=>b.onclick=()=>show(+b.dataset.id));
+}
+function show(id){
+  const t=T.find(x=>x.id===id);if(!t)return;open=id;const d=$('drawer');
+  let h=`<button class="x" id="x" aria-label="Kapat">×</button><small style="color:var(--mute)">${t.st==='appr'?'Kararını bekliyor':t.st==='work'?'Çalışılıyor':'Devrede'}</small><h2>${esc(t.title)}</h2>`;
+  if(t.st==='work')h+=`<p class="note">Genel Müdür işi böldü. ${who(t)}</p><p class="note">Rapor hazır olunca bu iş "Kararını bekliyor" listesine çıkar.</p>`;
+  if(t.sum)h+=`<p style="margin:10px 0 0">${esc(t.sum)}</p>`;
+  if(t.st==='appr')h+=`<dl class="kv"><dt>Öneri</dt><dd>${esc(t.rec)}</dd><dt>Maliyet</dt><dd>${esc(t.cost)}</dd><dt>Risk</dt><dd>${esc(t.risk)}</dd></dl>
+    <div class="acts"><button class="btn main" id="ok">Onayla</button><button class="btn" id="fix">Düzeltme iste</button><button class="btn" id="no">Reddet</button></div>`;
+  h+=`<details><summary>Ajan raporları</summary><p>${t.ag.map(a=>esc(AGN[a])).join(', ')} raporları burada okunur.</p></details><details><summary>Emir zinciri</summary><p>Süleyman → Genel Müdür → ${t.ag.map(a=>esc(AGN[a])).join(', ')} → Genel Müdür → Süleyman</p></details>`;
+  d.innerHTML=h;$('root').parentElement.classList.add('open');document.body.classList.add('open');d.setAttribute('aria-hidden','false');$('x').focus();
+  $('x').onclick=close;
+  if($('ok')){$('ok').onclick=()=>{t.st='live';close();render();toast('Onaylandı, devreye alındı.')};$('fix').onclick=()=>{t.st='work';t.done=[];close();render();toast('Notun Genel Müdür\'e gitti.')};$('no').onclick=()=>{T=T.filter(x=>x!==t);close();render();toast('Reddedildi.')}}
+}
+function close(){document.body.classList.remove('open');$('drawer').setAttribute('aria-hidden','true');open=null}
+$('scrim').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)close()});
+$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q){$('q').focus();return}
+  const t={id:next++,title:q.length>60?q.slice(0,59)+'…':q,st:'work',ag:/instagram/i.test(q)?['mkt']:['cmp','grw'],done:[],cloud:$('cloud').checked};T.unshift(t);$('q').value='';render();toast('Genel Müdür görevi aldı.');
+  setTimeout(()=>{t.done=[...t.ag];render()},2600);
+  setTimeout(()=>{Object.assign(t,{st:'appr',sum:'Örnek toplu rapor: bulgular ve öneri burada özetlenir.',rec:'Örnek öneri.',cost:'Örnek.',risk:'Örnek.'});render();toast('Kararını bekleyen yeni bir iş var.')},4200)};
+document.querySelectorAll('.ex').forEach(b=>b.onclick=()=>{$('q').value=b.dataset.q;$('q').focus()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('vList').hidden=b.dataset.v!=='list';$('vBina').hidden=b.dataset.v!=='bina'});
+render();
+}
+</script>
