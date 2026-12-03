@@ -8,6 +8,7 @@ import type { CoachQuota } from '../../constants/api';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { CalmPressable } from '../CalmPressable';
 import StoikosMark from '../StoikosMark';
+import { SendArrowIcon } from '../Icons';
 import { coachShadow } from './shadow';
 
 const INPUT_MAX_H = 180; // ~7 satır; daha uzunu alan içinde kayar
@@ -88,12 +89,13 @@ export function CoachComposer({
       {weekly && quota?.remaining === 1 && !quota.subscribed && quota.resetsAt ? (
         <Text style={styles.lastWarning}>{t('coach.lastWarning', { day: resetDay })}</Text>
       ) : null}
-      <Text style={styles.inputLabel}>{t('coach.inputLabel')}</Text>
       <View style={styles.inputRow}>
         <TextInput
           keyboardAppearance={Colors.isDark ? 'dark' : 'light'}
           style={[styles.input, inputFocused && styles.inputFocused, Platform.OS === 'web' && webInputH > 0 && { height: Math.min(INPUT_MAX_H, Math.max(48, webInputH)) }]}
           onContentSizeChange={Platform.OS === 'web' ? (e) => setWebInputH(Math.ceil(e.nativeEvent.contentSize.height)) : undefined}
+          // Görünür etiket 3 Aralık 2026'da kalktı (kutudaki yazıyla aynı şeyi söylüyordu); ekran okuyucu için ad olarak kaldı.
+          accessibilityLabel={t('coach.inputLabel')}
           placeholder={t('coach.placeholder')}
           placeholderTextColor={Colors.muted}
           value={input}
@@ -109,12 +111,12 @@ export function CoachComposer({
             onPress={onSend}
             disabled={!input.trim() || loading}
             pressScale={0.94}
-            accessibilityLabel={t('coach.inputLabel')}
+            accessibilityLabel={t('coach.send')}
           >
             {loading ? (
               <ActivityIndicator size="small" color={Colors.stone} />
             ) : (
-              <Text style={styles.sendIcon}>➤</Text>
+              <SendArrowIcon size={20} color={Colors.stone} />
             )}
           </CalmPressable>
         </Animated.View>
@@ -180,7 +182,6 @@ const makeStyles = (Colors: Palette) =>
       borderTopWidth: 1,
       borderTopColor: Colors.overlay(0.06),
     },
-    inputLabel: { fontFamily: Fonts.jostMedium, fontSize: 11, letterSpacing: 2, color: Colors.muted, marginBottom: 8, paddingLeft: 4 },
     inputRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
     input: {
       flex: 1,
@@ -206,5 +207,4 @@ const makeStyles = (Colors: Palette) =>
       justifyContent: 'center',
     },
     sendBtnDisabled: { opacity: 0.38 },
-    sendIcon: { fontSize: 16, color: Colors.stone },
   });

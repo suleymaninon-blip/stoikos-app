@@ -164,6 +164,17 @@ export function ChevronDownIcon({ size = 24, color: colorProp }: IconProps) {
   );
 }
 
+// Koç: gönder düğmesi (3 Aralık 2026; eskiden "➤" karakteri, Jost'ta olmadığı için cihaza göre farklı çiziliyordu).
+export function SendArrowIcon({ size = 24, color: colorProp }: IconProps) {
+  const color = colorProp ?? useTheme().C.stone;
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24">
+      <Path d="M 5 12 H 17.5" {...base(color)} strokeWidth={2.2} />
+      <Path d="M 12.5 6.5 L 18 12 L 12.5 17.5" {...base(color)} strokeWidth={2.2} />
+    </Svg>
+  );
+}
+
 export function ShareArrowIcon({ size = 24, color: colorProp }: IconProps) {
   const color = colorProp ?? useTheme().C.sand;
   return (

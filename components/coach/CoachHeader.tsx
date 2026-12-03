@@ -6,16 +6,18 @@ import { useLang } from '../../constants/i18n';
 import type { CoachQuota } from '../../constants/api';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 
-/** Koç başlığı: başlık, kalan soru rozeti (ücretsiz) ya da "Yanında" (abone), Sıfırla. */
+/**
+ * Koç başlığı: başlık, kalan soru rozeti (ücretsiz) ya da "Yanında" (abone).
+ * Sohbeti silen düğme 3 Aralık 2026'da başlıktan çıktı: sohbetin sonunda "Yeni sohbet" (Süleyman onayı).
+ */
 export function CoachHeader({
-  quota, exhausted, weekly, resetDay, onPaywall, onClear,
+  quota, exhausted, weekly, resetDay, onPaywall,
 }: {
   quota: CoachQuota | null;
   exhausted: boolean;
   weekly: boolean;
   resetDay: string;
   onPaywall: () => void;
-  onClear: () => void;
 }) {
   const styles = useStyles(makeStyles);
   const { t } = useLang();
@@ -50,9 +52,6 @@ export function CoachHeader({
               <Text style={styles.statusText}>{t('coach.active')}</Text>
             </View>
           ) : null /* kota bilinmiyorsa (ağ hatası) yeşil "Yanında" gösterme: yanıltıcıydı */}
-          <TouchableOpacity onPress={onClear} style={styles.clearBtn} activeOpacity={0.75}>
-            <Text style={styles.clearBtnText}>{t('coach.reset')}</Text>
-          </TouchableOpacity>
         </View>
       </View>
       <Text style={styles.subtitle}>{t('coach.subtitle')}</Text>
@@ -88,7 +87,7 @@ const makeStyles = (Colors: Palette) =>
       borderBottomWidth: 1,
       borderBottomColor: Colors.overlay(0.06),
     },
-    // Uzun dillerde (RU/DE) rozet iki satıra iner; Sıfırla düğmesi taşmaz.
+    // Uzun dillerde (RU/DE) rozet iki satıra iner, başlığı itmez.
     headActions: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
     titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 4 },
     title: { flexShrink: 1, fontFamily: Fonts.cinzel, fontSize: 20, letterSpacing: 0.8, color: Colors.text },
@@ -118,14 +117,4 @@ const makeStyles = (Colors: Palette) =>
     quotaBadgeEnded: { backgroundColor: Colors.tint(0.2), borderColor: Colors.tint(0.45) },
     quotaText: { fontFamily: Fonts.jostMedium, fontSize: 12, letterSpacing: 0.4, color: Colors.sand2, textAlign: 'center' },
     quotaTextEnded: { color: Colors.sand3 },
-    clearBtn: {
-      backgroundColor: Colors.stone3,
-      borderRadius: 14,
-      paddingHorizontal: 14,
-      minHeight: 44,
-      justifyContent: 'center',
-      borderWidth: 1,
-      borderColor: Colors.overlay(0.07),
-    },
-    clearBtnText: { fontFamily: Fonts.jost, fontSize: 14, color: Colors.text2 },
   });
