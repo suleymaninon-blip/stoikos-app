@@ -224,6 +224,7 @@ function MessageBubble({
   reveal?: boolean;
   onLayout?: (y: number) => void;
 }) {
+  const { lang } = useLang(); // saat, telefonun değil uygulamanın diliyle (TR 18:39, EN 6:39 PM)
   const { C: Colors } = useTheme();
   const styles = useStyles(makeStyles);
   const isUser = message.role === 'user';
@@ -254,7 +255,7 @@ function MessageBubble({
           <Text style={styles.userText}>{message.content}</Text>
         </View>
         <Text style={styles.timeMeta}>
-          {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+          {message.timestamp.toLocaleTimeString(localeOf(lang), { hour: '2-digit', minute: '2-digit' })}
         </Text>
       </Animated.View>
     );
@@ -288,7 +289,7 @@ function MessageBubble({
         )}
       </View>
       <Text style={styles.timeMeta}>
-        {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+        {message.timestamp.toLocaleTimeString(localeOf(lang), { hour: '2-digit', minute: '2-digit' })}
       </Text>
     </Animated.View>
   );
