@@ -326,7 +326,3 @@ export async function disableReminders(lang: Lang = 'tr'): Promise<void> {
   if (REMINDERS_SUPPORTED) await scheduleAll(lang);
 }
 
-// Dil değişince, açıksa hatırlatıcıları yeni dille yeniden kur
-export async function refreshRemindersLanguage(lang: Lang): Promise<void> {
-  await topUpReminders(lang);
-}

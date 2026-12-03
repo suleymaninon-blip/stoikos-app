@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Fonts } from '../constants/theme';
-import { useTheme, useStyles, type Palette } from '../constants/themeContext';
+import { useStyles, type Palette } from '../constants/themeContext';
 import { useLang, upper } from '../constants/i18n';
 import { ONBOARDED_KEY, TIP_KEY_PREFIX, onOnboardingDone } from '../constants/onboarding';
 

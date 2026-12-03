@@ -803,10 +803,6 @@ export function getPrograms(lang: Lang, now: Date = new Date()): Program[] {
   }));
 }
 
-export function getProgram(id: string, lang: Lang): Program | undefined {
-  return getPrograms(lang).find((p) => p.id === id);
-}
-
 export interface UpcomingProgram { id: string; icon: string; title: string; subtitle: string; releaseAt?: Date; }
 
 const toDate = (k: string): Date => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };

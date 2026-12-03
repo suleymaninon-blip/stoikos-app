@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
-  View, Text, TouchableOpacity, ScrollView, FlatList, TextInput, StyleSheet,
+  View, Text, TouchableOpacity, FlatList, TextInput, StyleSheet,
   SafeAreaView, Modal, Pressable, ActivityIndicator, KeyboardAvoidingView, Platform,
 } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';

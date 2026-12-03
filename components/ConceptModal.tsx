@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Modal, Pressable, ImageBackground, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Modal, Pressable, ImageBackground } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path } from 'react-native-svg';
 import { Fonts } from '../constants/theme';
@@ -14,10 +14,6 @@ import { SoundIcon, StopIcon, SunIcon } from './Icons';
 import { ConceptGlyph } from './ConceptGlyph';
 import { EmbossTile, PAPER } from './EmbossTile';
 
-
-// Kavram simgeleri (☉ ◉ ⚖ …) renk verilmezse siyah çiziliyor, iOS ⚖'yi renkli emojiye
-// çeviriyor. U+FE0E metin biçimini zorlar → paletin rengini alır.
-export const TEXT_GLYPH = '︎';
 
 /**
  * Kavramın tam metni: sesli anlatım, örnek, pratik bağ. Bilgelik → Kavramlar ve

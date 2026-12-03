@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { Fonts } from '../constants/theme';
-import { useTheme, useStyles, type Palette } from '../constants/themeContext';
+import { useStyles, type Palette } from '../constants/themeContext';
 import { useLang } from '../constants/i18n';
 import StoikosMark from './StoikosMark';
 
