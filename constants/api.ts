@@ -100,15 +100,19 @@ export async function resetMemory(): Promise<void> {
 }
 
 // Günlük yansımayı koç hafızasına işle (fire-and-forget; başarısızsa sessiz)
-export async function addReflectionToMemory(lang: Lang, text: string): Promise<void> {
+/** Koç hafızasına bir yansıma ekler; iletildiyse true. Yalnız kullanıcının açık rızası ve dokunuşuyla çağrılır. */
+export async function addReflectionToMemory(lang: Lang, text: string): Promise<boolean> {
   try {
     const userId = await getUserId();
-    await fetch(`${BACKEND_URL}/memory/note`, {
+    const res = await fetch(`${BACKEND_URL}/memory/note`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId, lang, text }),
     });
-  } catch {}
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 // ─── Meydan Okuma ─────────────────────────────────────────
