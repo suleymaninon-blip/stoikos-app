@@ -41,11 +41,6 @@ export async function markHealthAsked(): Promise<void> {
   await AsyncStorage.setItem(ASKED_KEY, '1');
 }
 
-/** Tercih açıksa seansı yazar. */
-export async function logMindfulSession(start: Date, end: Date): Promise<void> {
-  if (await isHealthSyncOn()) await writeMindfulSession(start, end);
-}
-
 export { writeMindfulSession };
 
 /** Kullanıcıya gösterilen Sağlık uygulaması adı. */

@@ -11,7 +11,7 @@ import { useTheme } from '../constants/themeContext';
  * aynı ekranda iki farklı görsel dil). Bunlar `color` prop'unu alıyor,
  * dolayısıyla palete uyuyor ve platformdan bağımsız aynı görünüyor.
  *
- * `PhilosopherSymbol` ile aynı üslup: 24×24 viewBox, ince çizgi, yuvarlak uç.
+ * Filozof simgeleriyle aynı üslup: 24×24 viewBox, ince çizgi, yuvarlak uç.
  */
 
 const SW = 1.5;

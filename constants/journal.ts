@@ -233,8 +233,3 @@ export function groupByMonth(entries: JournalEntry[], lang: string, locale: stri
   return groups.map((g) => ({ ...g, stats: statsOf(g.entries, lang, locale) }));
 }
 
-/** Bu ayın özeti (kaydetme onayında gösterilir). */
-export async function thisMonthStats(lang: string, locale: string): Promise<MonthStats> {
-  const k = monthKeyOf(new Date());
-  return statsOf((await loadJournalEntries()).filter((e) => monthKeyOf(e.date) === k), lang, locale);
-}

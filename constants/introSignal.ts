@@ -6,8 +6,6 @@
 let done = false;
 const subs = new Set<() => void>();
 
-export const isIntroDone = () => done;
-
 export function markIntroDone() {
   if (done) return;
   done = true;
