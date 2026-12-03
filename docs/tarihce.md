@@ -346,3 +346,12 @@ Kullanıcı (ekran görüntüsü, Eleştiriyi Kaldırmak): "2. günü bitirince 
 
 ## 3 Aralık 2026 — Koç: mesaj saati uygulamanın diliyle
 - Pratik/Koç kullanıcı gözüyle incelemesinde bulundu: koç balonlarındaki saat `toLocaleTimeString([])` ile **telefonun** diline göre yazılıyordu (Türkçe uygulama + İngilizce telefon → "06:39 PM"). Artık `localeOf(lang)`: TR/DE 18:45, EN 06:45 PM (tarayıcı en-US iken üç dilde denendi). İncelemenin öteki bulguları (Pratik günlük kartı, 1/5 çubuğu, saate göre sıralama) tasarım bekliyor.
+
+## 3 Aralık 2026 — Pratik sadeleşmesi
+- Tasarım https://claude.ai/artifact/QjmdbSkqd4CzvRU1A7kxeX, Süleyman onayı ("iki karar da senin önerin": sakin cümle, izin ilk yazışta bir kez).
+- Kod bölündü: `app/(tabs)/practice.tsx` 943 → ~330 satır; `components/practice/` altında `ExerciseSection` (satır + katlanma), `ExerciseSheet`, `JournalCard` (kendi yükleme/otomatik kayıt/gece yarısı/veri silme dinleyicisi), `FocusStepCard`, `ConceptOfDayCard`, ortak `cardStyle.ts`.
+- "BUGÜNKÜ YOLCULUK 1/5" çubuğu → "Bugün N pratik yaptın. Hepsini bugün yapman gerekmiyor." (`practice.calmCount` + `closeSub`; hepsi bitince `allDone`). Açık bölümde sayaç yok; yalnız katlı satırda "1/3 yapıldı ▾".
+- Saate göre sıra: 16:00'dan (`EVENING_FROM`) sonra akşam üstte açık, günlük hemen altında, sabah katlı; sabah tersi. Başlık da aynı sınırla değişir (eskiden 18:00). Katlı bölüm dokununca açılır, saat sınırı geçince yeniden katlanır.
+- Talimat cümlesi (`practice.intro`) ve satırdaki güneş/ay simgeleri kalktı; kutucuk 28 px. FirstTip ipucu kaldı (kutucuk/satır farkını o anlatıyor).
+- Günlük: "Kaydet" düğmesi ve "Bu ay" kayıt kartı kalktı → "✓ Cihazına kaydedildi · SS:DD". Stoa nabzı `journal` artık günün ilk yazısında bir kez. Koç izni: anahtar yoksa ilk kayıttan sonra kartta sorulur ("Evet, okusun" / "Hayır, cihazımda kalsın"); izin açıkken "Koça ilet" düğmesi, gönderim yalnız dokununca (`addReflectionToMemory` artık başarıyı döndürüyor; başarısızsa "Tekrar dene"). Ayarlar → Verilerin'e "Günlüğümü koç okuyabilsin" anahtarı.
+- Gizlilik 1.5.3 (TR+EN): onay kutusu anlatımı → izin + "Koça ilet" dokunuşu; geri çekme Ayarlar'dan. Yeni veri yok.

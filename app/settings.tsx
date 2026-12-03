@@ -22,6 +22,7 @@ import { resetMemory, ADMIN_KEY_STORAGE } from '../constants/api';
 import { APP_INFO, FEATURES } from '../constants/config';
 import { replayOnboarding } from '../constants/onboarding';
 import { notify, confirmAction } from '../constants/dialog';
+import { getCoachConsent, setCoachConsent } from '../constants/coachConsent';
 import { HEALTH_SUPPORTED, isHealthSyncOn, setHealthSync, healthAppName } from '../constants/healthPrefs';
 import { LockIcon, ShareArrowIcon, MailIcon, StarIcon } from '../components/Icons';
 import { ThemePicker } from '../components/ThemePicker';
@@ -120,6 +121,7 @@ export default function SettingsScreen() {
   useEffect(() => { getMemberNo().then(setMemberNo); }, []);
   useEffect(() => { if (REMINDERS_SUPPORTED) isTogetherReminderOn().then(setTogetherOn).catch(() => {}); }, []);
   const [healthOn, setHealthOn] = useState(false);
+  const [coachReads, setCoachReads] = useState(false);
   const [adminKey, setAdminKey] = useState('');
   // Katlanır bölümler (15 Kasım 2026): sayfa beş kısa satırla açılır, aynı anda tek bölüm açık.
   const [open, setOpen] = useState<string | null>(null);
@@ -139,6 +141,13 @@ export default function SettingsScreen() {
     setReminderTime(kind, next, lang).catch(() => {});
   }
   useEffect(() => { isHealthSyncOn().then(setHealthOn); }, []);
+  // Günlüğü koç okuyabilsin (açık rıza). Pratik'te ilk yazışta bir kez sorulur; burada değişir (3 Aralık 2026).
+  useEffect(() => { getCoachConsent().then((c) => setCoachReads(c === true)); }, []);
+  async function toggleCoachReads() {
+    const next = !coachReads;
+    setCoachReads(next);
+    await setCoachConsent(next);
+  }
 
   async function toggleHealth() {
     const ok = await setHealthSync(!healthOn);
@@ -488,6 +497,18 @@ export default function SettingsScreen() {
                   <CalmToggle value={healthOn} />
                 </CalmPressable>
               )}
+              <CalmPressable
+                style={[styles.notifyCard, styles.cardShadow]}
+                onPress={toggleCoachReads}
+                accessibilityRole="switch"
+                accessibilityState={{ checked: coachReads }}
+              >
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.notifyTitle}>{t('settings.journalCoach')}</Text>
+                  <Text style={styles.notifyHint}>{t('practice.journalConsentNote')}</Text>
+                </View>
+                <CalmToggle value={coachReads} />
+              </CalmPressable>
               <CalmPressable style={[styles.resetBtn, styles.cardShadow, { marginBottom: 10 }]} onPress={() => router.push('/journal')}>
                 <Text style={styles.resetText}>{t('journal.title')}</Text>
               </CalmPressable>

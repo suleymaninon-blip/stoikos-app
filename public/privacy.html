@@ -42,7 +42,7 @@
   <header>
     <div class="omega">Ω</div>
     <h1>Stoikos — Privacy Policy</h1>
-    <div class="meta">Last updated: November 29, 2026 · Version 1.5.2</div>
+    <div class="meta">Last updated: December 3, 2026 · Version 1.5.3</div>
   </header>
 
   <div class="note">This document serves as both a general privacy policy and a disclosure notice under Turkish personal data protection law (KVKK No. 6698).</div>
@@ -62,7 +62,7 @@
     <li>Data leaves your device only in these cases:
       <ul>
         <li>When you use the <strong>Coach (chat)</strong> feature — your messages are sent to an AI service to generate a response.</li>
-        <li>When you <strong>explicitly consent to sharing your journal reflections with the Coach</strong> — only if you check the consent box.</li>
+        <li>When you <strong>explicitly consent to sharing your journal reflections with the Coach</strong> — only if you allow it and tap "Send to coach" for a reflection.</li>
         <li>When you <strong>subscribe to Stoikos Plus</strong> — to verify that your subscription is active (your payment details never reach us).</li>
       </ul>
     </li>
@@ -82,7 +82,7 @@
   <h3>3.2. Data sent to our server or third parties</h3>
   <ul>
     <li><strong>Coach chat:</strong> When you send a message, your random user ID, language, and <strong>message content</strong> are sent to our server (Cloudflare Worker) and then to the AI provider (Anthropic). A short <strong>summary ("memory")</strong> is extracted from the conversation so the Coach can remember you, and stored on our server (Cloudflare KV).</li>
-    <li><strong>Journal reflection sharing (only with explicit consent):</strong> If you check the consent box, your saved reflection text is sent along with your user ID and language to our server and then to Anthropic, where it is added to your coach memory. <strong>This transfer does not happen when the consent box is unchecked.</strong></li>
+    <li><strong>Journal reflection sharing (only with explicit consent):</strong> If you allow it (asked once in the journal card the first time you write; changeable in Settings → Your data), only the reflection you tap "Send to coach" for is sent along with your user ID and language to our server and then to Anthropic, where it is added to your coach memory. <strong>This transfer does not happen when consent is off; even when it is on, no reflection is sent unless you tap.</strong></li>
     <li><strong>Free usage counter:</strong> While you use the Coach for free, the number of questions you have asked (and, for the weekly allowance, when your week started) is stored on our server as a number linked to your random user ID. It contains no message content.</li>
     <li><strong>Daily coach total:</strong> When the Coach sends a reply, the server only increases that day's <strong>total number of replies</strong> by one (to track costs). Who asked, what was written, your ID or your IP address are never linked to this number.</li>
     <li><strong>IP address (abuse protection):</strong> When you message the Coach, your IP address is stored on our server together with a counter for <strong>at most 24 hours</strong> to prevent excessive or automated use, and is then deleted automatically. It is not used for anything else and no profile is built.</li>
@@ -111,7 +111,7 @@
     <tr><td>Free usage counter</td><td>Apply the free Coach allowance</td><td>Performance of service</td></tr>
     <tr><td>IP address (max. 24 hours)</td><td>Prevent abuse and excessive cost; security</td><td>Legitimate interest</td></tr>
     <tr><td>Subscription verification (RevenueCat)</td><td>Recognise the Plus subscription you purchased</td><td>Performance of contract</td></tr>
-    <tr><td><strong>Journal reflection sharing</strong></td><td>Help the Coach understand you better</td><td><strong>Explicit consent</strong> — not processed when box is unchecked</td></tr>
+    <tr><td><strong>Journal reflection sharing</strong></td><td>Help the Coach understand you better</td><td><strong>Explicit consent</strong> — not processed when consent is off</td></tr>
   </table>
   <p>Because journal reflections may contain <strong>sensitive personal data</strong> (mood, relationships, health), sharing them with the Coach is based solely on your <strong>explicit consent</strong> and is <strong>off by default</strong>. You may withdraw your consent at any time.</p>
 
@@ -140,7 +140,7 @@
   <p>Controls available directly in the app:</p>
   <ul>
     <li><strong>Delete coach memory:</strong> Settings → "Reset coach memory".</li>
-    <li><strong>Withdraw journal consent:</strong> Uncheck the consent box in the journal card — future reflections will no longer be shared.</li>
+    <li><strong>Withdraw journal consent:</strong> Turn off "Let the coach read my journal" in Settings → Your data — future reflections can no longer be shared.</li>
     <li><strong>Delete all local data:</strong> Uninstall the app from your device.</li>
   </ul>
   <p>For other requests, contact us at <a href="mailto:support@stoikos.app">support@stoikos.app</a>; we will respond within the timeframe required by applicable law.</p>
