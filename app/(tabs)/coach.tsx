@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Text, ScrollView, StyleSheet, SafeAreaView, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, SafeAreaView, KeyboardAvoidingView, Platform, Pressable } from 'react-native';
+import { Fonts } from '../../constants/theme';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme, useStyles, type Palette } from '../../constants/themeContext';
 import { useLang } from '../../constants/i18n';
@@ -74,7 +75,6 @@ export default function CoachScreen() {
         weekly={chat.weekly}
         resetDay={chat.resetDay}
         onPaywall={() => setPaywallOpen(true)}
-        onClear={chat.clearChat}
       />
 
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -102,6 +102,15 @@ export default function CoachScreen() {
           {loading && <CoachWaiting closing={closing} />}
 
           {messages.length <= 1 && <CoachSuggestions onPick={(s) => send(s)} />}
+
+          {/* Sohbeti silmek başlıkta değil, konuşmanın sonunda (3 Aralık 2026, Süleyman onayı; onay sorusu aynı). */}
+          {messages.length > 1 && !loading && (
+            <View style={styles.newChatRow}>
+              <Pressable onPress={chat.clearChat} style={styles.newChatBtn} accessibilityRole="button" hitSlop={6}>
+                <Text style={styles.newChatText}>{t('coach.newChat')}</Text>
+              </Pressable>
+            </View>
+          )}
         </ScrollView>
 
         <CoachComposer
@@ -135,4 +144,7 @@ const makeStyles = (Colors: Palette) =>
     divider: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 8 },
     dividerLine: { flex: 1, height: 1, backgroundColor: Colors.tint(0.12) },
     dividerSymbol: { fontSize: 12, color: Colors.sand, opacity: 0.5 },
+    newChatRow: { flexDirection: 'row', justifyContent: 'center' },
+    newChatBtn: { minHeight: 44, paddingHorizontal: 12, justifyContent: 'center' },
+    newChatText: { fontFamily: Fonts.jost, fontSize: 14, color: Colors.muted, textDecorationLine: 'underline' },
   });

@@ -124,7 +124,7 @@ const UI: Record<Lang, Dict> = {
 
     'coach.title': 'Stoacı Koç', 'coach.active': 'Yanında', 'coach.subtitle': "Epiktetos'un bilgeliğiyle, acele etmeden",
     'coach.autoOn': '🔊 Sesli Okuma: Açık', 'coach.autoOff': '🔇 Sesli Okuma: Kapalı',
-    'coach.listen': 'Dinle', 'coach.stop': 'Durdur', 'coach.reset': 'Sıfırla',
+    'coach.listen': 'Dinle', 'coach.stop': 'Durdur', 'coach.newChat': 'Yeni sohbet', 'coach.send': 'Gönder',
     'coach.topics': 'DİLERSEN ŞUNU DA KONUŞABİLİRİZ', 'coach.inputLabel': 'İÇİNDEN GEÇENİ YAZ', 'coach.placeholder': 'Acele yok, hazır olduğunda…',
     'coach.connError': 'Bağlantı hatası oluştu. Lütfen tekrar dene.',
     'coach.weekLeft': 'Bu hafta {n} sorun var', 'coach.weekLast': 'Bu hafta son sorun', 'coach.resetsOn': '{day} yenilenir', 'coach.lastWarning': 'Bu hafta son sorun — {day} yeniden açılıyor.', 'coach.weekEndedTitle': 'Bu haftaki {n} sorunu kullandın.', 'coach.weekEndedBody': '{day} yeniden açılıyor. Koç konuştuklarınızı hatırlıyor; kaldığınız yerden devam edersiniz.', 'coach.plusCta': 'Sınırsız sohbet · Plus\'ı 14 gün ücretsiz dene', 'coach.whileWaiting': 'BEKLERKEN', 'coach.writeReflection': 'Yansıma yaz', 'coach.continueProgram': 'Programına devam et',
@@ -344,7 +344,7 @@ const UI: Record<Lang, Dict> = {
 
     'coach.title': 'Stoic Coach', 'coach.active': 'With you', 'coach.subtitle': 'With the wisdom of Epictetus, unhurried',
     'coach.autoOn': '🔊 Read Aloud: On', 'coach.autoOff': '🔇 Read Aloud: Off',
-    'coach.listen': 'Listen', 'coach.stop': 'Stop', 'coach.reset': 'Reset',
+    'coach.listen': 'Listen', 'coach.stop': 'Stop', 'coach.newChat': 'New conversation', 'coach.send': 'Send',
     'coach.topics': 'WE COULD ALSO TALK ABOUT', 'coach.inputLabel': 'WRITE WHAT IS ON YOUR MIND', 'coach.placeholder': 'No rush, whenever you are ready…',
     'coach.connError': 'A connection error occurred. Please try again.',
     'coach.weekLeft': '{n} questions this week', 'coach.weekLast': 'Last question this week', 'coach.resetsOn': 'Renews {day}', 'coach.lastWarning': 'Last question this week — it opens again on {day}.', 'coach.weekEndedTitle': 'You\'ve used this week\'s {n} questions.', 'coach.weekEndedBody': 'They open again on {day}. Your coach remembers what you talked about; you’ll pick up where you left off.', 'coach.plusCta': 'Unlimited conversation · Try Plus free for 14 days', 'coach.whileWaiting': 'WHILE YOU WAIT', 'coach.writeReflection': 'Write a reflection', 'coach.continueProgram': 'Continue your program',
@@ -564,7 +564,7 @@ const UI: Record<Lang, Dict> = {
 
     'coach.title': 'Stoischer Coach', 'coach.active': 'Für dich da', 'coach.subtitle': 'Mit der Weisheit Epiktets, ohne Eile',
     'coach.autoOn': '🔊 Vorlesen: Ein', 'coach.autoOff': '🔇 Vorlesen: Aus',
-    'coach.listen': 'Anhören', 'coach.stop': 'Stopp', 'coach.reset': 'Zurücksetzen',
+    'coach.listen': 'Anhören', 'coach.stop': 'Stopp', 'coach.newChat': 'Neues Gespräch', 'coach.send': 'Senden',
     'coach.topics': 'WIR KÖNNTEN AUCH DARÜBER SPRECHEN', 'coach.inputLabel': 'SCHREIB, WAS DICH BEWEGT', 'coach.placeholder': 'Keine Eile, wenn du bereit bist…',
     'coach.connError': 'Es ist ein Verbindungsfehler aufgetreten. Bitte versuche es erneut.',
     'coach.weekLeft': 'Diese Woche noch {n} Fragen', 'coach.weekLast': 'Letzte Frage diese Woche', 'coach.resetsOn': 'Neu am {day}', 'coach.lastWarning': 'Letzte Frage diese Woche — am {day} geht es weiter.', 'coach.weekEndedTitle': 'Du hast die {n} Fragen dieser Woche genutzt.', 'coach.weekEndedBody': 'Am {day} geht es weiter. Dein Coach erinnert sich an euer Gespräch; ihr macht dort weiter, wo ihr aufgehört habt.', 'coach.plusCta': 'Unbegrenzt sprechen · Plus 14 Tage kostenlos testen', 'coach.whileWaiting': 'IN DER ZWISCHENZEIT', 'coach.writeReflection': 'Reflexion schreiben', 'coach.continueProgram': 'Programm fortsetzen',
@@ -784,7 +784,7 @@ const UI: Record<Lang, Dict> = {
 
     'coach.title': 'Стоический коуч', 'coach.active': 'Рядом', 'coach.subtitle': 'С мудростью Эпиктета, не спеша',
     'coach.autoOn': '🔊 Озвучка: Вкл', 'coach.autoOff': '🔇 Озвучка: Выкл',
-    'coach.listen': 'Слушать', 'coach.stop': 'Стоп', 'coach.reset': 'Сброс',
+    'coach.listen': 'Слушать', 'coach.stop': 'Стоп', 'coach.newChat': 'Новый разговор', 'coach.send': 'Отправить',
     'coach.topics': 'МОЖЕМ ПОГОВОРИТЬ И ОБ ЭТОМ', 'coach.inputLabel': 'НАПИШИ, ЧТО НА ДУШЕ', 'coach.placeholder': 'Не спеши, когда будешь готов…',
     'coach.connError': 'Произошла ошибка соединения. Попробуйте ещё раз.',
     'coach.weekLeft': 'На этой неделе вопросов: {n}', 'coach.weekLast': 'Последний вопрос на этой неделе', 'coach.resetsOn': 'Обновится: {day}', 'coach.lastWarning': 'Последний вопрос на этой неделе — снова откроется: {day}.', 'coach.weekEndedTitle': 'Вопросы этой недели ({n}) использованы.', 'coach.weekEndedBody': 'Снова откроется: {day}. Коуч помнит ваш разговор — продолжите с того же места.', 'coach.plusCta': 'Безлимитный разговор · Plus бесплатно 14 дней', 'coach.whileWaiting': 'ПОКА ЖДЁШЬ', 'coach.writeReflection': 'Написать размышление', 'coach.continueProgram': 'Продолжить программу',
@@ -1004,7 +1004,7 @@ const UI: Record<Lang, Dict> = {
 
     'coach.title': 'Coach stoïcien', 'coach.active': 'À tes côtés', 'coach.subtitle': "Avec la sagesse d'Épictète, sans hâte",
     'coach.autoOn': '🔊 Lecture audio : activée', 'coach.autoOff': '🔇 Lecture audio : désactivée',
-    'coach.listen': 'Écouter', 'coach.stop': 'Arrêter', 'coach.reset': 'Réinitialiser',
+    'coach.listen': 'Écouter', 'coach.stop': 'Arrêter', 'coach.newChat': 'Nouvelle conversation', 'coach.send': 'Envoyer',
     'coach.topics': 'ON POURRAIT AUSSI PARLER DE', 'coach.inputLabel': "ÉCRIS CE QUI TE TRAVERSE", 'coach.placeholder': "Pas de hâte, quand tu es prêt…",
     'coach.connError': "Une erreur de connexion s'est produite. Réessaie.",
     'coach.weekLeft': '{n} questions cette semaine', 'coach.weekLast': 'Dernière question cette semaine', 'coach.resetsOn': 'Renouvelé {day}', 'coach.lastWarning': 'Dernière question cette semaine — reprise {day}.', 'coach.weekEndedTitle': 'Tu as utilisé les {n} questions de la semaine.', 'coach.weekEndedBody': 'Reprise {day}. Ton coach se souvient de votre échange ; vous reprendrez là où vous vous étiez arrêtés.', 'coach.plusCta': 'Conversation illimitée · Essaie Plus 14 jours gratuits', 'coach.whileWaiting': 'EN ATTENDANT', 'coach.writeReflection': 'Écrire une réflexion', 'coach.continueProgram': 'Reprendre ton programme',
@@ -1224,7 +1224,7 @@ const UI: Record<Lang, Dict> = {
 
     'coach.title': 'Coach estoico', 'coach.active': 'Contigo', 'coach.subtitle': 'Con la sabiduría de Epicteto, sin prisa',
     'coach.autoOn': '🔊 Lectura en voz: activada', 'coach.autoOff': '🔇 Lectura en voz: desactivada',
-    'coach.listen': 'Escuchar', 'coach.stop': 'Detener', 'coach.reset': 'Reiniciar',
+    'coach.listen': 'Escuchar', 'coach.stop': 'Detener', 'coach.newChat': 'Nueva conversación', 'coach.send': 'Enviar',
     'coach.topics': 'TAMBIÉN PODRÍAMOS HABLAR DE', 'coach.inputLabel': 'ESCRIBE LO QUE SIENTES', 'coach.placeholder': 'Sin prisa, cuando estés listo…',
     'coach.connError': 'Ocurrió un error de conexión. Inténtalo de nuevo.',
     'coach.weekLeft': '{n} preguntas esta semana', 'coach.weekLast': 'Última pregunta de la semana', 'coach.resetsOn': 'Se renueva el {day}', 'coach.lastWarning': 'Última pregunta de la semana — vuelve a abrirse el {day}.', 'coach.weekEndedTitle': 'Usaste las {n} preguntas de esta semana.', 'coach.weekEndedBody': 'Vuelve a abrirse el {day}. Tu coach recuerda lo que hablaron; seguirán donde lo dejaron.', 'coach.plusCta': 'Conversación ilimitada · Prueba Plus gratis 14 días', 'coach.whileWaiting': 'MIENTRAS ESPERAS', 'coach.writeReflection': 'Escribir una reflexión', 'coach.continueProgram': 'Seguir tu programa',
