@@ -184,7 +184,7 @@ function MoodPicker() {
         </View>
 
         <View ref={budRef} collapsable={false} style={styles.moodBud}>
-          <MoodOrb size={44} halo color={mood ? colorOf(mood) : Colors.sand} />
+          <MoodOrb size={56} halo color={mood ? colorOf(mood) : Colors.sand} />
         </View>
       </CalmPressable>
 
@@ -526,7 +526,7 @@ const makeStyles = (Colors: Palette) => StyleSheet.create({
   moodTitle: { fontFamily: Fonts.cormorant, fontSize: 23, color: Colors.text },
   moodHint: { fontFamily: Fonts.jost, fontSize: 13, color: Colors.muted },
   moodBud: {
-    width: 52, height: 52, alignItems: 'center', justifyContent: 'center',
+    width: 60, height: 60, alignItems: 'center', justifyContent: 'center',
   },
   chipDot: { width: 10, height: 10, borderRadius: 5 },
   moodTagRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },

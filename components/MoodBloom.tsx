@@ -51,7 +51,11 @@ export function MoodOrb({ size, color, breathe = true, halo = false }: { size: n
   }, [live, halo, breath, ring]);
 
   const r = size / 2;
-  const core = Math.round(size * 0.3);
+  // Ölçüler tasarımla birebir (D-Kure.dc.html): küçük kürede (kartta 56 px, Süleyman'ın gösterdiği B küresi) iç nokta ~0,32, büyükte 26/96;
+  // renk geçişi "circle at 35% 30%" → koyu zemin %70'te; kenar ve parıltı büyükte daha belirgin.
+  const big = size > 60;
+  const core = Math.round(size * (big ? 0.27 : 0.32));
+  const tone = big ? 0.4 : 0.33;
   const id = `orb${size}`;
   return (
     <View style={{ width: size, height: size }} pointerEvents="none">
@@ -66,17 +70,17 @@ export function MoodOrb({ size, color, breathe = true, halo = false }: { size: n
       )}
       <Animated.View
         style={[styles.orbBody, { width: size, height: size, borderRadius: r, shadowColor: color },
-          Platform.OS === 'web' ? ({ boxShadow: `0 0 ${Math.round(size * 0.5)}px ${color}40` } as any) : null,
+          Platform.OS === 'web' ? ({ boxShadow: `0 0 ${big ? 48 : Math.round(size * 0.5)}px ${color}${big ? '40' : '33'}` } as any) : null,
           { transform: [{ scale: breath.interpolate({ inputRange: [0, 1], outputRange: [1, 1.09] }) }] }]}
       >
         <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
           <Defs>
-            <RadialGradient id={id} cx="35%" cy="30%" r="75%">
-              <Stop offset="0" stopColor={color} stopOpacity={0.42} />
-              <Stop offset="0.95" stopColor={Colors.stone3} stopOpacity={1} />
+            <RadialGradient id={id} gradientUnits="userSpaceOnUse" cx={size * 0.35} cy={size * 0.3} fx={size * 0.35} fy={size * 0.3} r={size * 0.67}>
+              <Stop offset="0" stopColor={color} stopOpacity={tone} />
+              <Stop offset="1" stopColor={Colors.stone3} stopOpacity={1} />
             </RadialGradient>
           </Defs>
-          <Circle cx={r} cy={r} r={r - 0.75} fill={`url(#${id})`} stroke={color} strokeOpacity={0.45} strokeWidth={1} />
+          <Circle cx={r} cy={r} r={r - 0.75} fill={`url(#${id})`} stroke={color} strokeOpacity={tone} strokeWidth={1} />
         </Svg>
         <View style={{ width: core, height: core, borderRadius: core / 2, backgroundColor: color }} />
       </Animated.View>
@@ -260,7 +264,7 @@ const makeStyles = (Colors: Palette) => StyleSheet.create({
   orbBody: {
     alignItems: 'center', justifyContent: 'center',
     ...Platform.select({
-      ios: { shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.35, shadowRadius: 14 },
+      ios: { shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.25, shadowRadius: 14 },
       android: { elevation: 0 },
       default: {},
     }),
