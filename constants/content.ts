@@ -1106,3 +1106,21 @@ export function getAudioItems(): { key: string; lang: Lang; text: string }[] {
   }
   return items;
 }
+
+/**
+ * Kavram sesinin DEVAMI (6 Aralık 2026): desc'in ilk paragrafından sonraki bölümü. Uygulamaya gömülmez;
+ * stoikos.app/audio/concepts/<key>-rest.mp3 olarak yayınlanır, ilk dinlemede telefona indirilir.
+ * `intro` = gömülü giriş sesinin okuduğu metin (ElevenLabs `previous_text`: ses tonu kesintisiz sürsün).
+ */
+export function getAudioRestItems(): { key: string; lang: Lang; text: string; intro: string }[] {
+  const items: { key: string; lang: Lang; text: string; intro: string }[] = [];
+  for (const c of CONCEPTS_RAW) {
+    for (const lang of ALL_LANGS) {
+      const parts = pick(c.desc, lang).split('\n\n');
+      const rest = parts.slice(1).join('\n\n').trim();
+      if (!rest) continue;
+      items.push({ key: conceptAudioKey(c.latin, lang), lang, text: rest, intro: `${c.latin}. ${pick(c.name, lang)}. ${parts[0]}` });
+    }
+  }
+  return items;
+}
