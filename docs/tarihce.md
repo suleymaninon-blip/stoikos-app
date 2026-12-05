@@ -375,3 +375,11 @@ Kullanıcı (ekran görüntüsü, Eleştiriyi Kaldırmak): "2. günü bitirince 
 - Kâğıt madalyonlar (`PaperDisc`) ve `onColor` kaldırıldı. Hareketi Azalt: küre durgun, katman kaymadan açılıp kapanır.
 - 5 Aralık 2026 (aynı gün, Süleyman: "küre tasarımdaki gibi değil"): kart küresi 44 → **56 px** (Süleyman'ın örnek gösterdiği B küresi), iç nokta ~0,32, renk geçişi tasarımdaki gibi sol üstten (35%/30%) koyu zemine (`userSpaceOnUse`), kenar ve parıltı tasarım değerlerinde (küçükte ~%33, büyükte %40); büyük kürede iç nokta 26/96.
 - 5 Aralık 2026 (ikinci düzeltme, Süleyman telefondan D prototipini gösterdi: "halka yok"): kart küresindeki **halka hiç görünmüyordu** — tek bir `Animated.timing`'i `Animated.loop`'a vermek web'de son karede (ölçek 1,7, görünmez) donuyordu. Çözüm: loop içinde `sequence([büyü 4,5 sn, anında 0'a dön])`. Ayrıca kart küresi onaylanan D'deki gibi 44 px'e geri alındı (önceki düzeltmedeki 56 px yanlıştı).
+
+## 5 Aralık 2026 — Kavram sesinin devamı (tüm metin, 6 dil)
+- Plus vaadi "kavramın tüm metni okunur"du; yalnız ilk paragraf (giriş) seslendirilmişti. 12 kavram × 6 dil = 72 devam parçası üretildi (ElevenLabs Creator, ~63 bin kredi; aynı sesler: Sukru Terzi, Donovan, David, Artem, Yann, Miguel; `previous_text` = giriş, ton kopmasın).
+- Hepsini gömmek uygulamayı ~100 MB büyütürdü → **Giriş + devamı**: giriş gömülü kalır (anında, internetsiz), devamı `website/audio/concepts/<key>-rest.mp3` (64 kb/s mono, toplam ~35 MB) → stoikos.app/audio/concepts/. Manifest `constants/audioRestManifest.ts` (değer = dosya özeti; değişince telefon yeniden indirir).
+- Native: giriş çalarken devamı `Belgeler/concept-audio/`'ya indirilir, sonra internetsiz çalar; indirme yetişmezse o seferlik internetten akar; internet yoksa yalnız giriş çalar. Gerçek cihazda (TestFlight) denenecek.
+- Web: iPhone Safari dokunuşsuz yeni ses öğesini engellediği için giriş ve devam **aynı `<audio>` öğesinde** çalar. Playwright: giriş ~11,7 sn'de bitti, devam aynı öğede kesintisiz başladı, hata yok.
+- Ses düzeyi: 18 devam dosyası kendi girişinin LUFS değerine (±0,5 LU) getirildi (ffmpeg `volume`, döngüde `-nostdin` şart). Diller arası fark girişlerden miras.
+- Üretim: `NODE_USE_ENV_PROXY=1 npm run gen-audio-rest` (anahtar ortam ağ sırrı `api.elevenlabs.io` / `xi-api-key`; betik yer tutucu kullanır). Metni değişen kavramda önce mp3'ü sil.
