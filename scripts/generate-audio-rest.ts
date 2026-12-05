@@ -1,5 +1,5 @@
 /**
- * Kavram sesinin DEVAMINI üretir (6 Aralık 2026). Giriş sesi (ilk paragraf) uygulamaya gömülü kalır
+ * Kavram sesinin DEVAMINI üretir (5 Aralık 2026). Giriş sesi (ilk paragraf) uygulamaya gömülü kalır
  * (`npm run gen-audio`, assets/audio); devamı ~60 MB olacağından gömülmez:
  *   website/audio/concepts/<key>-rest.mp3  →  https://stoikos.app/audio/concepts/<key>-rest.mp3
  * Uygulama giriş bitince devamı çalar; native'de ilk dinlemede telefona indirir (constants/audio.ts).

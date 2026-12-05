@@ -1108,7 +1108,7 @@ export function getAudioItems(): { key: string; lang: Lang; text: string }[] {
 }
 
 /**
- * Kavram sesinin DEVAMI (6 Aralık 2026): desc'in ilk paragrafından sonraki bölümü. Uygulamaya gömülmez;
+ * Kavram sesinin DEVAMI (5 Aralık 2026): desc'in ilk paragrafından sonraki bölümü. Uygulamaya gömülmez;
  * stoikos.app/audio/concepts/<key>-rest.mp3 olarak yayınlanır, ilk dinlemede telefona indirilir.
  * `intro` = gömülü giriş sesinin okuduğu metin (ElevenLabs `previous_text`: ses tonu kesintisiz sürsün).
  */

@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import { Audio } from 'expo-av';
+import { Asset } from 'expo-asset';
 import { File, Directory, Paths } from 'expo-file-system';
 import { AUDIO } from './audioManifest';
 import { AUDIO_REST } from './audioRestManifest';
@@ -7,7 +8,7 @@ import { AUDIO_REST } from './audioRestManifest';
 /**
  * Kavram sesli anlatımı.
  *
- * İki parça (6 Aralık 2026, Süleyman: "Plus'ta tüm metnin seslendirmesini vadediyoruz"):
+ * İki parça (5 Aralık 2026, Süleyman: "ücretli versiyonda bunu vadediyoruz"):
  *  1. Giriş (ilk paragraf) uygulamaya gömülü: dokununca anında, internetsiz başlar (`AUDIO`).
  *  2. Devamı stoikos.app'te (`AUDIO_REST`, scripts/generate-audio-rest.ts): ~60 MB, uygulamaya gömülmez.
  *     Native'de giriş çalarken arka planda telefona indirilir (Belgeler/concept-audio/), sonra hep oradan
@@ -88,8 +89,33 @@ function prefetchRest(key: string): Promise<string | null> {
   return p;
 }
 
+// ─── Web: tek <audio> öğesi ───────────────────────────────────────
+// iPhone Safari, dokunuş olmadan yeni bir ses öğesinin çalmasına izin vermiyor: giriş bitince açılan
+// ikinci öğe (devam) sessizce engellenirdi. Bu yüzden web'de giriş ve devam AYNI öğede çalar
+// (dokunuşla bir kez açılan öğe, sonraki `src` değişiminde de çalabilir).
+let webEl: HTMLAudioElement | null = null;
+
+function playWeb(mod: any, key: string, my: number, onDone: () => void) {
+  if (!webEl) webEl = new (globalThis as any).Audio() as HTMLAudioElement;
+  const el = webEl;
+  const fail = () => { if (my === gen) onDone(); };
+  let part = 0;
+  el.onended = () => {
+    if (my !== gen) return;
+    if (part === 0 && AUDIO_REST[key]) {
+      part = 1;
+      el.src = restUrl(key);
+      el.play().catch(fail);
+    } else onDone();
+  };
+  el.onerror = fail;
+  el.src = Asset.fromModule(mod).uri;
+  el.play().catch(fail);
+}
+
 export async function stopAudio(): Promise<void> {
   gen++;
+  if (webEl) { webEl.onended = null; webEl.onerror = null; webEl.pause(); }
   const s = current;
   current = null;
   if (s) {
@@ -124,9 +150,17 @@ async function playOne(source: any, my: number, onEnd: (finished: boolean) => vo
 // Gömülü girişi, ardından (varsa) devamını çal; hepsi bitince ya da ses yoksa onDone çağrılır.
 // ⚠️ iOS: ilk `play` dokunuşla aynı görevde başlamalı — `createAsync`'ten önce yalnız setAudioModeAsync var.
 export async function playAudio(key: string, onDone: () => void): Promise<void> {
+  const mod = AUDIO[key];
+  if (Platform.OS === 'web') {
+    // Araya await koymadan: Safari çalmayı dokunuşun içinde görmeli.
+    stopAudio();
+    const my = ++gen;
+    if (mod == null) { onDone(); return; }
+    playWeb(mod, key, my, onDone);
+    return;
+  }
   await stopAudio();
   const my = ++gen;
-  const mod = AUDIO[key];
   if (mod == null) { onDone(); return; }
   const hasRest = AUDIO_REST[key] != null;
   if (hasRest) prefetchRest(key); // giriş çalarken arka planda indir
