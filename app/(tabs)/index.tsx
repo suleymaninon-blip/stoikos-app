@@ -23,7 +23,7 @@ import { useStreak } from '../../hooks/useStreak';
 import { useReduceMotion } from '../../hooks/useReduceMotion';
 import { StaggerSection } from '../../components/StaggerSection';
 import { CalmPressable } from '../../components/CalmPressable';
-import { MoodBloom, type MoodOrigin } from '../../components/MoodBloom';
+import { MoodBloom, MoodOrb, type MoodOrigin } from '../../components/MoodBloom';
 import { QuoteCard } from '../../components/QuoteCard';
 import { PaperBg } from '../../components/PaperBg';
 import { ConceptGlyph } from '../../components/ConceptGlyph';
@@ -135,34 +135,12 @@ function MoodPicker() {
   const { C: Colors } = useTheme();
   const { t, lang } = useLang();
   const [mood, setMood] = useState<string | null>(null);
-  // Kutu kapalı durur (yalnız başlık + dokuz renkli noktadan küçük bir çiçek). Dokununca ekranı kaplayan
-  // duygu çiçeği dokunulan noktadan dönerek açılır (components/MoodBloom.tsx; 13 Kasım 2026, kullanıcı:
-  // "nefes orbu gibi genişleyerek açılsa"). Seçince çiçek toplanır, söz kartta kalır.
+  // Kutu kapalı durur (başlık + nefes alan küre; küre seçili duygunun renginde, yoksa vurgu rengi).
+  // Dokununca katman açılır (components/MoodBloom.tsx; 5 Aralık 2026 tasarım D). Seçince söz kartta kalır.
   const [open, setOpen] = useState(false);
   const [origin, setOrigin] = useState<MoodOrigin>(null);
   const budRef = useRef<View>(null);
   const reduce = useReduceMotion();
-
-  // Tomurcuğun çok yavaş, huzurlu dönüşü ("Hareketi Azalt"ta durur)
-  const budSpin = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    if (reduce) { budSpin.setValue(0); return; }
-    const loop = Animated.loop(
-      Animated.timing(budSpin, {
-        toValue: 1,
-        duration: 36000,
-        easing: Easing.linear,
-        useNativeDriver: true,
-      })
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [budSpin, reduce]);
-
-  const spinInterpolate = budSpin.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['0deg', '360deg'],
-  });
 
   // Seçilen duygu sözünün yumuşak açılışı
   const quoteFade = useRef(new Animated.Value(0)).current;
@@ -189,7 +167,6 @@ function MoodPicker() {
 
   const picked = mood ? getMoodQuote(mood, lang) : null;
   const colorOf = (m: string) => (MOOD_COLORS[m] ?? [Colors.sand, Colors.sand])[Colors.isDark ? 0 : 1];
-  const onColor = Colors.isDark ? '#0F1824' : '#FFFFFF';
 
   return (
     <View style={[styles.moodCard, styles.cardShadow]}>
@@ -207,23 +184,7 @@ function MoodPicker() {
         </View>
 
         <View ref={budRef} collapsable={false} style={styles.moodBud}>
-          <Animated.View style={[styles.moodBudInner, { transform: [{ rotate: spinInterpolate }] }]}>
-            {MOOD_THEMES.map((m, i) => {
-              const a = -Math.PI / 2 + (i / MOOD_THEMES.length) * Math.PI * 2;
-              return (
-                <View
-                  key={m}
-                  style={[
-                    styles.moodBudDot,
-                    {
-                      backgroundColor: colorOf(m),
-                      transform: [{ translateX: Math.cos(a) * 15 }, { translateY: Math.sin(a) * 15 }],
-                    },
-                  ]}
-                />
-              );
-            })}
-          </Animated.View>
+          <MoodOrb size={44} halo color={mood ? colorOf(mood) : Colors.sand} />
         </View>
       </CalmPressable>
 
@@ -233,7 +194,6 @@ function MoodPicker() {
         moods={MOOD_THEMES}
         selected={mood}
         colorOf={colorOf}
-        onColor={onColor}
         onPick={(m) => setMood(mood === m ? null : m)}
         onClose={() => setOpen(false)}
       />
@@ -566,11 +526,8 @@ const makeStyles = (Colors: Palette) => StyleSheet.create({
   moodTitle: { fontFamily: Fonts.cormorant, fontSize: 23, color: Colors.text },
   moodHint: { fontFamily: Fonts.jost, fontSize: 13, color: Colors.muted },
   moodBud: {
-    width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center',
-    backgroundColor: Colors.tint(0.08),
+    width: 52, height: 52, alignItems: 'center', justifyContent: 'center',
   },
-  moodBudInner: { width: 52, height: 52, alignItems: 'center', justifyContent: 'center' },
-  moodBudDot: { position: 'absolute', width: 9, height: 9, borderRadius: 4.5 },
   chipDot: { width: 10, height: 10, borderRadius: 5 },
   moodTagRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   moodTag: { fontFamily: Fonts.jostMedium, fontSize: 12, letterSpacing: 2.5, color: Colors.sand },

@@ -367,3 +367,9 @@ Kullanıcı (ekran görüntüsü, Eleştiriyi Kaldırmak): "2. günü bitirince 
 - `constants/i18n.tsx`: kodda hiç geçmeyen 75 anahtar × 6 dil silindi (`breathe.*`, `voice.*`, `setup.*` (`setup.tagline` hariç), `home.mod.*`, eski Pratik/İlerleme metinleri…). Dinamik önekler (`breath.`, `font.`, `help.`, `mood.`, `size.`, `stoa.`, `theme.`, `trace.m.`, `wp.theme.`) korundu.
 - Kullanılmayan işlevler: `coachSystemPrompt` + `LANG_NAME` (content.ts; prompt backend'de), `thisMonthStats`, `getProgram`, `refreshRemindersLanguage`, `logMindfulSession`, `isIntroDone`, `TEXT_GLYPH`; kullanılmayan içe aktarmalar (`tsc --noUnusedLocals` temiz).
 - Bilerek bırakılan: Meydan okuma ekranları (`challenge*`, `FEATURES.meydanOkuma: false`, backend uçları var — karar Süleyman'da), `health.android/ios.ts` (platform dosyaları).
+
+## 5 Aralık 2026 — Duygu çiçeği: nefes alan küre + sakin katman
+- Süleyman: "açılan modal hissi güzel, ama daha profesyonel ve rahatsız etmeyecek şekilde". Tasarım: https://claude.ai/artifact/JUV1yTFszqiuKWiKvvx2fy (A tekerlek, B yörünge, C cümleyi tamamla, **D seçildi**).
+- Kart: dokuz renkli noktadan dönen tomurcuk yerine `MoodOrb` (44 px): seçili duygunun renginde (yoksa vurgu), 4,5 sn'lik nefes (ölçek 1→1,09) + her nefeste bir hafif halka.
+- Katman (`components/MoodBloom.tsx` baştan yazıldı): zemin kararır, büyük küre karttaki küreden süzülüp ortaya gelir, ince elips yörünge, dokuz duygu sade yazı (renk yalnız üstteki noktada) sırayla yerleşir. Seçince kelime kürenin altına kayıp rengini alır, ötekiler söner, küre o rengi alır (650 ms), sonra katman kapanır ve kartta söz belirir. Kapat: alttaki "Kapat", küre ya da boşluk.
+- Kâğıt madalyonlar (`PaperDisc`) ve `onColor` kaldırıldı. Hareketi Azalt: küre durgun, katman kaymadan açılıp kapanır.
