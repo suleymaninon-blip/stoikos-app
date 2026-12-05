@@ -44,14 +44,19 @@ export function MoodOrb({ size, color, breathe = true, halo = false }: { size: n
       Animated.timing(breath, { toValue: 1, duration: 2250, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
       Animated.timing(breath, { toValue: 0, duration: 2250, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
     ]));
-    const h = Animated.loop(Animated.timing(ring, { toValue: 1, duration: 4500, easing: Easing.out(Easing.quad), useNativeDriver: true }));
+    // Tek bir timing'i loop'a vermek web'de son karede donuyordu (halka hiç görünmüyordu, 5 Aralık 2026):
+    // sıfırlamayı sıraya koy (anında 0'a dön) — her turda halka yeniden doğar.
+    const h = Animated.loop(Animated.sequence([
+      Animated.timing(ring, { toValue: 1, duration: 4500, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+      Animated.timing(ring, { toValue: 0, duration: 0, useNativeDriver: true }),
+    ]));
     b.start();
     if (halo) h.start();
     return () => { b.stop(); h.stop(); };
   }, [live, halo, breath, ring]);
 
   const r = size / 2;
-  // Ölçüler tasarımla birebir (D-Kure.dc.html): küçük kürede (kartta 56 px, Süleyman'ın gösterdiği B küresi) iç nokta ~0,32, büyükte 26/96;
+  // Ölçüler tasarımla birebir (D-Kure.dc.html): kartta 44 px, iç nokta 14/44, büyükte 26/96;
   // renk geçişi "circle at 35% 30%" → koyu zemin %70'te; kenar ve parıltı büyükte daha belirgin.
   const big = size > 60;
   const core = Math.round(size * (big ? 0.27 : 0.32));
@@ -70,7 +75,7 @@ export function MoodOrb({ size, color, breathe = true, halo = false }: { size: n
       )}
       <Animated.View
         style={[styles.orbBody, { width: size, height: size, borderRadius: r, shadowColor: color },
-          Platform.OS === 'web' ? ({ boxShadow: `0 0 ${big ? 48 : Math.round(size * 0.5)}px ${color}${big ? '40' : '33'}` } as any) : null,
+          Platform.OS === 'web' ? ({ boxShadow: `0 0 ${big ? 48 : Math.round(size * 0.5)}px ${color}${big ? '40' : '30'}` } as any) : null,
           { transform: [{ scale: breath.interpolate({ inputRange: [0, 1], outputRange: [1, 1.09] }) }] }]}
       >
         <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
