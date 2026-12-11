@@ -6,6 +6,7 @@ const fs = require('fs');
 
 // Kullanım: node make-pdf.js [kaynak.html çıktı.pdf "altbilgi"] — varsayılan eksikler listesi.
 // Apple kurulumu: node make-pdf.js apple-kurulum.html stoikos-apple-kurulum.pdf "Stoikos — Apple kurulumu"
+// Okyay hesabı: node make-pdf.js apple-okyay.html stoikos-apple-okyay.pdf "Stoikos — Apple hesabı: Okyay Adıgüzel"
 const [, , srcArg, outArg, footArg] = process.argv;
 const SRC = 'file://' + path.resolve(__dirname, srcArg || 'eksikler.html');
 const OUT = path.resolve(__dirname, outArg || 'stoikos-yayin-oncesi-eksikler.pdf');
